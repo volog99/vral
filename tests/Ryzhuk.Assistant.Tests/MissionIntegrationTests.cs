@@ -730,9 +730,13 @@ public sealed class MissionIntegrationTests
             var missionId = (await response.Content.ReadFromJsonAsync<JsonElement>()).GetProperty("result").GetProperty("id").GetString()!;
             await WaitForTerminalAsync(host.Client, missionId);
 
+            // The runner saves the terminal status and only then publishes the closing event (MissionRunner.ApplyQuarantineAsync: Save, audit,
+            // PublishMissionEvent), so a status poll can win against that last event: wait for it on the subscription instead of draining once.
             var types = new List<string>();
-            while (reader.TryRead(out var envelope))
+            using var eventDeadline = new CancellationTokenSource(TimeSpan.FromSeconds(30));
+            while (types.Count == 0 || types[^1] is not ("rz.assistant.mission_completed" or "rz.assistant.mission_failed" or "rz.assistant.mission_awaiting_approval"))
             {
+                var envelope = await reader.ReadAsync(eventDeadline.Token);
                 if (envelope.Subject == $"mission/{missionId}")
                 {
                     types.Add(envelope.Type);

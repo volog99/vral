@@ -1,14 +1,16 @@
 name: quality
 
-# GitHub Actions minutes cost money (owner 2026-10-22: 50 USD overage; "non consumare piu' credito su GitHub").
-# This workflow NEVER runs automatically: only by hand (Actions tab -> quality -> Run workflow), and only when the owner
-# decides to spend included minutes. The coordinator verifies locally with scripts/verify.ps1 (free) and never dispatches it.
+# DEC-058 (owner 2026-12-01): volog99/vral is public, so standard GitHub-hosted runners (Windows included) cost nothing.
+# Runs on every pull request into main (both jobs) and by hand (Actions tab -> quality -> Run workflow). If the repository
+# ever becomes private, this trigger must be revisited first (private minutes are capped, Windows counts double).
 # Job names stay "quality (ubuntu-latest)" / "quality (windows-latest)" for the main-protetto ruleset.
 on:
+  pull_request:
+    branches: [main]
   workflow_dispatch:
     inputs:
       os:
-        description: 'Which runners (windows minutes count double)'
+        description: 'Which runners (manual runs only; pull requests run both)'
         required: true
         default: ubuntu
         type: choice
@@ -30,7 +32,11 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: 10.0.x
+          dotnet-version: 10.0.404
+      # Same SDK as the local gate (scripts/verify.ps1): without a pin the runner picks its newest installed SDK, whose newer
+      # analyzers (CA2026/CA2027) fail the warnings-as-errors build on code the local gate accepts.
+      - run: dotnet new globaljson --sdk-version 10.0.404 --roll-forward disable --force
+      - run: dotnet --version
       - run: dotnet restore
       - run: dotnet build --configuration Release --no-restore
       # Same exclusions as scripts/verify.ps1: golden Eval cases and the intentionally RED AuditRed classes (open audit findings).
@@ -45,7 +51,11 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: 10.0.x
+          dotnet-version: 10.0.404
+      # Same SDK as the local gate (scripts/verify.ps1): without a pin the runner picks its newest installed SDK, whose newer
+      # analyzers (CA2026/CA2027) fail the warnings-as-errors build on code the local gate accepts.
+      - run: dotnet new globaljson --sdk-version 10.0.404 --roll-forward disable --force
+      - run: dotnet --version
       - run: dotnet restore
       - run: dotnet build --configuration Release --no-restore
       # Two parallel test threads on Windows (owner 2026-10-21); same filter as Ubuntu.
