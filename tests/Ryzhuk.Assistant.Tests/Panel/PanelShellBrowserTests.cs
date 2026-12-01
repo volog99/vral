@@ -687,8 +687,21 @@ public sealed class PanelShellBrowserTests : IAsyncLifetime
     /// <summary>Stops the fake clock from following wall time: afterwards a timer fires only inside <c>Clock.RunForAsync</c>, however slow the machine is.</summary>
     private static async Task PauseClockAsync(IPage page)
     {
-        var fakeNowMs = await page.EvaluateAsync<double>("() => Date.now()");
-        await page.Clock.PauseAtAsync(DateTimeOffset.FromUnixTimeMilliseconds((long)fakeNowMs + 500).UtcDateTime);
+        // The page clock keeps running between reading Date.now() and PauseAtAsync; on a loaded runner more than the
+        // 500 ms margin can pass and Playwright refuses with "Cannot fast-forward to the past" (GitHub Ubuntu, 2026-12-01).
+        // Read the time again and retry, so the pause always lands just ahead of the page's current time.
+        for (var attempt = 1; ; attempt++)
+        {
+            var fakeNowMs = await page.EvaluateAsync<double>("() => Date.now()");
+            try
+            {
+                await page.Clock.PauseAtAsync(DateTimeOffset.FromUnixTimeMilliseconds((long)fakeNowMs + 500).UtcDateTime);
+                return;
+            }
+            catch (PlaywrightException e) when (attempt < 5 && e.Message.Contains("fast-forward to the past", StringComparison.Ordinal))
+            {
+            }
+        }
     }
 
     [SkippableFact]
