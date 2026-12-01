@@ -32,7 +32,11 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: 10.0.x
+          dotnet-version: 10.0.404
+      # Same SDK as the local gate (scripts/verify.ps1): without a pin the runner picks its newest installed SDK, whose newer
+      # analyzers (CA2026/CA2027) fail the warnings-as-errors build on code the local gate accepts.
+      - run: dotnet new globaljson --sdk-version 10.0.404 --roll-forward disable --force
+      - run: dotnet --version
       - run: dotnet restore
       - run: dotnet build --configuration Release --no-restore
       # Same exclusions as scripts/verify.ps1: golden Eval cases and the intentionally RED AuditRed classes (open audit findings).
@@ -47,7 +51,11 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: 10.0.x
+          dotnet-version: 10.0.404
+      # Same SDK as the local gate (scripts/verify.ps1): without a pin the runner picks its newest installed SDK, whose newer
+      # analyzers (CA2026/CA2027) fail the warnings-as-errors build on code the local gate accepts.
+      - run: dotnet new globaljson --sdk-version 10.0.404 --roll-forward disable --force
+      - run: dotnet --version
       - run: dotnet restore
       - run: dotnet build --configuration Release --no-restore
       # Two parallel test threads on Windows (owner 2026-10-21); same filter as Ubuntu.
