@@ -303,7 +303,7 @@ public sealed class FailureReviewService
                         $"review-{_time.GetUtcNow().UtcDateTime.ToString("yyyyMMdd", CultureInfo.InvariantCulture)}-{number++:D2}-{Guid.NewGuid().ToString("N")[..6]}",
                         DomainCategory(item.GetProperty("category").GetString()!),
                         Clean(item.GetProperty("input").GetString()!, MaxInputLength),
-                        JsonDocument.Parse(_redactor.Redact(item.GetProperty("expect").GetRawText())).RootElement.Clone(),
+                        JsonElement.Parse(_redactor.Redact(item.GetProperty("expect").GetRawText())),
                         "draft"));
                 }
 
