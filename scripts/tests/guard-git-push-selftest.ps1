@@ -51,7 +51,7 @@ function Expect([string]$name, [string]$want, $r) {
 
 # --- throwaway repos (git is required; missing git is unreadable input) ---
 $tmp = Join-Path ([IO.Path]::GetTempPath()) ("ryzhuk-guard-git-push-selftest-{0}" -f [Guid]::NewGuid().ToString('N').Substring(0, 8))
-$pinned = 'https://github.com/RyzhukAI/RyzhukAssistant.git'
+$pinned = 'https://github.com/volog99/vral.git'
 function New-Repo([string]$name, [string]$branch, [string]$url) {
     $d = Join-Path $tmp $name
     New-Item -ItemType Directory -Force -Path $d | Out-Null
@@ -152,7 +152,7 @@ try {
     Expect 'hostile allowed push chained to a refused push blocks' 'block' (Invoke-Cmd 'git push -u origin task/X && git push -u upstream task/X' $task)
 
     # --- PERMASK1FIX2: cloud git proxy origin, accepted only when CLAUDE_CODE_REMOTE is exactly 'true' (child env only) ---
-    $proxy = 'http://local_proxy@127.0.0.1:43123/git/RyzhukAI/RyzhukAssistant'
+    $proxy = 'http://local_proxy@127.0.0.1:43123/git/volog99/vral'
     $cloud = New-Repo 'cloud-repo' 'task/mine' $proxy
     $cloudGit = New-Repo 'cloud-git-repo' 'task/mine' ($proxy + '.git')
     $cloudCmds = @('git push -q origin task/X', 'git push -u origin task/X 2>&1 | tail -3')
@@ -169,26 +169,26 @@ try {
     }
     # criterion 3: near-miss origins under CLAUDE_CODE_REMOTE=true block (fail closed)
     $near = @(
-        'http://local_proxy@127.0.0.2:43123/git/RyzhukAI/RyzhukAssistant',
-        'http://local_proxy@127.0.0.1.evil.com:43123/git/RyzhukAI/RyzhukAssistant',
-        'https://local_proxy@127.0.0.1:43123/git/RyzhukAI/RyzhukAssistant',
+        'http://local_proxy@127.0.0.2:43123/git/volog99/vral',
+        'http://local_proxy@127.0.0.1.evil.com:43123/git/volog99/vral',
+        'https://local_proxy@127.0.0.1:43123/git/volog99/vral',
         'http://local_proxy@127.0.0.1:43123/git/RyzhukAI/Other',
-        'http://local_proxy@127.0.0.1:43123/git/RyzhukAI/RyzhukAssistant/extra',
+        'http://local_proxy@127.0.0.1:43123/git/volog99/vral/extra',
         'http://local_proxy@127.0.0.1:43123/git/ryzhukai/ryzhukassistant',
-        'http://local_proxy@127.0.0.1:abc/git/RyzhukAI/RyzhukAssistant',
-        'http://local_proxy@127.0.0.1:123456/git/RyzhukAI/RyzhukAssistant',
-        'http://local_proxy@127.0.0.1:/git/RyzhukAI/RyzhukAssistant',
-        'http://local_proxy@127.0.0.1/git/RyzhukAI/RyzhukAssistant',
-        'http://local_proxy@127.0.0.1:43123/git/RyzhukAI/RyzhukAssistant?x',
-        'http://local_proxy@127.0.0.1:43123/git/RyzhukAI/RyzhukAssistant/',
-        'http://local_proxy@127.0.0.1:43123/git/RyzhukAI/RyzhukAssistant.git.evil',
-        'http://evil@127.0.0.1:43123/git/RyzhukAI/RyzhukAssistant',
-        'http://127.0.0.1:43123/git/RyzhukAI/RyzhukAssistant',
-        'http://local_proxy@localhost:43123/git/RyzhukAI/RyzhukAssistant',
-        'HTTP://local_proxy@127.0.0.1:43123/git/RyzhukAI/RyzhukAssistant',
-        ('http://local_proxy@127.0.0.1:43123/git/RyzhukAI/RyzhukAssistant' + [char]13 + 'x'),
-        ('http://local_proxy@127.0.0.1:43123/git/RyzhukAI/RyzhukAssistant' + [char]10 + 'http://evil.example/r.git'),
-        ('http://local_proxy@127.0.0.1:43' + [char]0x0661 + '23/git/RyzhukAI/RyzhukAssistant'))
+        'http://local_proxy@127.0.0.1:abc/git/volog99/vral',
+        'http://local_proxy@127.0.0.1:123456/git/volog99/vral',
+        'http://local_proxy@127.0.0.1:/git/volog99/vral',
+        'http://local_proxy@127.0.0.1/git/volog99/vral',
+        'http://local_proxy@127.0.0.1:43123/git/volog99/vral?x',
+        'http://local_proxy@127.0.0.1:43123/git/volog99/vral/',
+        'http://local_proxy@127.0.0.1:43123/git/volog99/vral.git.evil',
+        'http://evil@127.0.0.1:43123/git/volog99/vral',
+        'http://127.0.0.1:43123/git/volog99/vral',
+        'http://local_proxy@localhost:43123/git/volog99/vral',
+        'HTTP://local_proxy@127.0.0.1:43123/git/volog99/vral',
+        ('http://local_proxy@127.0.0.1:43123/git/volog99/vral' + [char]13 + 'x'),
+        ('http://local_proxy@127.0.0.1:43123/git/volog99/vral' + [char]10 + 'http://evil.example/r.git'),
+        ('http://local_proxy@127.0.0.1:43' + [char]0x0661 + '23/git/volog99/vral'))
     $n = 0
     foreach ($u in $near) {
         $n++

@@ -192,7 +192,7 @@ try {
     }
     $r = Cmd "$g $p origin task/x" $tmpMain
     Check 'explicit task branch push with unpinned origin blocks (DEC-038, formerly asked)' ($r.Code -eq 2) "exit=$($r.Code) $($r.Text)"
-    $null = & git -C $tmpMain config remote.origin.url 'https://github.com/RyzhukAI/RyzhukAssistant.git' 2>$null
+    $null = & git -C $tmpMain config remote.origin.url 'https://github.com/volog99/vral.git' 2>$null
     $r = Cmd "$g $p origin task/x" $tmpMain
     Check 'explicit task branch push passes even when cwd is on main (pinned origin)' ($r.Code -eq 0 -and $r.Out -eq '') "exit=$($r.Code) out=$($r.Out) $($r.Text)"
     $r = Cmd "$g $p" $tmp
@@ -342,7 +342,7 @@ try {
         Check "blocks settings2 (formerly asked): $k" ($r.Code -eq 2 -and $r.Out -notmatch $askRe -and $r.Text -match 'use: git push \[-q\|-u\] origin task/<name>') "exit=$($r.Code) out=$($r.Out) $($r.Text)"
     }
     # Round 3: the exact push trusts origin only when its push URL is exactly the pinned owner repo. Scratch repos under $tmp.
-    $pinned = 'https://github.com/RyzhukAI/RyzhukAssistant.git'
+    $pinned = 'https://github.com/volog99/vral.git'
     function New-Scratch([string]$name, [string[]]$urls, [string]$pushUrl = '') {
         $d = Join-Path $tmp $name
         New-Item -ItemType Directory -Force -Path $d | Out-Null
@@ -352,11 +352,11 @@ try {
         return $d
     }
     $good = New-Scratch 'good' @($pinned)
-    $goodNoGit = New-Scratch 'good-nogit' @('https://github.com/RyzhukAI/RyzhukAssistant')
+    $goodNoGit = New-Scratch 'good-nogit' @('https://github.com/volog99/vral')
     $two = New-Scratch 'two-urls' @($pinned, 'https://evil.example/r.git')
     $evil = New-Scratch 'evil' @('https://evil.example/r.git')
     $evilPush = New-Scratch 'evil-pushurl' @($pinned) 'https://evil.example/r.git'
-    $lookalike = New-Scratch 'lookalike' @('https://github.com/RyzhukAI/RyzhukAssistant.git.evil.example/r')
+    $lookalike = New-Scratch 'lookalike' @('https://github.com/volog99/vral.git.evil.example/r')
     $exact4 = [ordered]@{
         'S2 exact task push'             = "$g $p origin task/x"
         'S2 exact own refspec'           = "$g $p origin task/x:task/x"

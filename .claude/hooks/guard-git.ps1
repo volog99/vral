@@ -30,7 +30,7 @@
 # `git push [-q|--quiet|-u|--set-upstream]... origin task/<name>` (or task/<name>:task/<name>), in a repo that can be
 # verified, where `git remote get-url --push --all origin` in the cwd prints exactly one line matching the pinned owner
 # repo ($PinnedOriginRe); PERMASK1FIX2: when $env:CLAUDE_CODE_REMOTE is exactly 'true' (Claude Code cloud session) the one
-# line may instead be the cloud git proxy http://local_proxy@127.0.0.1:<port>/git/RyzhukAI/RyzhukAssistant[.git]
+# line may instead be the cloud git proxy http://local_proxy@127.0.0.1:<port>/git/volog99/vral[.git]
 # ($CloudProxyOriginRe); force, delete, main/master and --repo still block there. Every other push or send-pack (other
 # flag, remote, URL, --repo, refspec, unpinned or unreadable origin, cd/-C variable/--git-dir) is blocked with the accepted form. Self-test: scripts/tests/guard-git-push-selftest.ps1.
 # git config writes of remote.*/url.* (set, --add, --replace-all, --unset*,
@@ -231,12 +231,12 @@ function Get-CwdBranch([string]$dir) {
     return ''
 }
 
-# Pinned owner repository (NEXT.md line 6 and docs/architecture/LOCAL_PERSONAL_AI_REPOSITORY.md: RyzhukAI/RyzhukAssistant).
+# Pinned owner repository (NEXT.md line 8 and docs/architecture/LOCAL_PERSONAL_AI_REPOSITORY.md: volog99/vral).
 # Never taken from git config at run time: that is the value an attacker would change.
-$script:PinnedOriginRe = '^https://github\.com/RyzhukAI/RyzhukAssistant(\.git)?$'
+$script:PinnedOriginRe = '^https://github\.com/volog99/vral(\.git)?$'
 # PERMASK1FIX2: Claude Code cloud sessions (CLAUDE_CODE_REMOTE=true, cloud-session-start.sh) push through a local git
 # proxy; that origin form (port 1-5 ASCII digits) is accepted only when the env var is exactly 'true'.
-$script:CloudProxyOriginRe = '^http://local_proxy@127\.0\.0\.1:[0-9]{1,5}/git/RyzhukAI/RyzhukAssistant(\.git)?\z'
+$script:CloudProxyOriginRe = '^http://local_proxy@127\.0\.0\.1:[0-9]{1,5}/git/volog99/vral(\.git)?\z'
 # true only when `git remote get-url --push --all origin` in $dir prints exactly one line equal to the pinned repo
 # (or, in a cloud session, the cloud proxy form)
 function Test-OriginPinned([string]$dir) {

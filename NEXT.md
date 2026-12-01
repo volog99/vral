@@ -5,7 +5,7 @@ Superseded title 2026-11-27: "Next task — TRUST10B2 security review (branch ta
 > Previous content (per-task implementation notes up to 2026-10-15) moved verbatim to
 > `docs/archive/NEXT-until-2026-10-15.md`. This file keeps only active/next work, open follow-ups and owner-only items.
 
-**Repository:** `RyzhukAI/RyzhukAssistant` · **Branch policy:** `main` · **Single starting point** after changing AI provider, model, editor, session or requirements.
+**Repository:** `volog99/vral` (was `RyzhukAI/RyzhukAssistant` until 2026-12-01) · **Branch policy:** `main` · **Single starting point** after changing AI provider, model, editor, session or requirements.
 
 <!-- status:begin -->
 **Stato** (da `docs/ROADMAP.json` via `scripts/status.ps1`, non modificare qui): task done 144/171. Fase in corso: Fase 5 · Fabric peer 1.2 (T-070); Fase 7 · Voce e percezione; Fase 10 · Distribuzione; Fase 11 · Visione: assistente orientato agli obiettivi; Fase 12 · Pannello «Strumento»; Fase 14 · Settimana 28/11–4/12: lotti cloud con sessioni figlie.

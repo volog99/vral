@@ -2,7 +2,7 @@
 
 ## Canonical repository
 
-The canonical RyzhukAssistant control-plane repository is `RyzhukAI/RyzhukAssistant`.
+The canonical RyzhukAssistant control-plane repository is `volog99/vral` (owner decision 2026-12-01; it supersedes `RyzhukAI/RyzhukAssistant`, which keeps the full earlier history).
 
 ## Separation of projects
 
