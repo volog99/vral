@@ -14,6 +14,9 @@ namespace Ryzhuk.Assistant.Tests;
 /// </summary>
 public sealed class HostProcessFixture : IAsyncDisposable
 {
+    private const int StartupTailLines = 40;
+    private static readonly TimeSpan StartupTimeout = TimeSpan.FromSeconds(20);
+
     private readonly Process _server;
 
     private HostProcessFixture(string dataRoot, Process server, int port, string token)
@@ -55,8 +58,24 @@ public sealed class HostProcessFixture : IAsyncDisposable
         var server = Process.Start(psi) ?? throw new InvalidOperationException("impossibile avviare il processo del servizio");
 
         var portFound = new TaskCompletionSource<int>(TaskCreationOptions.RunContinuationsAsynchronously);
+        var tail = new System.Collections.Concurrent.ConcurrentQueue<string>();
+        void Remember(string? line)
+        {
+            if (line is null)
+            {
+                return;
+            }
+
+            tail.Enqueue(line);
+            while (tail.Count > StartupTailLines && tail.TryDequeue(out _))
+            {
+            }
+        }
+
+        server.ErrorDataReceived += (_, e) => Remember(e.Data);
         server.OutputDataReceived += (_, e) =>
         {
+            Remember(e.Data);
             if (e.Data is { } line && line.Contains("Now listening on: http://127.0.0.1:", StringComparison.Ordinal))
             {
                 var portText = line[(line.LastIndexOf(':') + 1)..].Trim();
@@ -72,8 +91,17 @@ public sealed class HostProcessFixture : IAsyncDisposable
         var fixture = new HostProcessFixture(dataRoot, server, 0, token);
         try
         {
-            var port = await portFound.Task.WaitAsync(TimeSpan.FromSeconds(20));
-            return new HostProcessFixture(dataRoot, server, port, token);
+            // A child that died at startup must not look like a slow start: wait for the port OR the exit, and name what happened.
+            var exited = server.WaitForExitAsync();
+            var winner = await Task.WhenAny(portFound.Task, exited, Task.Delay(StartupTimeout));
+            if (winner != portFound.Task)
+            {
+                var state = server.HasExited ? "exited with code " + server.ExitCode : "still running, no listening line within " + StartupTimeout.TotalSeconds + " s";
+                var output = string.Join('\n', tail).Replace(token, "[token]", StringComparison.Ordinal);
+                throw new TimeoutException("the host process did not announce its port: " + state + "; last output:\n" + output);
+            }
+
+            return new HostProcessFixture(dataRoot, server, await portFound.Task, token);
         }
         catch
         {

@@ -13,7 +13,7 @@ namespace Ryzhuk.Assistant.Tests.Mcp;
 /// <summary>MCP1AFIX3: the launch policy is an allowlist (fail closed); name checks run on the normalised resolved path.</summary>
 public sealed class McpLaunchAllowlistTests : IDisposable
 {
-    private readonly string _root = Path.Combine(Path.GetTempPath(), "rz-mcp-allow-" + Guid.NewGuid().ToString("n"));
+    private readonly string _root = Path.Combine(Directory.GetCurrentDirectory(), "rz-mcp-allow-" + Guid.NewGuid().ToString("n")); // under the cwd, not %TEMP%: GetRelativePath across drives (D:\ checkout, C:\ temp) returns an absolute path, so the relative forms would not be relative
     private readonly string _binDir;
     private readonly ToolStore _tools;
     private readonly McpServerStore _servers;
@@ -290,7 +290,9 @@ public sealed class McpLaunchAllowlistTests : IDisposable
 
         Native("node.exe");
         Native("python.exe");
-        return Path.GetRelativePath(Directory.GetCurrentDirectory(), _root);
+        var relative = Path.GetRelativePath(Directory.GetCurrentDirectory(), _root);
+        Assert.False(Path.IsPathRooted(relative), $"the 'relative' root must stay relative (different drive from the cwd?): {relative}");
+        return relative;
     }
 
     // Criteria 1-3: a segment (any, not just the last) ending in a dot or a space is refused, absolute and relative, node and python

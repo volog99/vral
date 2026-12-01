@@ -12,7 +12,7 @@ namespace Ryzhuk.Assistant.Tests.Mcp;
 /// </summary>
 public sealed class McpInterpreterTrampolineTests : IDisposable
 {
-    private readonly string _root = Path.Combine(Path.GetTempPath(), "rz-mcp-tramp-" + Guid.NewGuid().ToString("n"));
+    private readonly string _root = Path.Combine(Directory.GetCurrentDirectory(), "rz-mcp-tramp-" + Guid.NewGuid().ToString("n")); // under the cwd, not %TEMP%: GetRelativePath across drives (D:\ checkout, C:\ temp) returns an absolute path, so the relative forms would not be relative
     private readonly string _binDir;
     private readonly string _owner;
     private readonly string _hostOnlyVariable = "RYZHUK_TEST_HOST_ONLY_" + Guid.NewGuid().ToString("n");

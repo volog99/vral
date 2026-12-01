@@ -29,8 +29,10 @@ public sealed class ProcessStartRequiresApprovalTests : IDisposable
         Directory.CreateDirectory(binDir);
         _shell = Path.Combine(binDir, OperatingSystem.IsWindows() ? "rzshell.exe" : "rzshell");
         File.Copy(OperatingSystem.IsWindows() ? Path.Combine(Environment.SystemDirectory, "cmd.exe") : "/bin/sh", _shell);
-        // A uniquely named long-running binary (30 s) so a test can tell its own grandchild apart from every other process.
-        File.Copy(OperatingSystem.IsWindows() ? Path.Combine(Environment.SystemDirectory, "ping.exe") : "/bin/sleep", Path.Combine(binDir, GrandchildFile));
+        // A uniquely named long-running binary (30 s) so a test can tell its own grandchild apart from every other process. On Linux it is a copy of
+        // the shell (a standalone binary everywhere) that waits on /bin/sleep: a copy of sleep itself exits at once where sleep is a multi-call
+        // binary dispatching on argv[0] (uutils coreutils, ubuntu-26.04).
+        File.Copy(OperatingSystem.IsWindows() ? Path.Combine(Environment.SystemDirectory, "ping.exe") : "/bin/sh", Path.Combine(binDir, GrandchildFile));
         _marker = Path.Combine(binDir, "marker.txt");
         _binDir = binDir;
     }
@@ -60,6 +62,8 @@ public sealed class ProcessStartRequiresApprovalTests : IDisposable
     private CapabilityRequest Request(string arguments) =>
         new(CapabilityIds.ProcessStart, "test", "start test", new Dictionary<string, string> { ["fileName"] = _shell, ["arguments"] = arguments });
 
+    private const string UnixGrandchildArguments = "-c '/bin/sleep 30; exit 0'";
+
     private string GrandchildFile => _grandchildName + (OperatingSystem.IsWindows() ? ".exe" : "");
 
     // Writes a script into the shell's directory (the process working directory) and returns the arguments that run it.
@@ -74,12 +78,12 @@ public sealed class ProcessStartRequiresApprovalTests : IDisposable
     // the grandchild is orphaned and a snapshot-based Kill(entireProcessTree) from the root pid no longer reaches it.
     private string DetachedGrandchildScript() => Script(
         $"@start \"\" /b cmd /c start \"\" /b {GrandchildFile} -n 30 127.0.0.1\r\n",
-        $"( ./{GrandchildFile} 30 & ) &\n");
+        $"( ./{GrandchildFile} {UnixGrandchildArguments} & ) &\n");
 
     // The shell waits for the 30 s grandchild.
     private string LongRunningScript() => Script(
         $"@{GrandchildFile} -n 30 127.0.0.1\r\n",
-        $"./{GrandchildFile} 30\n");
+        $"./{GrandchildFile} {UnixGrandchildArguments}\n");
 
     private bool GrandchildAlive() =>
         Process.GetProcessesByName(_grandchildName).Any(p => { using (p) { return !p.HasExited; } });
