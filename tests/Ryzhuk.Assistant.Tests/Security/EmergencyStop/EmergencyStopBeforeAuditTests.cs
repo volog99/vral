@@ -27,7 +27,10 @@ namespace Ryzhuk.Assistant.Tests.Security.EmergencyStop;
 public sealed class EmergencyStopBeforeAuditTests : IDisposable
 {
     private const string StopRoute = "/v1/assistant/emergency-stop";
-    private static readonly TimeSpan AnswerBudget = TimeSpan.FromSeconds(1);
+    // The budget proves the answer did not wait for any slowed audit write: each one sleeps SlowStopAuditLedger.DefaultDelay,
+    // so an answer under one write's delay cannot have awaited one, and the 3-write window still overlaps the exit that follows.
+    // A fixed 1 s failed on a loaded GitHub runner at 1176 ms (2026-12-01) without any write being awaited.
+    private static readonly TimeSpan AnswerBudget = SlowStopAuditLedger.DefaultDelay;
     private static readonly TimeSpan PollDeadline = TimeSpan.FromSeconds(60);
     private static readonly ActionOrigin Owner = ActionOrigin.OwnerCommandFrom(OriginChannel.LocalCli);
     private readonly List<string> _roots = [];
