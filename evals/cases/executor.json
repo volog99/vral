@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "cases": [
+    {"id":"executor-001","category":"executor","input":"Approvazione esecutore: in attesa prima della scadenza, non concessa dopo","expect":{"steps":["run","poll","past:1","poll"],"expectPolls":["Pending","NotGranted"]}},
+    {"id":"executor-002","category":"executor","input":"Approvazione esecutore ancora valida un minuto prima della scadenza","expect":{"steps":["run","before:1","poll"],"expectPolls":["Pending"]}},
+    {"id":"executor-003","category":"executor","input":"Orologio riportato indietro: l'approvazione torna in attesa","expect":{"steps":["run","past:1","poll","before:1","poll"],"expectPolls":["NotGranted","Pending"]}}
+  ]
+}

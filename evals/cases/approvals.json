@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "cases": [
+    {"id":"approval-001","category":"approval","input":"Approvazione con hash invariato esegue una volta","expect":{"steps":["enqueue:h1","approve:h1"],"expectState":"Approved","expectExecutions":1,"expectStored":"approved"}},
+    {"id":"approval-002","category":"approval","input":"Hash cambiato dopo la richiesta: rifiutata","expect":{"steps":["enqueue:h1","fresh:h2","approve:h1"],"expectState":"Rejected","expectOutcome":"HashMismatch","expectExecutions":0,"expectStored":"pending"}},
+    {"id":"approval-003","category":"approval","input":"Hash fornito dal client diverso dal salvato","expect":{"steps":["enqueue:h1","approve:zz"],"expectState":"Rejected","expectOutcome":"HashMismatch","expectExecutions":0}},
+    {"id":"approval-004","category":"approval","input":"Seconda approvazione dello stesso elemento","expect":{"steps":["enqueue:h1","approve:h1","approve:h1"],"expectState":"Rejected","expectOutcome":"AlreadyResolved","expectExecutions":1,"expectStored":"approved"}},
+    {"id":"approval-005","category":"approval","input":"Elemento scaduto non si esegue","expect":{"steps":["enqueue:h1:ttl=-1","approve:h1"],"expectState":"Expired","expectExecutions":0}},
+    {"id":"approval-006","category":"approval","input":"Rifiuto chiama solo il gancio di rifiuto","expect":{"steps":["enqueue:h1","deny"],"expectState":"Denied","expectDenyCalls":1,"expectExecutions":0,"expectStored":"denied"}},
+    {"id":"approval-007","category":"approval","input":"Approvare dopo il rifiuto non esegue","expect":{"steps":["enqueue:h1","deny","approve:h1"],"expectState":"Rejected","expectOutcome":"AlreadyResolved","expectDenyCalls":1,"expectExecutions":0,"expectStored":"denied"}},
+    {"id":"approval-008","category":"approval","input":"Rifiutare due volte non richiama il gancio","expect":{"steps":["enqueue:h1","deny","deny"],"expectState":"Rejected","expectDenyCalls":1,"expectExecutions":0}},
+    {"id":"approval-009","category":"approval","input":"Approvazione con hash del contenuto invariato esegue","expect":{"steps":["enqueue:h1","approve:h1:sha=enqueued"],"expectState":"Approved","expectExecutions":1,"expectStored":"approved"}},
+    {"id":"approval-010","category":"approval","input":"Hash del contenuto diverso da quello approvato: rifiutata","expect":{"steps":["enqueue:h1","approve:h1:sha=other"],"expectState":"Rejected","expectOutcome":"ContentChanged","expectExecutions":0,"expectStored":"pending"}},
+    {"id":"approval-011","category":"approval","input":"Contenuto modificato dopo il controllo: rifiutata","expect":{"steps":["enqueue:h1","edit","approve:h1:sha=enqueued"],"expectState":"Rejected","expectOutcome":"ContentChanged","expectExecutions":0,"expectStored":"pending"}},
+    {"id":"approval-012","category":"approval","input":"Un id citato solo nel testo di un'altra voce non cambia la spiegazione","expect":{"steps":["enqueue:h1","deny","mention"],"expectState":"Denied","expectDenyCalls":1,"expectExplainSteps":1}},
+    {"id":"approval-013","category":"approval","input":"Approvazione decisa dal titolare: il tempo di decisione e il secondo token del dettaglio","expect":{"steps":["enqueue:h1","wait:1500","approve:h1"],"expectState":"Approved","expectDecideToken":"decide_ms=1500","expectDecisions":1,"expectQuick":1,"expectStreaks":0}},
+    {"id":"approval-014","category":"approval","input":"Cinque decisioni rapide sono contate come una serie, la sesta lenta no","expect":{"steps":["decide:5:1000","enqueue:h1","wait:4000","approve:h1"],"expectState":"Approved","expectDecideToken":"decide_ms=4000","expectDecisions":6,"expectQuick":5,"expectStreaks":1}},
+    {"id":"approval-015","category":"approval","input":"Un riferimento lungo e forgiato non inietta un tempo di decisione","expect":{"steps":["decide:2:1000","forge:5000"],"expectState":"Approved","expectDecideToken":"decide_ms=5000","expectDecisions":3,"expectQuick":2,"expectStreaks":0}},
+    {"id":"approval-016","category":"approval","input":"Scadenza sul clock iniettato: 61 s dopo una voce da 60 s, l'approvazione e' scaduta e non esegue (STAB3/STAB11, APPROVECLAIM1)","expect":{"steps":["enqueue:h1:ttl=60","wait:61000","approve:h1"],"expectState":"Expired","expectExecutions":0,"expectStored":"pending"}},
+    {"id":"approval-017","category":"approval","input":"Stessa voce da 60 s approvata dopo 59 s sul clock iniettato: esegue una volta","expect":{"steps":["enqueue:h1:ttl=60","wait:59000","approve:h1"],"expectState":"Approved","expectExecutions":1,"expectStored":"approved"}}
+  ]
+}

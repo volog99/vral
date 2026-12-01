@@ -1,0 +1,14 @@
+# PAGA-CCNL-DISTACCO-SPEC1 — rapporto cloud
+- FATTO: spec `docs/superpowers/specs/2026-11-02-paga-ccnl-distacco-design.md` (30619 byte). RESTA: approvazione dell'owner. Base f6981e95, head spec 427570c1.
+- `python3 -I scripts/lint-spec.py … --base f6981e95 --owns "" --uses "L2,L3,L4,L28,L31"` exit 0: SPEC OK, nessun WARN.
+- `verify.ps1 -Stage build` exit 0: BUILD PASS 0 errors, 0 warnings; `-Stage fast -NoRestore` exit 0: Passed 8441, Failed 0, Skipped 34. Classi Slow non eseguite (solo documenti).
+- `git diff --stat f6981e95`: 1 spec, 355 insertions (+ questo rapporto); DOCUMENTATION_INDEX non toccato. gitleaks: no leaks found.
+- Riga d'indice proposta: `| docs/superpowers/specs/2026-11-02-paga-ccnl-distacco-design.md | PAG: busta paga sul CCNL logistica (6/12/2024), trasferte, straordinari, distacco IMI (Dir. 2020/1057), crediti di lavoro | bozza |`
+- Decisioni: PAG-D1 il modello locale estrae, CAL verifica i totali e calcola; PAG-D2 regole CCNL come voci DOM datate; PAG-D3 distacco: prima classificazione dei giorni e controllo della dichiarazione IMI, paga ospitante in fase 2.
+- §11: PAG-Q1 quando controllare, Q2 soglia degli avvisi, Q3 distacco in fase 1, Q4 fino a dove arriva il fascicolo, Q5 correzione dell'estrazione (ognuno A/B per esteso con p).
+- Fonti: CCNL logistica rinnovo 6/12/2024 (Legacoop 2024-2025); L. 207/2024 c. 81 + circ. AdE 15/E 2025; D.Lgs. 96/2026 (dir. 2023/970); ELA IMI-PROVE 2025-2026.
+- Codice citato via ref.ps1: AuditLedger.cs:16-894, AssistantDataPaths.cs:5-190, StoredSecretRedaction.cs:8-94, QuarantinedVault.cs:5-110, PathScope.cs:3-173.
+- revisore-codice: VERDICT: APPROVE (1 medium e 2 low corretti: §10 punti 12-13, PAG-06, PAG-D6).
+- revisore-sicurezza: VERDICT: APPROVE (5 medium e 2 low corretti: segnaposto C19, estrattore classe caveau, PathScope, insieme da cancellare, citazioni durevoli, AI Act/GDPR «rischia»).
+- Findings aperti: nessuno high. Proposte alle madri in §10: CAL `Subtract` (p.7), cancellazione in RIC (p.14), profilo/compartimento di LAV (p.1).
+- Conflitti: nessuno con L2/L3/L4/L28/L31. Nuova classe proposta dal revisore per RECURRING-FINDINGS: handle TTL in RAM usato come prova durevole.

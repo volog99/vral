@@ -1,0 +1,36 @@
+{
+  "targets": [
+    {
+      "id": "hetzner-37-27-191-255",
+      "provider": "HetznerSsh",
+      "environment": "unknown",
+      "endpoint": "37.27.191.255",
+      "credentialReference": "secret://ssh/hetzner-37-27-191-255",
+      "defaultRisk": "ReadOnly"
+    },
+    {
+      "id": "hetzner-65-109-225-114",
+      "provider": "HetznerSsh",
+      "environment": "unknown",
+      "endpoint": "65.109.225.114",
+      "credentialReference": "secret://ssh/hetzner-65-109-225-114",
+      "defaultRisk": "ReadOnly"
+    },
+    {
+      "id": "github-ryzhukai",
+      "provider": "GitHub",
+      "environment": "control",
+      "endpoint": "github.com",
+      "credentialReference": "secret://github/ryzhukai",
+      "defaultRisk": "ReadOnly"
+    },
+    {
+      "id": "cloudflare-ryzhukai",
+      "provider": "Cloudflare",
+      "environment": "control",
+      "endpoint": "api.cloudflare.com",
+      "credentialReference": "secret://cloudflare/ryzhukai",
+      "defaultRisk": "ReadOnly"
+    }
+  ]
+}

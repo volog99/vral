@@ -1,0 +1,14 @@
+# CONOSCENZA-DOMINIO-SPEC1 — rapporto
+- FATTO: spec docs/superpowers/specs/2026-11-02-conoscenza-dominio-design.md (30283 byte, 15 sezioni "## "), riga in DOCUMENTATION_INDEX. RESTA: approvazione owner (§12), §10 (kind P11 `norm`, categoria REG/eval `domain`, `corpus/` in SECURITY-PATHS, classe RECURRING-FINDINGS "prova non legata al valore": del coordinatore).
+- Base: task/LACUNE-BASE 2bb8cf5a; head: commit del rapporto su task/CONOSCENZA-DOMINIO-SPEC1 (ultimo commit spec 780b5f5c).
+- verify -Stage build: exit 0, "BUILD PASS (131.4s): 0 errors, 0 warnings". verify -Stage fast -NoRestore: exit 0, "Passed! Failed: 0, Passed: 8441, Skipped: 34". Slow: nessuna classe toccata (solo documenti).
+- gitleaks scan origin/task/LACUNE-BASE: "no leaks found".
+- diff --stat: DOCUMENTATION_INDEX.md +1; conoscenza-dominio-design.md nuovo; questo rapporto.
+- Decisioni: DOM-D1 voci versionate per data dell'evento; DOM-D2 validità + freschezza ⇒ altrimenti «da verificare»; DOM-D3 giurisdizione competente da CompetenceRule; DOM-D5/10b attivazione con valore e chiave legati alla citazione; DOM-D6 playbook ACE a delta.
+- §11: DOM-Q1 freschezza per classe (B, p 0,7); Q2 chi attiva (B, 0,6); Q3 fonte in cabina (B, 0,65); Q4 seme fase 1 (A, 0,75); Q5 competenza incerta (A, 0,6). Nessuna D1-D13 riaperta.
+- Fonti: L. 177/2024 (2024); DM MIT 325/2025 (2025); Dir. (UE) 2024/3237 (2024); ACE arXiv 2510.04618 (2025). Dal rapporto LACUNE, non riaperte.
+- Codice citato (ref.ps1): CompletionVerifier.cs:11-95, EvalModels.cs:5-6, AuditLedger.cs:16-894, OwnerRuleService.cs:30-41, AssistantDataPaths.cs:5-190.
+- revisore-codice: VERDICT: CHANGES (2 MEDIUM, 5 LOW) → corretti; ri-revisione CHANGES su 2 punti (passo 4.3, ICLR) → corretti a 780b5f5c, non ri-rivisti.
+- revisore-sicurezza: VERDICT: CHANGES (1 HIGH, 5 MEDIUM, 2 LOW) → corretti; 2a passata CHANGES (2 MEDIUM) → corretti; 3a passata VERDICT: APPROVE.
+- Conflitti con confini/sorelle: nessuno; P11 kind `norm` (L23) e categoria REG `dominio` (C1) messi in §10 come modifiche alle madri (L27).
+- Perché non nel bot: nessuno script proposto.

@@ -1,0 +1,12 @@
+# DOCSYNC6B — cloud report
+- Base origin/main 4f21c490 → head c1c92af0 (+ this report). Docs only.
+- Files: NEXT.md (+5/-1), docs/process/LEZIONI.md (+1), docs/process/PROCESSO.md (+4); no text deleted (old NEXT title kept as "Superseded title 2026-10-31").
+- Criteria: 1 title + superseded line ✅; 2 SELFIMPROVE1 and AUDITFIX1C open LOWs copied literally into `## Open follow-ups` ✅; 3 LEZIONI PanelBrowserLookupTests line ✅; 4 PROCESSO §3 (2 lines), §5, §9 rules marked "(owner 2026-10-31)" ✅ (§9 notes that it supersedes the 6 slots of 2026-10-20); 5 diff --stat = 3 files ✅.
+- verify -Stage build: exit 0, "BUILD PASS (118.6s): 0 errors, 0 warnings".
+- verify -Stage fast -NoRestore: exit 0, "Passed! - Failed: 0, Passed: 8417, Skipped: 34". Slow classes: none touched, not run.
+- git diff --check: clean. gitleaks scan origin/main: "no leaks found".
+- revisore-codice: VERDICT: APPROVE WITH FIXES (2 LOW). Fixed: "capo" → "proprietario".
+- revisore-sicurezza: VERDICT: APPROVE WITH FIXES (2 LOW, both fixed): §3 rule scoped to the task cycle (owner consents in R13/§15 remain); §5 rule keeps the GATEPOL full gate for security tasks.
+- Open LOW: "batch appena 2 task approvate" does not name the batch kind or say whether the §4 RAM guard still applies (needs an owner decision). The owner decisions in the reports (SELFIMPROVE1: 422 vs 400; AUDITFIX1C: governor_manage and panel) are not yet in NEXT owner items.
+- RECURRING-FINDINGS proposal: a dated owner rule added to PROCESSO.md without a scope, which, read literally, replaces an existing consent or gate.
+- Stop hook flagged src/tests changes; that is a false positive (the diff touches only docs).

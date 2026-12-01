@@ -1,0 +1,246 @@
+{
+ "read_only": [
+  {
+   "argv": [
+    "list",
+    "--json"
+   ],
+   "rc": 0,
+   "stdout": "{\"A-1\": \"chiusa\", \"B-2\": \"in_review\", \"C.3\": \"in_coda\", \"D_4\": \"fallita\", \"\\u00dc6\": \"in_coda\"}\n",
+   "stderr": ""
+  },
+  {
+   "argv": [
+    "list",
+    "--attive",
+    "--json"
+   ],
+   "rc": 0,
+   "stdout": "{\"B-2\": \"in_review\", \"C.3\": \"in_coda\", \"\\u00dc6\": \"in_coda\"}\n",
+   "stderr": ""
+  },
+  {
+   "argv": [
+    "list"
+   ],
+   "rc": 0,
+   "stdout": "A-1 chiusa\nB-2 in_review\nC.3 in_coda\nD_4 fallita\nÜ6 in_coda\n",
+   "stderr": ""
+  },
+  {
+   "argv": [
+    "list",
+    "--attive"
+   ],
+   "rc": 0,
+   "stdout": "B-2 in_review\nC.3 in_coda\nÜ6 in_coda\n",
+   "stderr": ""
+  },
+  {
+   "argv": [
+    "get",
+    "B-2"
+   ],
+   "rc": 0,
+   "stdout": "{\"stato\": \"in_review\", \"branch\": \"task/B-2\", \"worktree\": \"C:/tmp/wt-B-2\", \"pid\": 4242, \"pid_inizio\": 1792400000.5, \"finestra\": \"task-B-2\", \"avvio\": \"2026-10-20T08:00:00+02:00\", \"aggiornato\": \"2026-10-20T08:40:00+02:00\", \"merge\": null, \"gate_log\": null, \"tentativi\": 0, \"note\": \"nota con àccenti e “virgolette”\"}\n",
+   "stderr": ""
+  },
+  {
+   "argv": [
+    "get",
+    "nope"
+   ],
+   "rc": 3,
+   "stdout": "",
+   "stderr": "ERRORE: task not found: nope\n"
+  },
+  {
+   "argv": [
+    "can-launch"
+   ],
+   "rc": 1,
+   "stdout": "FULL\n",
+   "stderr": ""
+  },
+  {
+   "argv": [
+    "cloud-status",
+    "--json"
+   ],
+   "rc": 0,
+   "stdout": "{\"attive\": []}\n",
+   "stderr": ""
+  },
+  {
+   "argv": [
+    "cloud-status"
+   ],
+   "rc": 0,
+   "stdout": "cloud attiva: -\ncloud usd stima: 12.25\ncloud usd impegnato: 12.25\ncloud slot: 0/3 stima attive 0 residuo 999987.75 limite 1000000.0\n",
+   "stderr": ""
+  }
+ ],
+ "sequence": [
+  {
+   "argv": [
+    "add",
+    "NEW1",
+    "--branch",
+    "task/NEW1"
+   ],
+   "rc": 0,
+   "stdout": "OK NEW1 in_coda\n",
+   "stderr": ""
+  },
+  {
+   "argv": [
+    "add",
+    "NEW1"
+   ],
+   "rc": 2,
+   "stdout": "",
+   "stderr": "ERRORE: task exists: NEW1\n"
+  },
+  {
+   "argv": [
+    "add",
+    "bad id"
+   ],
+   "rc": 2,
+   "stdout": "",
+   "stderr": "ERRORE: invalid task id (allowed: letters, digits, . _ -; max 64): 'bad id'\n"
+  },
+  {
+   "argv": [
+    "advance",
+    "NEW1",
+    "--to",
+    "gate",
+    "--dry-run"
+   ],
+   "rc": 0,
+   "stdout": "DRY-RUN NEW1: in_coda -> lanciata -> implementata -> in_review -> gate\n",
+   "stderr": ""
+  },
+  {
+   "argv": [
+    "set-max",
+    "2"
+   ],
+   "rc": 0,
+   "stdout": "OK max_task=2\n",
+   "stderr": ""
+  },
+  {
+   "argv": [
+    "move",
+    "NEW1",
+    "lanciata",
+    "--pid",
+    "777",
+    "--pid-inizio",
+    "1792400000.25"
+   ],
+   "rc": 0,
+   "stdout": "OK NEW1 in_coda -> lanciata\n",
+   "stderr": ""
+  },
+  {
+   "argv": [
+    "advance",
+    "NEW1",
+    "--to",
+    "in_review",
+    "--note",
+    "review please"
+   ],
+   "rc": 0,
+   "stdout": "OK NEW1 lanciata -> implementata\nOK NEW1 implementata -> in_review\n",
+   "stderr": ""
+  },
+  {
+   "argv": [
+    "move",
+    "NEW1",
+    "unita"
+   ],
+   "rc": 2,
+   "stdout": "",
+   "stderr": "ERRORE: illegal move NEW1: in_review -> unita\n"
+  },
+  {
+   "argv": [
+    "move",
+    "NEW1",
+    "gate",
+    "--gate-log",
+    "gate.log"
+   ],
+   "rc": 0,
+   "stdout": "OK NEW1 in_review -> gate\n",
+   "stderr": ""
+  },
+  {
+   "argv": [
+    "move",
+    "NEW1",
+    "bogus"
+   ],
+   "rc": 2,
+   "stdout": "",
+   "stderr": "ERRORE: unknown state: bogus\n"
+  },
+  {
+   "argv": [
+    "cost-add",
+    "--cloud-usd",
+    "1.5"
+   ],
+   "rc": 0,
+   "stdout": "OK cloud_usd_stima=13.75\n",
+   "stderr": ""
+  },
+  {
+   "argv": [
+    "cost-add",
+    "--cloud-usd",
+    "-3"
+   ],
+   "rc": 2,
+   "stdout": "",
+   "stderr": "ERRORE: --cloud-usd must be a finite number in 0..1000\n"
+  },
+  {
+   "argv": [
+    "list",
+    "--json"
+   ],
+   "rc": 0,
+   "stdout": "{\"A-1\": \"chiusa\", \"B-2\": \"in_review\", \"C.3\": \"in_coda\", \"D_4\": \"fallita\", \"\\u00dc6\": \"in_coda\", \"NEW1\": \"gate\"}\n",
+   "stderr": ""
+  },
+  {
+   "argv": [
+    "cloud-status",
+    "--json"
+   ],
+   "rc": 0,
+   "stdout": "{\"attive\": []}\n",
+   "stderr": ""
+  }
+ ],
+ "final_task": {
+  "stato": "gate",
+  "branch": "task/NEW1",
+  "worktree": null,
+  "pid": 777,
+  "finestra": null,
+  "avvio": "2026-10-23T12:16:18+02:00",
+  "aggiornato": "2026-10-23T12:16:18+02:00",
+  "merge": null,
+  "gate_log": "gate.log",
+  "tentativi": 0,
+  "note": "review please",
+  "pid_inizio": 1792400000.25
+ }
+}

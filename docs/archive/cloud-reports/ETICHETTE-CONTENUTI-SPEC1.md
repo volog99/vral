@@ -1,0 +1,10 @@
+ETICHETTE-CONTENUTI-SPEC1: FATTO (solo documenti). Base 30400024, ramo task/ETICHETTE-CONTENUTI-SPEC1, head = ultimo commit del ramo.
+Spec: docs/superpowers/specs/2026-11-03-etichette-contenuti-design.md, 17619 byte (tetto 30720).
+Comandi: lint-spec.py --base 30400024 --owns "" --uses "L3,L12,L20" => SPEC OK (exit 0); verify.ps1 -Stage build => BUILD PASS 0 errors 0 warnings; -Stage fast non eseguito (nessun src/tests toccato); Slow: nessuna.
+Criteri: 1 SPEC OK; 2 EgressSanitizer.cs:11-559 (Sanitize :78), PathScope.cs:3-173, AuditLedger.cs:16-894, CommercialDrafter; IDomainCorpus/DisclosurePolicy non sono codice; 3 fonti: AI Act Reg. 2024/1689 (2024), Code of practice UE marcatura (2026, via rapporto), L. 132/2025 (2025), AGCOM 197/25/CONS (2025), Meta Instagram Content Publishing (2025-26), C2PA (2024-25); 4 L3, L12, L20 citate, pezzi #144/#119/ChannelKind social in §10; 5 §7 ha i test post commerciale senza adv e immagine IA senza etichetta, norme «rischia»/«da verificare»; 6 §11 Q1-Q4 con A/B e p, nessuna OD riaperta; 7 git diff --stat: solo la spec, DOCUMENTATION_INDEX intatto.
+Revisori: revisore-codice VERDICT: OK (3 medie corrette: ordine catena, PlatformLabelSupport spostato in §10, Access di Question/EarlyWarning). revisore-sicurezza VERDICT: FINDINGS, 4 alte corrette (ETC-04 TokenId/consumo atomico, ETC-11 hash ricalcolato, ETC-12 persona a tre stati, registro IA senza No dal modello) più medie ETC-13..16; nessun secondo giro di revisione.
+Riga d'indice proposta: | docs/superpowers/specs/2026-11-03-etichette-contenuti-design.md | ETICHETTE-CONTENUTI (ETC): cancello etichette prima di ogni pubblicazione, bozza |
+Riga per la tabella delle 64 spec: | 5 | 123 | ETICHETTE-CONTENUTI | ETC | etichette-contenuti | nuova; usa #144; legge L3, L12, L20 |
+Decisioni: cancello unico fail-closed con GateToken; modello solo alza le etichette; persona reale IA bloccata in fase 1.
+Conflitti/proposte per confini: riga nuova per «cancello di pubblicazione»; ChannelKind social (GUI L1); #144 e #119 senza riga; posizione del cancello dopo la catena L12.
+Perché non nel bot: nessuno script nuovo.

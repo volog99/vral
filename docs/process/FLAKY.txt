@@ -1,0 +1,13 @@
+# Registry of known flaky xUnit tests (PROCESSO.md section 5, task F4).
+# scripts/verify.ps1 reruns a failed test ONCE, and only if every failed test is listed here.
+# One entry per line: `<FullyQualifiedName> # expires: YYYY-MM-DD` (exactly one space before `#`; the date is UTC, at most 90 days ahead). A class (covers its methods) or a single method. UTF-8, at most 64 KB, a line starting with `#` is a comment line.
+# An entry without the expiry suffix or with an invalid date makes the whole registry invalid (no retry). An entry whose date is before today (UTC) is dropped from the retry set (verify prints `FLAKY EXPIRED <name>`): renew it only after a new sighting.
+# scripts/tests/flaky-registry-selftest.ps1 fails on an entry that can never be retried (security-area name), has no expiry or expires more than 90 days ahead.
+# At least four dot-separated segments (Namespace.Namespace.Namespace.Class); only [A-Za-z0-9_.+<>,[]-` ] characters in the name.
+# Parameterised (Theory) cases carry `(...)` in their name and are never retried.
+# Security-area tests (the `$flakyNeverRetry` word list in scripts/verify.ps1, matched anywhere in the name, e.g. Security, Policy, Approval, Auth, Audit, Sandbox, Mcp, Endpoint, Panel, Mission) are never retried, even if listed.
+# Add an entry only after the flake was seen and reported; remove it when the test is fixed. Today it lists one entry (STAB1 2026-11-27 fixed the tray and port-probe timing tests).
+# 2026-11-23: failed once in the TRUST10 fix fast run, passed 8/8 alone on the same tree; the task touches no opportunity code.
+Ryzhuk.Assistant.Tests.Opportunities.OpportunityScoutWorkerTests.Refused_weekly_waits_for_next_slot # expires: 2026-12-27
+# 2026-11-28: failed once in the BATCH1128F Linux full gate (ReadUntilAsync 15 s timeout; GET /graph/events and PATCH /config start in parallel, so under load the change can be published before the stream subscribes), passed 3/3 alone on the same tree; root-cause task GRAPHSSE1.
+Ryzhuk.Assistant.Tests.GraphSseTests.GraphEvents_riceve_in_tempo_reale_un_cambio_di_modalita_reale # expires: 2026-12-28

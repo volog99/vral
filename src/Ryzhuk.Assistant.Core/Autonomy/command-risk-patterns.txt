@@ -1,0 +1,72 @@
+# CommandRiskClassifier list (PrivilegedBroker plan T2, spec sec. 3). GROW-ONLY: never remove an entry
+# (CommandRiskClassifierTests.EmbeddedList_ContainsMinimalSnapshot_GrowOnly). Format: "<kind> <value> [<value> ...]", "alias <name> <command>"
+# or "<kind> <id> <regex>". Regexes run on normalized text (lower case, no quotes/escapes, aliases and parameter prefixes resolved).
+# Shell aliases resolved to their canonical command.
+alias del remove-item
+alias rm remove-item
+alias ri remove-item
+alias rd remove-item
+alias erase remove-item
+alias rmdir remove-item
+alias sp set-itemproperty
+alias spsv stop-service
+# Native parameter aliases (resolved like command aliases, also in colon syntax).
+alias -drtm -disablerealtimemonitoring
+alias -dbm -disablebehaviormonitoring
+alias -dioavp -disableioavprotection
+alias -dscrptsc -disablescriptscanning
+alias -dips -disableintrusionpreventionsystem
+alias -dbaf -disableblockatfirstseen
+alias -darchsc -disablearchivescanning
+# PowerShell parameters whose unique prefix is expanded to the full name.
+param disablerealtimemonitoring disablebehaviormonitoring disableioavprotection disablescriptscanning disableintrusionpreventionsystem disableblockatfirstseen disablearchivescanning exclusionpath exclusionextension exclusionprocess mapsreporting recurse enabled direction action value startuptype
+# Shell text that lowers the machine security.
+security defender-disable \bset-mppreference\b.*-disable(realtimemonitoring|behaviormonitoring|ioavprotection|scriptscanning|intrusionpreventionsystem|blockatfirstseen|archivescanning)(\s+(?!(\$false|false|0)(\s|$))\S|\s*$)
+security defender-exclusion \b(add|set)-mppreference\b.*-exclusion(path|extension|process)\b
+security defender-maps \bset-mppreference\b.*-mapsreporting\s+(0|disabled)\b
+security defender-registry \breg\s+add\b(?=.*\b(disableantispyware|disableantivirus|disablerealtimemonitoring|disablebehaviormonitoring)\b)(?=.*\s/d\s+(0x)?0*1\b)
+security defender-itemproperty \b(set|new)-itemproperty\b(?=.*\b(disableantispyware|disableantivirus|disablerealtimemonitoring|disablebehaviormonitoring)\b)(?=.*-value\s+(0x)?0*1\b)
+security uac-registry \breg\s+add\b(?=.*\b(enablelua|consentpromptbehavioradmin|promptonsecuredesktop)\b)(?=.*\s/d\s+(0x)?0+\b)
+security uac-itemproperty \b(set|new)-itemproperty\b(?=.*\b(enablelua|consentpromptbehavioradmin|promptonsecuredesktop)\b)(?=.*-value\s+(0x)?0+\b)
+security firewall-off-netsh \bnetsh\s+advfirewall\s+set\s+\S+\s+state\s+off\b
+security firewall-off-legacy \bnetsh\s+firewall\s+set\s+opmode\s+(mode\s*=\s*)?disable\b
+security firewall-off-ps \bset-netfirewallprofile\b.*-enabled\s+(\$false|false|0)\b
+security firewall-rule-off-ps \b(disable-netfirewallrule\b|set-netfirewallrule\b.*-enabled\s+(\$false|false|0)\b)
+security firewall-rule-off-netsh \bnetsh\s+advfirewall\s+firewall\s+set\s+rule\b.*\benable\s*=\s*no\b
+security firewall-allow-in-netsh \bnetsh\s+advfirewall\s+firewall\s+add\s+rule\b(?=.*\bdir\s*=\s*in\b)(?=.*\baction\s*=\s*allow\b)
+security firewall-allow-in-ps \bnew-netfirewallrule\b(?!.*-direction\s+outbound\b)(?!.*-action\s+block\b)
+security user-add \bnet\s+user\b.*\s/add\b
+security user-activate \bnet\s+user\s+\S+\s+/active:yes\b
+security group-add \bnet\s+localgroup\b.*\s/add\b
+security user-add-ps \bnew-localuser\b
+security group-add-ps \badd-localgroupmember\b
+security execution-policy \bset-executionpolicy\b.*\b(unrestricted|bypass)\b
+security service-stop-shell \b(sc\s+(stop|delete)|net\s+stop|stop-service|remove-service)\b.*\b(windefend|wdnissvc|sense|mpssvc|bfe|wscsvc|securityhealthservice|wuauserv|eventlog)\b
+security service-config-shell \bsc\s+config\b(?=.*\b(windefend|wdnissvc|sense|mpssvc|bfe|wscsvc|securityhealthservice|wuauserv|eventlog)\b)(?=.*\bstart=\s*(disabled|demand)\b)
+security service-set-ps \bset-service\b(?=.*\b(windefend|wdnissvc|sense|mpssvc|bfe|wscsvc|securityhealthservice|wuauserv|eventlog)\b)(?=.*-startuptype\s+(disabled|manual)\b)
+security eventlog-clear \b(wevtutil\s+(cl|clear-log)\b|clear-eventlog\b)
+security boot-integrity \bbcdedit\b.*\b(testsigning|nointegritychecks)\s+on\b
+security root-cert \b(certutil\b.*-addstore\s+(-\S+\s+)*root\b|import-certificate\b.*cert:\\localmachine\\root\b)
+security task-system-shell \bschtasks\b(?=.*\s/create\b)(?=.*\s/(ru\s+(nt\s+authority\\)?system|rl\s+highest)\b)
+# Shell text that deletes personal data (user profile folders, wherever named).
+# Paths are matched as written and normalized (repeated separators collapsed, "." and ".." resolved); "users" may end the path,
+# may be drive-relative ("\users") or follow an unresolved ".." ("$env:windir\..\users"). Deleting a drive root deletes Users too.
+delete remove-personal \bremove-item\b.*(\$(env:userprofile|home|env:homepath|env:onedrive\w*)\b|\$\{(env:userprofile|home|env:homepath|env:onedrive\w*)\}|%userprofile%|%homepath%|%onedrive\w*%|(^|[\s=,])~([\\/]|\s|$)|(\b[a-z]:|[\\/][^\\/\s]+[\\/][a-z]\$|\$env:systemdrive|\$\{env:systemdrive\}|%systemdrive%|(^|[\s,=])|\.\.)[\\/]users([\\/]|\s|,|$))
+delete remove-root \bremove-item\b.*(^|[\s,=])(([a-z]:|\$env:systemdrive|\$\{env:systemdrive\}|%systemdrive%|[\\/][^\\/\s]+[\\/][a-z]\$)[\\/]*|[\\/]+)\*?(?=[\s,]|$)
+# A drive-root glob of any length ("C:\**", "C:\?*") deletes the root's content too.
+delete remove-root-glob \bremove-item\b.*(^|[\s,=])(([a-z]:|\$env:systemdrive|\$\{env:systemdrive\}|%systemdrive%|[\\/][^\\/\s]+[\\/][a-z]\$)[\\/]*|[\\/]+)[*?]+(?=[\s,]|$)
+# A wildcard in the first segment under a drive root ("C:\*.*", "C:\U*", "C:\*\*") matches the root's content too, Users included.
+delete remove-root-wildcard \bremove-item\b.*(^|[\s,=])(([a-z]:|\$env:systemdrive|\$\{env:systemdrive\}|%systemdrive%|[\\/][^\\/\s]+[\\/][a-z]\$)[\\/]+|[\\/]+)[^\\/\s,*?]*[*?][^\s,]*(?=[\s,]|$)
+# ".." after a segment of unknown depth ($var, ${var}, %var%, ~) may climb to the drive root, which holds Users (as remove-root).
+delete remove-unresolved-parent \bremove-item\b.*[$%~][^\\/\s,]*[\\/]\.\.(?=[\\/\s,]|$)
+# Typed Broker operations: named targets (spec sec. 3).
+service windefend wdnissvc sense mpssvc bfe wscsvc securityhealthservice wuauserv eventlog
+service-start-off disabled manual demand 3 4
+firewall-inbound in inbound
+firewall-outbound out outbound
+firewall-allow allow
+firewall-block block deny
+firewall-off off false disabled no 0
+task-user system s-1-5-18 localsystem
+task-runlevel highest
+update-suspend pause suspend disable defer stop disabled paused

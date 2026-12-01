@@ -1,0 +1,35 @@
+#!/bin/sh
+# Task traceability (PROC3/PROC4): adds the trailer `Task: <ID>` to the commit message when the task can be derived,
+# from env CLAUDE_TASK_ID, else from the branch name task/<ID>[-<slug>]. An existing `Task:` trailer is never changed.
+# Outside a task branch (e.g. main, no env) nothing is added and the commit is NOT blocked (main merges already carry it).
+# A malformed CLAUDE_TASK_ID is rejected (exit 1). Never rewrites history. Install with scripts/install-hooks.ps1.
+MSG="$1"
+[ -f "$MSG" ] || exit 0
+ID="$CLAUDE_TASK_ID"
+if [ -n "$ID" ]; then
+  case "$ID" in
+    *[!A-Za-z0-9._-]*|[!A-Za-z0-9]*|?????????????????????????????????????????????????????????????????*)
+      echo "commit-msg: CLAUDE_TASK_ID is not a valid task id" >&2; exit 1 ;;
+  esac
+else
+  BR="$(git symbolic-ref --quiet --short HEAD 2>/dev/null)"
+  case "$BR" in
+    task/*)
+      REST="${BR#task/}"
+      # ID = first segment, plus following '-' segments that start with an uppercase letter or a digit (slugs start lowercase)
+      ID="${REST%%-*}"
+      TAIL="${REST#"$ID"}"
+      while [ -n "$TAIL" ]; do
+        T2="${TAIL#-}"
+        SEG="${T2%%-*}"
+        case "$SEG" in
+          [A-Z0-9]*) ID="$ID-$SEG"; TAIL="${T2#"$SEG"}" ;;
+          *) break ;;
+        esac
+      done ;;
+  esac
+fi
+[ -n "$ID" ] || exit 0
+if grep -q '^Task: ' "$MSG"; then exit 0; fi
+git interpret-trailers --in-place --if-exists doNothing --trailer "Task: $ID" "$MSG" || exit 1
+exit 0

@@ -1,0 +1,13 @@
+# TASK048O4 cloud report
+Base 63c3911 (origin/main); head = the commit that adds this file on task/TASK048O4. Tests only, no production change; 1 file changed, 120 insertions (ProfileEndpointTests.cs).
+Verify: -Stage build exit 0 "BUILD PASS: 0 errors, 0 warnings"; -Stage test -Filter Profile exit 0 "Passed 204, Failed 0"; -Stage fast exit 0 "Passed 7477, Skipped 34, Failed 0". ProfileEndpointTests is Slow: it ran here only through -Filter Profile (in-process host, green).
+C1 Accept_MalformedBody_Gives400_NeverAn500: mutation M1 (handler reads the body with ReadFromJsonAsync instead of OwnerRouteKit.ReadAsync) -> "Expected: BadRequest Actual: InternalServerError" on 6 cases; reverted.
+C2 Accept_OversizeBogusCharsetAndWrongContentType_AreRefusedCleanly: M1 -> "Expected: RequestEntityTooLarge Actual: OK"; reverted.
+C3 DEVIATION: a stale hash with a failing audit gives 409 proposal_changed, not the 503 the brief asked for. ProfileService.Refuse swallows IO errors on the deny record by design. Test Accept_StaleHash_WithFailingAudit_IsStillRefused_AndAcceptsNothing; mutation M2 (hash check dropped) -> "Expected: 409 Actual: 200"; reverted. Both reviewers: not a defect (refused, file unchanged). Owner decides whether a refusal with an unwritten audit should be 503.
+C1 partial DEVIATION: an escaped \u0000 or control char inside a valid JSON string gives 409 proposal_changed (audited, no echo), not 400; the raw NUL byte gives 400. Test Accept_EscapedControlCharsInHash_AreRefused_NotEchoed_AndAcceptNothing; M2 -> "Expected: 409 Actual: 200".
+C4 Accept_ValidHash_WithFailingAudit_Gives503_AndLeavesTheFileUnchanged: M3 (profile.accepted audit failure swallowed) -> "Expected: 503 Actual: 200"; reverted.
+C5 not a new test: Put_ByTheOwner_ActivatesTheProfile_AndAcceptActivatesAProposal lines 95-100 already give 200, then 409 no_proposal. C6: all Profile tests green; audit asserts filter by profile.accepted / profile.refused, never raw counts.
+Defects found: none (no 500, no echo, no activation on a refused or unaudited path).
+RECURRING-FINDINGS: [x] production defaults (real 64 KB cap, real ledger) [x] failing audit write tested [x] odd input (NUL, control chars, BOM, utf-7, x-bogus, oversize) [x] prefix-filtered audit [x] mutation red line per criterion.
+Review: revisore-codice VERDICT: APPROVE; revisore-sicurezza VERDICT: CHANGES (high: 0). Its medium (the no-echo check could never fail) is fixed: every malformed input now carries the probe word.
+Open (low): the BOM case is BOM plus truncated JSON, so the 400 comes from the truncation (same as the PUT test); the no-echo check in the escaped-char test passes by construction because the message is static.

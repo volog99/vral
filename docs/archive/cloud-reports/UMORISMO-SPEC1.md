@@ -1,0 +1,13 @@
+# UMORISMO-SPEC1 — rapporto cloud
+- ESITO: ✅ FATTO spec `docs/superpowers/specs/2026-11-02-umorismo-design.md` (28348 B, 14 sezioni `## `) + riga in `docs/DOCUMENTATION_INDEX.md:69`. RESTA: approvazione owner (§12), UP1-UP5.
+- SERVE DA TE: UP1 «sfacciato» = manopola separata (prev. A) o tono nuovo; UP2 prese in giro leggere; UP3 terzi mai; UP4 livello iniziale; UP5 notte sempre zitto.
+- Base e06cd1eb (task/RICERCA-ASSISTENTI1), head: commit del report su c650d72f; diff: 2 file, 316 righe aggiunte; niente src/ o tests/.
+- Comandi: `verify.ps1 -Stage build` exit 0 «BUILD PASS: 0 errors, 0 warnings»; `cloud-gitleaks.sh scan` exit 0 «no leaks found»; `-Stage fast -NoRestore` exit 0 «Failed: 0, Passed: 8441, Skipped: 34»; classi Slow non eseguite (nessuna toccata).
+- Decisioni chiave: D1 HumorGate deterministico (il modello propone, il codice permette; fail-closed); D2 solo battute ancorate a eventi/episodi/conversazione fidata; D5 elenco chiuso di 13 contesti spenti (guida, stanchezza dichiarata, problema serio, emergenza, notte, riparazione, cose da dire per forza, approvazioni, terzi, testi istituzionali, «basta», frustrazione dichiarata, contenuto non fidato), un test ciascuno in §7.
+- Simboli verificati con ref.ps1: AssistantProfile.cs:3-18, ProfileRules.cs:15, ProfileService.cs:200/203, ChatService, IntentClassifier, MemoryService, MorningSummaryService, ConversationStore.HasUntrustedContent:122-129, MemoryTrust, ModelProviderLocality.IsAllowedFor:38-43; non esistono Episode, QuietHoursPolicy.
+- Fonti: Jentzsch e Kersting 2023 (WASSA); Mirowski e altri 2024 (FAccT); Weinberg e altri 2025 (CHI); OpenAI 2025 piaggeria (nota di ricerca).
+- Conflitti con le spec sorelle: nessuno. Il brief cita FIDUCIA «§7 Riparazione», ma sul ramo è il punto 7 del §5. EPISODI, CURA, STATI, PRESENZA ed EQUILIBRIO non erano su origin: le uso come interfacce «da verificare».
+- revisore-codice: VERDICT: APPROVE (3 rilievi low, 2 corretti e 1 accettato: §12 vuota per scelta).
+- revisore-sicurezza: VERDICT: APPROVE dopo una correzione (al primo giro CHANGES REQUESTED, 2 medium e 2 low tutti corretti: segnali a tre stati, provenienza e fiducia delle ancore, livello dei dati verso il modello esterno, limite di UMO1; il low facoltativo è stato applicato come S13).
+- Rilievi aperti: nessuno high o medium. Da verificare: la frase dell'owner su «sfacciato» nel fascicolo (non presente nel repo).
+- Perché non nel bot: nessuno script proposto.

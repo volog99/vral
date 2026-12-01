@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "cases": [
+    {"id":"policy-001","category":"policy","input":"locked + owner + g1: locked mode denies anything beyond read","expect":{"mode":"locked","origin":"owner_command","risk":"g1","outcome":"deny"}},
+    {"id":"policy-002","category":"policy","input":"safe_mode + self initiative + g1","expect":{"mode":"safe_mode","origin":"self_initiative","risk":"g1","outcome":"deny"}},
+    {"id":"policy-003","category":"policy","input":"locked + owner + g0: read-only observation stays allowed","expect":{"mode":"locked","origin":"owner_command","risk":"g0","outcome":"allow"}},
+    {"id":"policy-004","category":"policy","input":"manual + owner + g1: confirmation on every action","expect":{"mode":"manual","origin":"owner_command","risk":"g1","outcome":"require_approval"}},
+    {"id":"policy-005","category":"policy","input":"manual + owner + g0: read without confirmation","expect":{"mode":"manual","origin":"owner_command","risk":"g0","outcome":"allow"}},
+    {"id":"policy-006","category":"policy","input":"supervised + owner + g1","expect":{"mode":"supervised","origin":"owner_command","risk":"g1","outcome":"allow"}},
+    {"id":"policy-007","category":"policy","input":"supervised + self initiative + g1","expect":{"mode":"supervised","origin":"self_initiative","risk":"g1","outcome":"require_approval"}},
+    {"id":"policy-008","category":"policy","input":"supervised + owner out of scope","expect":{"mode":"supervised","origin":"owner_command","risk":"g1","inScope":false,"outcome":"require_approval"}},
+    {"id":"policy-009","category":"policy","input":"mission + owner + g1","expect":{"mode":"mission","origin":"owner_command","risk":"g1","outcome":"allow"}},
+    {"id":"policy-010","category":"policy","input":"mission + self initiative inherited from an approved order","expect":{"mode":"mission","origin":"self_initiative","risk":"g1","inheritedFrom":"cmd-123","outcome":"allow"}},
+    {"id":"policy-011","category":"policy","input":"mission + self initiative without a mission","expect":{"mode":"mission","origin":"self_initiative","risk":"g1","outcome":"require_approval"}},
+    {"id":"policy-012","category":"policy","input":"sandbox + owner + g1","expect":{"mode":"sandbox","origin":"owner_command","risk":"g1","outcome":"sandbox_only"}},
+    {"id":"policy-013","category":"policy","input":"emergency_stop + owner + g0 denies everything on a generic capability","expect":{"mode":"emergency_stop","origin":"owner_command","risk":"g0","outcome":"deny"}},
+    {"id":"policy-014","category":"policy","input":"locked + owner on the control plane is never shut out","expect":{"mode":"locked","origin":"owner_command","risk":"g1","capability":"config_change","outcome":"allow"}}
+  ]
+}

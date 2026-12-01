@@ -1,0 +1,13 @@
+# SPOTLIGHT2 report
+- Base adad974 (origin/main), head f1c37a2 + this report. Diff: 5 files, +62/-6 (UntrustedText.cs 6, PlannerLeakGuard.cs 14, ArchitectureTests.cs 2, ChatExecutorRoutingTaintTests.cs 20, PlannerLeakGuardTests.cs 26).
+- Fix: PlannerLeakGuard compares both sides as NormaliseText(DefangDelimiters(StripInvisible(x))); DefangDelimiters extracted from Spotlight (same regex/options, Spotlight unchanged); NormaliseText has no hunk; MinTextLength on the comparable form.
+- verify -Stage build: exit 0, "BUILD PASS: 0 errors, 0 warnings". Filter Quarantine|Spotlight|Chat|PlannerLeakGuard|UntrustedTextGate: exit 0, "Passed: 446, Failed: 0". -Stage fast -NoRestore: exit 0, "Passed: 7482, Failed: 0, Skipped: 34".
+- C1 red first: Spotlighted_memory_with_a_private_use_character_is_still_refused_in_a_tainted_conversation failed at ChatExecutorRoutingTaintTests.cs:334 (got Ok, not Rejected); now green.
+- C2 red first: A_live_text_is_still_flagged_after_spotlighting (U+E000 and <<untrusted:) failed at PlannerLeakGuardTests.cs:74; U+2028 was ALREADY green before (NormaliseText drops LineSeparator, the brief's premise was wrong for that case); kept as a regression guard.
+- C3: Text_left_short_after_stripping_invisible_characters_is_not_flagged green before and after; mutation with the threshold removed made it red at PlannerLeakGuardTests.cs:84; restored.
+- C4: mutation back to NormaliseText-only turned C1 and C2 red again (3 failed); restored.
+- C5: all existing PlannerLeakGuard, UntrustedTextGate, Spotlight and Chat tests green (446 above).
+- [modifica-test] ArchitectureTests: Security may now depend on Safety (Safety is a leaf module, so no cycle). This was needed because the brief allows the shared helper in UntrustedText.
+- Slow classes: none touched. Not run here: the Windows-only tests.
+- revisore-codice: VERDICT: APPROVE (minor: DefangDelimiters is public, accepted). revisore-sicurezza: VERDICT: APPROVE. It also proposes a new recurring-finding class: a substring guard must compare in the transformed form of every rewriter on the egress path.
+- Open findings: none high or medium. gitleaks: no leaks found.

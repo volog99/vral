@@ -1,0 +1,16 @@
+use_default_settings: true
+
+general:
+  instance_name: ryzhuk-local
+
+search:
+  safe_search: 1
+  formats:
+    - html
+    - json
+
+server:
+  # Replace locally with the output of `openssl rand -hex 32`; never commit a real value.
+  secret_key: "CHANGE_ME_run_openssl_rand_hex_32"
+  limiter: false      # loopback only (127.0.0.1:8888)
+  image_proxy: false

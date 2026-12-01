@@ -1,0 +1,34 @@
+{
+  "mode": "dryrun",
+  "thresholds": {
+    "high": 86,
+    "low": 76
+  },
+  "kill_list": [
+    { "name": "NitroSense", "min_age_min": 10, "condition": "no_window" },
+    { "name": "NVIDIA Overlay", "min_age_min": 10, "condition": "no_window" },
+    { "name": "CrossDeviceService", "min_age_min": 10, "condition": "no_window" },
+    { "name": "CrossDeviceResume", "min_age_min": 10, "condition": "no_window" },
+    { "name": "WhatsApp.Root", "min_age_min": 10, "condition": "no_window" },
+    { "name": "PhoneExperienceHost", "min_age_min": 10, "condition": "no_window" },
+    { "name": "AMDRSSrcExt", "min_age_min": 10, "condition": "no_window" },
+    { "name": "RadeonSoftware", "min_age_min": 10, "condition": "no_window" },
+    { "name": "GooglePlayGamesServices", "min_age_min": 10, "condition": "no_window" },
+    { "name": "WidgetBoard", "min_age_min": 10, "condition": "no_window" },
+    { "name": "AcerService", "min_age_min": 10, "condition": "no_window" },
+    { "name": "AcerQAAgent", "min_age_min": 10, "condition": "no_window" },
+    { "name": "node", "cmdline_contains": "easybook\\node_modules\\next", "min_age_min": 10, "condition": "no_window", "allow_listening": true }
+  ],
+  "protect": [
+    "claude",
+    "ollama",
+    "python",
+    "dotnet",
+    "git",
+    "Ryzhuk.Assistant.Host",
+    "chrome",
+    "msedgewebview2",
+    "node"
+  ],
+  "heuristic_enabled": false
+}

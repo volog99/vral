@@ -1,0 +1,18 @@
+﻿# CLOUD2 report (A launcher, F parity, G recording)
+Base fa55a1c (origin/cloud/BASE-1022), head dcb0c29 (+ this report commit). Template sha256 0d7fe2db...a3657 (docs/process/cloud-prompt.md).
+Commands: scripts/tests/cloud2-selftest.ps1 exit 0 "ALL PASS" (red first: failed before the scripts existed); verify -Stage build exit 0 "BUILD PASS 0 errors, 0 warnings"; verify -Stage fast -NoRestore exit 0 "Passed 5853, Failed 0, Skipped 34" (run before the review fixes; later commits touch only scripts/docs).
+Dry-run: cloud-launch.ps1 -Id DEMO1 -Base cloud/BASE-1022 -DryRun printed PARITY OK, BRIEF OK, REFS OK and a valid PAYLOAD-JSON, exit 0.
+Files (git diff --stat vs base): cloud-launch.ps1, cloud-parity-check.ps1, cloud-prompt.md, cloud-parity.hashes, cloud2-selftest.ps1 (new); CLOUD-RUNBOOK.md, PROCESSO.md (cited), SECURITY-PATHS.txt (5 paths routed to security review).
+revisore-codice: CHANGES (0 high, 3 medium, 5 low); fixed ls-remote base check, multi-line/bold Refs, UTF-8 stdout, strict runs json, \z anchors, root trim.
+revisore-sicurezza: CHANGES (0 high, 2 medium, 2 low); fixed scan-after-commit order, push-restriction parity rule, security routing, brief header forging, \z anchors.
+Open (low, not fixed): cloud-runs.json write is Move-Item not File.Replace; hostile cases for >64 KB brief and BOM/NUL brief untested; hash list is still editable by its own branch (now security-routed); a Windows PowerShell 5.1 run was NOT done (pwsh 7.6 on Linux only).
+Not run here: Slow classes (none touched), gitleaks (binary missing: regex scan of the added lines found nothing), fake gh (no gh use in the scripts). Hook note: stop-gate flagged src/tests only because of base-vs-main distance; this diff touches none.
+RECURRING-FINDINGS ticked: red-first ok; odd input (\z, newline, forged header) ok; failure paths deny ok; concurrent callers n/a; new class proposed: integrity pin editable by its own branch.
+
+## Fix round 2
+TASK block: base sha for the parity check = fa55a1ccd327ed0514caf11583249165a778b60a (origin/cloud/BASE-1022). VERIFY BY HAND: `pwsh -NoProfile -File scripts/cloud-parity-check.ps1 -Ref fa55a1ccd327ed0514caf11583249165a778b60a` must print PARITY OK. cloud-parity.hashes was regenerated at that sha (-UpdateHashes, a file outside the brief's Touches list, required by item 2). Against the working tree it reports STALE for CLOUD-RUNBOOK.md because this branch changed the runbook: regenerate after merge.
+Head: see git log (last commit "CLOUD2FIX: ..."). Forged-header check now: NFKC + strip Cf + split on CR/VT/FF/FS-RS/U+0085/U+2028/U+2029, then `^(list prefix|non-alnum)*(ID|Base[\W_]*branch|Working[\W_]*branch)[non-alnum]*[:]` per line; regex written with ASCII escapes only (PS 5.1 reads BOM-less files as ANSI).
+Commands: cloud2-selftest.ps1 red first (13 FAIL on new cases) then `ALL PASS` exit 0; verify.ps1 -Stage build exit 0 "BUILD PASS: 0 errors, 0 warnings"; parity at base sha PARITY OK (9 rules).
+revisore-codice: APPROVE WITH FIXES on 613bcc3 (stale hash judged against working tree, see above; U+2028 literals: fixed).
+revisore-sicurezza: APPROVE WITH FIXES; fixed the {0,12} prefix regression and label normalisation (spaces/tab/NBSP/_/zero-width/fullwidth); added ASCII-only test.
+Open (low): homoglyph letters (Cyrillic I) and labels with letters around them (`Task ID:`) still pass; structural fix = per-launch nonce fence around the brief in cloud-prompt.md; CLOUD-RUNBOOK.md:101 and cloud-parity-check.ps1:10 prose still omit the runbook from the hashed list. Not re-reviewed after the last regex change. gitleaks missing: regex scan of changed files found nothing. PS 5.1 run not done.

@@ -1,0 +1,284 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "allow": [
+      "Bash(powershell -NoProfile -File scripts/verify.ps1)",
+      "Bash(powershell -NoProfile -File scripts/verify.ps1 *)",
+      "Bash(dotnet restore *)",
+      "Bash(dotnet --list-sdks)",
+      "Bash(git status*)",
+      "Bash(git diff *)",
+      "Bash(git log *)",
+      "Bash(git show *)",
+      "Bash(git worktree list*)",
+      "Bash(git rev-parse *)",
+      "Bash(powershell -NoProfile -File scripts/status.ps1)",
+      "Bash(powershell -NoProfile -File scripts/status.ps1 *)",
+      "PowerShell(powershell -NoProfile -File scripts/status.ps1)",
+      "PowerShell(powershell -NoProfile -File scripts/status.ps1 *)",
+      "Bash(powershell -NoProfile -File scripts/check-docs.ps1)",
+      "Bash(powershell -NoProfile -File scripts/check-docs.ps1 *)",
+      "PowerShell(powershell -NoProfile -File scripts/check-docs.ps1)",
+      "PowerShell(powershell -NoProfile -File scripts/check-docs.ps1 *)",
+      "Bash(powershell -NoProfile -File scripts/lint-brief.ps1)",
+      "Bash(powershell -NoProfile -File scripts/lint-brief.ps1 *)",
+      "PowerShell(powershell -NoProfile -File scripts/lint-brief.ps1)",
+      "PowerShell(powershell -NoProfile -File scripts/lint-brief.ps1 *)",
+      "Bash(powershell -NoProfile -File scripts/pick-reviewer.ps1)",
+      "Bash(powershell -NoProfile -File scripts/pick-reviewer.ps1 *)",
+      "PowerShell(powershell -NoProfile -File scripts/pick-reviewer.ps1)",
+      "PowerShell(powershell -NoProfile -File scripts/pick-reviewer.ps1 *)",
+      "Bash(powershell -NoProfile -File scripts/ref.ps1)",
+      "Bash(powershell -NoProfile -File scripts/ref.ps1 *)",
+      "PowerShell(powershell -NoProfile -File scripts/ref.ps1)",
+      "PowerShell(powershell -NoProfile -File scripts/ref.ps1 *)",
+      "Bash(powershell -NoProfile -File scripts/sync-git.ps1)",
+      "PowerShell(powershell -NoProfile -File scripts/sync-git.ps1)",
+      "Bash(git branch --list)",
+      "Bash(git branch -a)",
+      "Bash(git branch -vv)",
+      "Bash(git branch --show-current)",
+      "Bash(git worktree prune)",
+      "Bash(git add *)",
+      "Bash(git commit *)",
+      "Bash(git merge --no-ff *)",
+      "Bash(powershell -NoProfile -File scripts/sync-git.ps1 *)",
+      "PowerShell(powershell -NoProfile -File scripts/sync-git.ps1 *)",
+      "Bash(git worktree add *)",
+      "Bash(git push origin task/*)",
+      "PowerShell(git push origin task/*)",
+      "Bash(git push -q origin task/*)",
+      "PowerShell(git push -q origin task/*)",
+      "Bash(git push -u origin task/*)",
+      "PowerShell(git push -u origin task/*)",
+      "PowerShell(powershell -NoProfile -File scripts/verify.ps1)",
+      "PowerShell(powershell -NoProfile -File scripts/verify.ps1 *)",
+      "Bash(powershell -NoProfile -File scripts/agent-usage.ps1)",
+      "Bash(powershell -NoProfile -File scripts/agent-usage.ps1 *)",
+      "PowerShell(powershell -NoProfile -File scripts/agent-usage.ps1)",
+      "PowerShell(powershell -NoProfile -File scripts/agent-usage.ps1 *)",
+      "Bash(powershell -NoProfile -File scripts/check-instruction-drift.ps1)",
+      "Bash(powershell -NoProfile -File scripts/check-instruction-drift.ps1 *)",
+      "PowerShell(powershell -NoProfile -File scripts/check-instruction-drift.ps1)",
+      "PowerShell(powershell -NoProfile -File scripts/check-instruction-drift.ps1 *)",
+      "Bash(powershell -NoProfile -File scripts/ci-failures.ps1)",
+      "Bash(powershell -NoProfile -File scripts/ci-failures.ps1 *)",
+      "PowerShell(powershell -NoProfile -File scripts/ci-failures.ps1)",
+      "PowerShell(powershell -NoProfile -File scripts/ci-failures.ps1 *)",
+      "Bash(powershell -NoProfile -File scripts/close-task.ps1)",
+      "Bash(powershell -NoProfile -File scripts/close-task.ps1 *)",
+      "PowerShell(powershell -NoProfile -File scripts/close-task.ps1)",
+      "PowerShell(powershell -NoProfile -File scripts/close-task.ps1 *)",
+      "Bash(powershell -NoProfile -File scripts/cloud-cost-report.ps1)",
+      "Bash(powershell -NoProfile -File scripts/cloud-cost-report.ps1 *)",
+      "PowerShell(powershell -NoProfile -File scripts/cloud-cost-report.ps1)",
+      "PowerShell(powershell -NoProfile -File scripts/cloud-cost-report.ps1 *)",
+      "Bash(powershell -NoProfile -File scripts/context-pack.ps1)",
+      "Bash(powershell -NoProfile -File scripts/context-pack.ps1 *)",
+      "PowerShell(powershell -NoProfile -File scripts/context-pack.ps1)",
+      "PowerShell(powershell -NoProfile -File scripts/context-pack.ps1 *)",
+      "Bash(powershell -NoProfile -File scripts/gate-ledger.ps1)",
+      "Bash(powershell -NoProfile -File scripts/gate-ledger.ps1 *)",
+      "PowerShell(powershell -NoProfile -File scripts/gate-ledger.ps1)",
+      "PowerShell(powershell -NoProfile -File scripts/gate-ledger.ps1 *)",
+      "Bash(powershell -NoProfile -File scripts/gate-summary.ps1)",
+      "Bash(powershell -NoProfile -File scripts/gate-summary.ps1 *)",
+      "PowerShell(powershell -NoProfile -File scripts/gate-summary.ps1)",
+      "PowerShell(powershell -NoProfile -File scripts/gate-summary.ps1 *)",
+      "Bash(powershell -NoProfile -File scripts/lint-agents.ps1)",
+      "Bash(powershell -NoProfile -File scripts/lint-agents.ps1 *)",
+      "PowerShell(powershell -NoProfile -File scripts/lint-agents.ps1)",
+      "PowerShell(powershell -NoProfile -File scripts/lint-agents.ps1 *)",
+      "Bash(powershell -NoProfile -File scripts/lint-automazioni.ps1)",
+      "Bash(powershell -NoProfile -File scripts/lint-automazioni.ps1 *)",
+      "PowerShell(powershell -NoProfile -File scripts/lint-automazioni.ps1)",
+      "PowerShell(powershell -NoProfile -File scripts/lint-automazioni.ps1 *)",
+      "Bash(powershell -NoProfile -File scripts/lint-docs-size.ps1)",
+      "Bash(powershell -NoProfile -File scripts/lint-docs-size.ps1 *)",
+      "PowerShell(powershell -NoProfile -File scripts/lint-docs-size.ps1)",
+      "PowerShell(powershell -NoProfile -File scripts/lint-docs-size.ps1 *)",
+      "Bash(powershell -NoProfile -File scripts/lint-rapporto.ps1)",
+      "Bash(powershell -NoProfile -File scripts/lint-rapporto.ps1 *)",
+      "PowerShell(powershell -NoProfile -File scripts/lint-rapporto.ps1)",
+      "PowerShell(powershell -NoProfile -File scripts/lint-rapporto.ps1 *)",
+      "Bash(powershell -NoProfile -File scripts/lint-strumenti.ps1)",
+      "Bash(powershell -NoProfile -File scripts/lint-strumenti.ps1 *)",
+      "PowerShell(powershell -NoProfile -File scripts/lint-strumenti.ps1)",
+      "PowerShell(powershell -NoProfile -File scripts/lint-strumenti.ps1 *)",
+      "Bash(powershell -NoProfile -File scripts/lint-tests.ps1)",
+      "Bash(powershell -NoProfile -File scripts/lint-tests.ps1 *)",
+      "PowerShell(powershell -NoProfile -File scripts/lint-tests.ps1)",
+      "PowerShell(powershell -NoProfile -File scripts/lint-tests.ps1 *)",
+      "Bash(powershell -NoProfile -File scripts/scan-range-guard.ps1)",
+      "Bash(powershell -NoProfile -File scripts/scan-range-guard.ps1 *)",
+      "PowerShell(powershell -NoProfile -File scripts/scan-range-guard.ps1)",
+      "PowerShell(powershell -NoProfile -File scripts/scan-range-guard.ps1 *)",
+      "Bash(powershell -NoProfile -File scripts/select-tests.ps1)",
+      "Bash(powershell -NoProfile -File scripts/select-tests.ps1 *)",
+      "PowerShell(powershell -NoProfile -File scripts/select-tests.ps1)",
+      "PowerShell(powershell -NoProfile -File scripts/select-tests.ps1 *)",
+      "Bash(powershell -NoProfile -File scripts/smoke-panel.ps1)",
+      "Bash(powershell -NoProfile -File scripts/smoke-panel.ps1 *)",
+      "PowerShell(powershell -NoProfile -File scripts/smoke-panel.ps1)",
+      "PowerShell(powershell -NoProfile -File scripts/smoke-panel.ps1 *)"
+    ],
+    "ask": [],
+    "deny": [
+      "Read(**/bin/**)",
+      "Read(**/obj/**)",
+      "Read(**/TestResults/**)",
+      "Read(**/.vs/**)",
+      "Bash(git push --force*)",
+      "Bash(git push -f*)",
+      "Bash(git push *--force*)",
+      "PowerShell(git push --force*)",
+      "PowerShell(git push -f*)",
+      "PowerShell(git push *--force*)",
+      "Bash(git push *:main*)",
+      "Bash(git push *heads/main*)",
+      "Bash(git push * main*)",
+      "Bash(git push *:master*)",
+      "Bash(git push *heads/master*)",
+      "Bash(git push * master*)",
+      "Bash(git push *+*)",
+      "Bash(git push * -f*)",
+      "Bash(git push *--mirror*)",
+      "Bash(git push *--all*)",
+      "Bash(git push *--delete*)",
+      "Bash(git push * -d*)",
+      "Bash(git push * :*)",
+      "Bash(git push *--receive-pack*)",
+      "Bash(git push *--exec*)",
+      "PowerShell(git push *:main*)",
+      "PowerShell(git push *heads/main*)",
+      "PowerShell(git push * main*)",
+      "PowerShell(git push *:master*)",
+      "PowerShell(git push *heads/master*)",
+      "PowerShell(git push * master*)",
+      "PowerShell(git push *+*)",
+      "PowerShell(git push * -f*)",
+      "PowerShell(git push *--mirror*)",
+      "PowerShell(git push *--all*)",
+      "PowerShell(git push *--delete*)",
+      "PowerShell(git push * -d*)",
+      "PowerShell(git push * :*)",
+      "PowerShell(git push *--receive-pack*)",
+      "PowerShell(git push *--exec*)",
+      "mcp__claude_ai_Miro",
+      "mcp__claude_ai_Macaly_Cloud",
+      "mcp__claude_ai_Google_Drive"
+    ],
+    "disableBypassPermissionsMode": "disable"
+  },
+  "subagentPromptCacheTtl": "1h",
+  "env": {
+    "DOTNET_NOLOGO": "1",
+    "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+    "DOTNET_CLI_UI_LANGUAGE": "en",
+    "CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH": "1"
+  },
+  "enabledPlugins": {
+    "miro@claude-plugins-official": false
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/cloud-session-start.sh\"",
+            "timeout": 330
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "powershell -NoProfile -File \"$CLAUDE_PROJECT_DIR/.claude/hooks/guard-dotnet.ps1\"",
+            "timeout": 15
+          },
+          {
+            "type": "command",
+            "command": "powershell -NoProfile -File \"$CLAUDE_PROJECT_DIR/.claude/hooks/guard-git.ps1\"",
+            "timeout": 15
+          }
+        ]
+      },
+      {
+        "matcher": "Read",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "powershell -NoProfile -File \"$CLAUDE_PROJECT_DIR/.claude/hooks/guard-read.ps1\"",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "matcher": "Edit|Write|MultiEdit|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "powershell -NoProfile -File \"$CLAUDE_PROJECT_DIR/.claude/hooks/guard-sources.ps1\"",
+            "timeout": 10
+          },
+          {
+            "type": "command",
+            "command": "powershell -NoProfile -File \"$CLAUDE_PROJECT_DIR/.claude/hooks/guard-tests.ps1\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "matcher": "esploratore|implementatore-dotnet|implementatore-pannello-script|revisore-codice|revisore-sicurezza|sincronizzatore-doc",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "powershell -NoProfile -File \"$CLAUDE_PROJECT_DIR/.claude/hooks/report-contract.ps1\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "InstructionsLoaded": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "powershell -NoProfile -File \"$CLAUDE_PROJECT_DIR/.claude/hooks/instructions-log.ps1\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "powershell -NoProfile -File \"$CLAUDE_PROJECT_DIR/.claude/hooks/stop-gate.ps1\"",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "powershell -NoProfile -File \"$CLAUDE_PROJECT_DIR/.claude/hooks/format-cs.ps1\"",
+            "timeout": 25
+          }
+        ]
+      }
+    ]
+  }
+}

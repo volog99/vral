@@ -1,0 +1,12 @@
+# LIMITI2 cloud report
+- Base origin/main 250da4aa4ba830c3cad08a21c77227176a18ea30; code head 4f316c51fdf6a47349f085d6ade01cefb422a988 (branch task/LIMITI2).
+- Red: cloud2-selftest before the code, exit 1, `FAILED: 12` (e.g. `FAIL L dry-run potenza prints TIER and MODEL opus`, `FAIL L limiti exit 3 refuses before the slot`, `FAIL L fail closed: missing limiti.py`, `FAIL L real launch logs the launch after cloud-start`). Existing cases were green.
+- Green: `powershell -NoProfile -File scripts/tests/cloud2-selftest.ps1`, exit 0, `ALL PASS` (108 PASS, pwsh on Linux).
+- verify -Stage build, exit 0: `BUILD PASS (145s): 0 errors, 0 warnings`. verify -Stage fast -NoRestore, exit 0: `Failed: 0, Passed: 7159, Skipped: 34`. Slow classes not run here (none touched).
+- Criteria: 1 = L dry-run potenza / normale / `--active` from slot line / payload model; 2 = L limiti exit 3; 3 = L fail closed: exit 5, no TIER line, bad slot line, missing limiti.py (plus two TIER lines, upper-case tier, missing stato.py); 4 = L real launch logs after cloud-start, L log-launch failure warns, L dry-run WOULD log-launch; 5 = cloud-launch.ps1 .DESCRIPTION step 7b and step 8; 6 = ASCII-only case and every earlier case still pass.
+- Files: scripts/cloud-launch.ps1 (+46/-7), scripts/tests/cloud2-selftest.ps1 (+56/-1).
+- RECURRING-FINDINGS: red-first ok; fail closed ok (L fail closed:*); untrusted output parsing ok (LF/CRLF split, exact TIER line, refusal line sanitized: L exit 3 with a control char); check-then-act atomic: log-launch now runs under the runs lock.
+- revisore-codice: VERDICT: APPROVE (3 lows: case-exact match, duplicate-TIER and missing-stato tests, all fixed in 4f316c5).
+- revisore-sicurezza: VERDICT: CHANGES (medium: log-launch after unlock, a race), fixed in 4f316c5, re-review VERDICT: APPROVE.
+- Open (optional): no test fails if UnlockRuns moves back above log-launch (a lock probe only works on Windows). The payload also gains a `tier` field next to `model`. The cloud-start "stato.py missing" exit changed from 2 to 1 (the new check comes first, also with -DryRun).
+- Suggested class for RECURRING-FINDINGS (sicurezza): limits/accounting write after the lock is released.

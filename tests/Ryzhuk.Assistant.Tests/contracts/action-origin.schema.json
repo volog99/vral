@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ryzhukai.net/schemas/rz.data.action_origin/1.0.json",
+  "title": "rz.data.action_origin 1.0 (D2, RFC-008)",
+  "description": "Origine di un'azione secondo la regola di autorita' ADR-079: ogni azione ha un'origine, e la sua natura decide se serve conferma.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "type"
+  ],
+  "properties": {
+    "type": {
+      "description": "owner_command: ordine da canale autenticato del proprietario, eseguito senza conferma entro il perimetro. self_initiative: decisione dell'assistente o azione fuori dal perimetro dell'ordine, sempre require_approval. untrusted_content: testo da pagine web, file, email, tool o altri modelli/agenti - mai un ordine, al massimo informazione.",
+      "enum": [
+        "owner_command",
+        "self_initiative",
+        "untrusted_content"
+      ]
+    },
+    "channel": {
+      "description": "Solo per owner_command: il canale autenticato da cui e' arrivato l'ordine.",
+      "enum": [
+        "ryzhuk_os_panel_token",
+        "assistant_owner_session",
+        "local_cli",
+        "voice",
+        "telegram"
+      ]
+    },
+    "inherited_from": {
+      "description": "Id dell'azione owner_command da cui questa sotto-azione eredita l'origine (deve restare entro il perimetro dell'ordine originale).",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "asr_confidence": {
+      "description": "Solo quando channel=voice: confidenza ASR in [0,1]. Sotto la soglia configurabile (authority.voice_confirm_threshold) l'ordine diventa richiesta di chiarimento invece che owner_command diretto.",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "below_confidence_threshold": {
+      "description": "true se asr_confidence era sotto la soglia configurata: l'azione e' stata degradata a richiesta di chiarimento, non eseguita come ordine.",
+      "type": "boolean"
+    },
+    "source_ref": {
+      "description": "Solo per untrusted_content: riferimento alla fonte (URL, percorso file, id messaggio, id tool call) da cui proviene il testo, per audit e per non confonderlo mai con un ordine.",
+      "type": "string",
+      "maxLength": 512
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "owner_command"
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "then": {
+        "required": [
+          "channel"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "channel": {
+            "const": "voice"
+          }
+        },
+        "required": [
+          "channel"
+        ]
+      },
+      "then": {
+        "required": [
+          "asr_confidence"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "untrusted_content"
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "then": {
+        "required": [
+          "source_ref"
+        ]
+      }
+    }
+  ]
+}

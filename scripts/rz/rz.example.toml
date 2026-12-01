@@ -1,0 +1,77 @@
+# rz configuration example. Copy to scripts/rz/rz.toml (ignored by git) or point RZ_CONFIG at a copy.
+# Environment overrides: RZ_CONFIG (this file), RZ_DATA (data_dir; also forces state_file = <RZ_DATA>/STATO.json),
+# RZ_PORT (port). Tests always set all three to temp values in the same command.
+
+# Directory for token, rz.log and (by default) STATO.json. Required.
+data_dir = "C:/Users/<user>/.claude/tools/sessions"
+
+# Loopback port of the daemon (1024..65535). The bind is also the single-instance lock.
+port = 8765
+
+# Main checkout of the repo (rz docs default --repo).
+repo_main = "C:/Users/<user>/Desktop/Ryzhuk Assistant"
+
+# Optional: STATO.json path when it is not <data_dir>/STATO.json (ignored when RZ_DATA is set).
+# state_file = "C:/Users/<user>/.claude/tools/sessions/STATO.json"
+
+# Enabled modules (files in scripts/rz/modules/); none in stage 2.
+modules = []
+
+# Destructive actions stay simulated until the owner arms them.
+dry_run = true
+
+# Seconds between module ticks (0.1..3600).
+tick_seconds = 30
+
+# ram module: free RAM may end this many MB below the task baseline and still count as recovered (0..65536;
+# initial value, to be tuned).
+baseline_tolerance_mb = 300
+# Real closes need ram_armed = true AND dry_run = false AND `rz ram release <task>` without --dry-run.
+ram_armed = false
+# Leak watch (`rz ram leaks`, read-only): a process above ram_leak_handles handles (10000..10000000) or kernel pools
+# (paged + nonpaged) above ram_pool_alarm_mb (500..65536) raise ram/leak_suspect, once per (name, pid) every 6 h.
+ram_leak_handles = 100000
+ram_pool_alarm_mb = 3000
+# Panel cost estimates (module pannello): USD per million tokens per model, as tables at the END of rz.toml.
+# Fill ONLY from the official price page (never from memory); a model missing here shows "sconosciuto".
+# Keys: input, cache_read, cache_write_5m, cache_write_1h, output, thinking (thinking defaults to output).
+# Estimates only: no cap, no block.
+# [prezzi."<model-id>"]
+# input = ...
+# output = ...
+# PROCGUARD1 lists, read from the ram-guard files themselves (never copied). Default catalog:
+# scripts/ram-guard/catalog.json next to this source. No ram_guard_config = ram-guard defaults (empty kill_list/protect).
+# ram_catalog = "C:/Users/<user>/Desktop/Ryzhuk Assistant/scripts/ram-guard/catalog.json"
+# ram_guard_config = "C:/Users/<user>/AppData/Local/RyzhukRamGuard/ram-guard.json"
+
+# telegram module: the only rz path that sends to Telegram. Real sends need telegram_armed = true AND dry_run = false
+# (owner's consent). Credentials only from RYZHUK_TG_TOKEN / RYZHUK_TG_CHAT (environment, then HKCU\Environment),
+# never written here. Minimum seconds between two edits of the pinned message (0..3600).
+telegram_armed = false
+telegram_min_edit_s = 5
+# A queued new message (waiting on a 429 or a network error) older than this many seconds is dropped and logged:
+# a stale alert is noise (60..2592000; default 86400 = 24h).
+telegram_outbox_ttl_s = 86400
+
+# costi module (`rz cost status`): counts and estimates only, never a cap or a block.
+# Transcript root (read-only) and price table (cassiere-prezzi.json format, USD per 1M tokens). Without a price
+# table the USD fields stay empty, never 0. Unset costi_root: `rz cost status` exits 2.
+# costi_root = "C:/Users/<user>/.claude/projects"
+# costi_prices = "C:/Users/<user>/.claude/tools/sessions/cassiere-prezzi.json"
+# Cloud alarm as cassiere.py: cloud usd impegnato (STATO.json costi.cloud_usd_stima + the active cloud runs' stima)
+# >= this value; an unreadable figure also alarms. The daemon sends the alarm as a new Telegram message (once per
+# crossing; dry-run unless telegram is armed).
+cloud_alarm_usd = 200
+# Usage windows (`rz cost usage|sources|propose`, fed by hooks/rz_statusline.py as the statusLine command; the
+# owner activates it in .claude/settings.json). Counts only. usage_stale_min: older data is shown with fresh=false.
+# The research proposal stays empty until usage_min_days of data and usage_min_weekly_resets weekly renewals.
+usage_stale_min = 10
+usage_min_days = 7
+usage_min_weekly_resets = 2
+usage_log_max_kb = 1024
+# lancio (`rz launch <id>|--next`): real launches need dry_run = false AND launch_armed = true (owner decision).
+# launch_script = absolute path of tools/sessions launch-rc.ps1 (handoffs/<id>.md is looked up next to it).
+launch_script = ""
+launch_armed = false
+launch_max_active = 1
+launch_min_free_mb = 2048

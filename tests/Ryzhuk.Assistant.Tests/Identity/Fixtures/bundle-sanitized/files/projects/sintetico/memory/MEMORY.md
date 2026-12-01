@@ -1,0 +1,1 @@
+- [Ruolo](user-ruolo.md) — indice sintetico

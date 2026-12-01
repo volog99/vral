@@ -1,0 +1,133 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ryzhukai.net/schemas/rz.data.control_plane_decision/1.0.json",
+  "title": "rz.data.control_plane_decision 1.0 (D2/D9, RFC-008)",
+  "description": "Decisione del motore di regole dello Shared Control Plane (fonte C §4) per un'azione di Ryzhuk Assistant o di Ryzhuk OS. Distinto da rz.data.policy_decision (interno a Ryzhuk OS, ryzhuk_os/contracts/security.py, gia' registrato 1.0): quello copre il Capability Broker locale di Ryzhuk OS; questo copre il Control Plane condiviso Assistant/Ryzhuk OS a 4 esiti. Vedi 'Punti da verificare' nella RFC per l'eventuale unificazione futura.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "decision",
+    "reason",
+    "origin",
+    "audit",
+    "snapshot_required"
+  ],
+  "properties": {
+    "decision": {
+      "enum": [
+        "allow",
+        "deny",
+        "require_approval",
+        "sandbox_only"
+      ]
+    },
+    "reason": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500
+    },
+    "origin": {
+      "description": "Origine dell'azione valutata (D2). owner_command con authority.confirm_irreversible_external=true puo' comunque risultare require_approval se l'azione e' irreversibile verso l'esterno.",
+      "enum": [
+        "owner_command",
+        "self_initiative",
+        "untrusted_content"
+      ]
+    },
+    "required_approval": {
+      "description": "Presente solo quando decision=require_approval. Sempre 'owner': nessun altro ruolo puo' approvare (governor_owner_only, D6).",
+      "enum": [
+        "owner"
+      ]
+    },
+    "audit": {
+      "description": "Sempre true: ogni decisione del Control Plane e' loggata, senza eccezioni (D2).",
+      "const": true
+    },
+    "snapshot_required": {
+      "type": "boolean"
+    },
+    "node_id": {
+      "description": "Id del nodo del grafo Neural Core (rz.data.neural_core_node) a cui si riferisce la decisione, se applicabile.",
+      "type": "string",
+      "maxLength": 128
+    },
+    "capability": {
+      "description": "Permesso della matrice D8 valutato (es. write_files, governor_manage), se applicabile.",
+      "type": "string",
+      "maxLength": 64
+    },
+    "risk_class": {
+      "type": "string",
+      "enum": [
+        "g0",
+        "g1",
+        "g2",
+        "g3",
+        "g4"
+      ],
+      "description": "AutonomyClass di Ryzhuk OS (contracts/improvement.py): g0 observation … g4 critical_action."
+    },
+    "autonomy_mode": {
+      "type": "string",
+      "enum": [
+        "locked",
+        "manual",
+        "supervised",
+        "mission",
+        "sandbox",
+        "safe_mode",
+        "emergency_stop"
+      ],
+      "description": "Modalità operativa in vigore quando la decisione è stata presa (RFC-008 §4.1)."
+    },
+    "irreversible_external": {
+      "type": "boolean",
+      "description": "Azione irreversibile verso l'esterno (RFC-008 §4.2)."
+    },
+    "ask_always": {
+      "type": "boolean",
+      "description": "SEC1 regola dei due: dati privati + input non fidato + effetto esterno; il proprietario va interpellato a OGNI passo, mai coperto da scope di missione o approvazione ereditata. Presente solo quando true."
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "decision": {
+            "const": "require_approval"
+          }
+        },
+        "required": [
+          "decision"
+        ]
+      },
+      "then": {
+        "required": [
+          "required_approval"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "decision": {
+            "not": {
+              "const": "require_approval"
+            }
+          }
+        },
+        "required": [
+          "decision"
+        ]
+      },
+      "then": {
+        "not": {
+          "required": [
+            "required_approval"
+          ]
+        }
+      }
+    }
+  ]
+}

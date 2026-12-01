@@ -1,0 +1,14 @@
+# TASK046D report
+- Base main 02ecca72; code head 57b6053e (the report commit follows it). New: Orchestrator.RecordActivityVerdictAsync, plus POST /goals/{goalId}/activities/{activityId}/verdict {"run_id","verdict"}.
+- Verdict rules: accepted calls RecordVerdict and moves Doing->Done only if it returns true; rejected moves Doing->Todo. A run of another activity, another goal or an unknown run is 404. Also 409: stale run (an earlier delegation), a verdict that reverses an earlier one, and store or audit errors. The claim (`_inFlight`, the same one delegate uses) is released in finally. Audit action is orchestrator.verdict.
+- Red first: before the code existed, the build failed with CS0246 (ActivityVerdictResult missing). Mutation tests went red: moving the activity before the evidence check (4 failed), no catch around RecordVerdict (1 failed), no stale/reversal/store checks (4 failed).
+- verify -Stage build: exit 0, BUILD PASS 0 errors 0 warnings.
+- -Stage test -NoRestore -Filter "Orchestrat|Goal": exit 0, Passed 258/258 (Slow endpoint classes included, they ran on Linux).
+- -Stage fast -NoRestore: exit 0, TEST PASS fast, Passed 8307, Skipped 34, Failed 0.
+- gitleaks scan origin/main: exit 0, no leaks found.
+- Files (git diff --stat): GoalsEndpoints.cs +36, ExecutionService.cs +8, ExecutorModels.cs +3, Orchestrator.cs +166, OrchestratorVerdictTests.cs +362 (new), GoalVerdictEndpointTests.cs +202 (new). Total 773 lines, above the 450-line cap: the review fixes and their tests added the rest.
+- revisore-codice: VERDICT: APPROVE. Its LOW finding (an audit write that throws inside RecordVerdict) is fixed and tested.
+- revisore-sicurezza: first CHANGES (M1 shared-ledger or store throw gave a 500; M2 a stale run or replay moved the current delegation). Both fixed. Re-review: VERDICT: APPROVE.
+- Open, LOW: no test covers the emergency-stop re-check at the commit point, because there is no seam (CapabilityEmergencyStop is sealed). No HTTP 200 success test: the happy path is proven in the core tests.
+- Open, LOW: the request-message log fails open. If the latest request write fails, a replayed same-value "rejected" on an older run could reopen the activity. Possible hardening: also require the correlation to be act:<activityId>:.
+- Edge: a text/plain body gets 415 from the host middleware, not 400; a test asserts it. Rule break: one test-file edit was done with a python heredoc instead of the Edit tool.

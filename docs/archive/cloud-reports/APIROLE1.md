@@ -1,0 +1,13 @@
+# APIROLE1 — rapporto cloud
+- ESITO ✅: base main 02ecca72, head = commit di questo rapporto (codice a 656a16c6). Ruolo decisore (tutti tranne Researcher; ignoto = decisore) accetta come primario solo ServiceCatalog.IsLocal; rifiuto 422 prima del gate, ApplyPatch lancia dopo approvazione, RestoreFrom degrada a non primario.
+- SERVE DA TE: merge locale. Diff 351 righe (tetto 300): ~250 sono test.
+- Red: 18/25 test nuovi rossi con ValidatePatch stub; test endpoint enable rosso (500) con il controllo NodesEndpoints tolto, poi ripristinato.
+- verify -Stage build: exit 0, BUILD PASS 0 errors 0 warnings.
+- verify -Stage test -Filter Model|Nodes|Snapshot|RegistryIntegrationTests: exit 0, Passed 455 Failed 0 (include Slow RegistryIntegration e ModelRouting, girano su Linux).
+- verify -Stage fast -NoRestore: exit 0, Passed 8311 Failed 0 Skipped 34.
+- File: ModelRegistry.cs (+ValidatePatch/IsDecisionRole/Merge), ModelsEndpoints.cs, NodesEndpoints.cs (PATCH config + enable/disable), test nuovi Registries/ModelPrimaryLocalityTests.cs, RegistryIntegrationTests.cs (+2), [modifica-test] ModelRegistryLocalRouteClassificationTests e ModelRoutingAndContextBuild: ruolo Coder->Researcher (asserzioni invariate).
+- Criteri: 1 Api_or_unknown_provider_cannot_become_planner_primary + Primario_api_..._senza_approvazione; 2 Vllm_on_a_remote_host..., Loopback_local_provider...; 3 Remote_base_url_on_a_decision_primary_is_refused; 4 Researcher_accepts_an_api_primary; 5 Refused_primary_patch_keeps..., Restore_never_makes..., Restore_demotes_a_disabled...; 6 fast verde.
+- revisore-codice: VERDICT: APPROVE (medium disable legacy -> corretto).
+- revisore-sicurezza: VERDICT: APPROVE dopo fix (CHANGES iniziale: disable legacy + test enable mancante, corretti; low primario su disabilitato, corretto in 656a16c6, non ri-revisionato).
+- Aperti (low): TestAsync riscrive la riga intera dopo l'attesa (preesistente); primari API legacy restano finche' LocalRoute (task parallela AUDITFIX1D) non li filtra; rifiuto 422 senza record di audit (come ToolRegistry.ValidatePatch).
+- Perche' non nel bot: nessuno script nuovo.

@@ -1,0 +1,14 @@
+# DOCUMENTI-TRASPORTO-SPEC1 — rapporto
+- FATTO: spec docs/superpowers/specs/2026-11-02-documenti-trasporto-design.md (23710 B). RESTA: nulla; l'indice lo aggiorna il coordinatore.
+- Base task/LACUNE-BASE f6981e95; spec a 26e3c859 (+ questo rapporto). Diff: 1 file spec, nessuno in src/tests/android (`git diff --stat f6981e95`).
+- `python -I scripts/lint-spec.py … --base f6981e95 --owns "" --uses "L1,L17,L31"` exit 0: SPEC OK, nessun WARN.
+- `scripts/verify.ps1 -Stage build` exit 0: BUILD PASS, 0 errori, 0 warning. `-Stage fast -NoRestore` exit 0: Failed 0, Passed 8441, Skipped 34. Slow non eseguiti (nessuna classe toccata).
+- Gitleaks: install e scan su origin/task/LACUNE-BASE prima di ogni push: no leaks found.
+- Riga d'indice proposta: `| docs/superpowers/specs/2026-11-02-documenti-trasporto-design.md | DOC: eCMR/eFTI, archivio nel caveau Documenti (L17), schermo di controllo a mezzo fermo | bozza |`
+- Decisioni: DOC-D1 Carlo lettore personale, non attore eFTI; DOC-D2 si mostra solo il viaggio di `ITripContext` (L31); DOC-D4 schermo solo a mezzo fermo via `IDrivingState.AllowsChannel` (L1).
+- §11: DOC-Q1 copia sul telefono solo del viaggio in corso (A, p=0,8); DOC-Q2 telefono all'agente (A, p=0,6); DOC-Q3 conservazione chiesta all'owner (A, p=0,7).
+- Fonti: Reg. del. UE 2024/2024 (2024); Reg. esec. UE 2024/1942 (2024); L. 37/2024 e-CMR (2024); pagina eFTI della Commissione (consultata 2026); eIDAS 2 Reg. UE 2024/1183 (2024).
+- Codice: AuditLedger.cs:16-894, AssistantDataPaths.cs:5-190, StoredSecretRedaction.cs:8-94 (ref.ps1); Vault, Document, Ocr, Pdf: nessuna corrispondenza.
+- Conflitti: L1/GUI: `AllowsChannel` non dice «fermo» (con l'override passeggero o in Night). Nella spec si usa `Urgency.Low`; a GUI si propone un membro per la sosta confermata (GUI-D7, §10 punto 2). C11: VER §8.1 da estendere (§10 punto 1).
+- revisore-codice: VERDICT: APPROVE (dopo rev. 1). revisore-sicurezza: VERDICT: APPROVE (dopo rev. 2; 2 high corretti).
+- Finding aperti: nessun high. Proposta per RECURRING-FINDINGS: «AllowsChannel usato come prova di mezzo fermo».

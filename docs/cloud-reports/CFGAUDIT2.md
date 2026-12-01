@@ -1,0 +1,13 @@
+# CFGAUDIT2 report (DONE)
+- Base origin/main d7a96a5; head 396e442 before this report commit (branch task/CFGAUDIT2).
+- Red first: `FAIL S1 report .../CFGAUDIT2-audit.md -- shape check failed` (exit 1) before the report existed; mutations S1-S5 plus a bad hand-made CRLF sample are rejected inside the self-test.
+- `powershell -NoProfile -File scripts/tests/cfgaudit2-report-selftest.ps1` exit 0, `ALL PASS` (S1-S6 + 17 mutation/sample cases).
+- S6 listing: docs/cloud-reports/CFGAUDIT2-audit.md, scripts/tests/cfgaudit2-report-selftest.ps1 (+ this file, mandated by the cloud prompt; allowed in S6).
+- `verify.ps1 -Stage build` exit 0 `BUILD PASS: 0 errors, 0 warnings`; `-Stage fast -NoRestore` exit 0. Slow classes not run (none touched; no src/tests change).
+- gitleaks scan origin/main before each push: `no leaks found`.
+- Files: 2 files changed, 262 insertions (audit 56 lines, self-test 206 lines).
+- Audit: 21 ranked findings (1 HIGH, 8 MED, 12 LOW). HIGH: scripts/hooks/* are mode 100644 while cloud-gitleaks.sh sets core.hooksPath, so the pre-commit gitleaks hook is ignored (observed on every commit of this run).
+- MED highlights: cloud-launch.ps1:155 Refs step is dead for v2 briefs; reviewer agents use heredocs, which the cloud prompt forbids; cloud-gitleaks.sh is neither hashed nor a security path; pick-reviewer numstat fails open; TESTA 500 vs PROCESSO 300.
+- revisore-codice: VERDICT: APPROVE (no blocking findings).
+- revisore-sicurezza: VERDICT: CHANGES (row 3 fix would block local merges; S6 exit code), fixed, re-review VERDICT: APPROVE.
+- Open: none blocking. Deviation: S6 also allows docs/cloud-reports/CFGAUDIT2.md.

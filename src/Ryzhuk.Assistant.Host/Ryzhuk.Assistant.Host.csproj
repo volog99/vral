@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>Ryzhuk.Assistant.Host</AssemblyName>
+    <RootNamespace>Ryzhuk.Assistant.Host</RootNamespace>
+    <!-- BROKERSVC1A: the Core process ignores DOTNET_STARTUP_HOOKS (runtimeconfig System.StartupHookProvider.IsSupported=false; Broker spec 2026-10-27 §4). -->
+    <StartupHookSupport>false</StartupHookSupport>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Ryzhuk.Assistant.Core\Ryzhuk.Assistant.Core.csproj" />
+    <ProjectReference Include="..\Ryzhuk.Assistant.Api\Ryzhuk.Assistant.Api.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Velopack" />
+  </ItemGroup>
+</Project>

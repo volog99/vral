@@ -1,0 +1,12 @@
+{
+  "_note": "Token counts in the shape of Claude Code transcript usage (input_tokens, cache_read_input_tokens, cache_creation.ephemeral_5m/1h_input_tokens, output_tokens), already mapped to rz event usage. No text. Not prices.",
+  "events": [
+    {"ts": 1000.0, "session_id": "s1", "task": "T1", "kind": "message", "model": "m-known",
+     "usage": {"input": 3, "cache_read": 0, "cache_write_5m": 0, "cache_write_1h": 20000, "output": 500, "thinking": 0}},
+    {"ts": 1060.0, "session_id": "s1", "task": "T1", "kind": "message", "model": "m-known",
+     "usage": {"input": 5, "cache_read": 20000, "cache_write_5m": 0, "cache_write_1h": 1500, "output": 300, "thinking": 100}},
+    {"ts": 1120.0, "session_id": "s1", "task": "T1", "kind": "message", "model": "m-known",
+     "usage": {"input": 2, "cache_read": 21500, "cache_write_5m": 800, "cache_write_1h": 0, "output": 1200, "thinking": 0}},
+    {"ts": 1130.0, "session_id": "s1", "task": "T1", "kind": "tool", "command": "Bash"}
+  ]
+}

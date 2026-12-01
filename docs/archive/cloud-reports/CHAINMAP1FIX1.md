@@ -1,0 +1,13 @@
+# CHAINMAP1FIX1 report
+- Base: task/CHAINMAP1 ee9f37faa3770e749ba783022f0b32a4f1428065; head (fix commit): 1180ce83a1d8d07402360443a151c1d592ee14a6
+- Red first: `FAIL ascii_only -- integration-plan-selftest.ps1`; `FAIL head_prefix_rejected -- BRANCH origin/task/PREFIX ... READY` (exit 1, 2 FAIL)
+- `powershell -NoProfile -File scripts/tests/integration-plan-selftest.ps1` (pwsh 7.6, Linux) exit 0: ALL PASS (14 cases)
+- `scripts/verify.ps1 -Stage build` exit 0: BUILD PASS 0 errors, 0 warnings
+- `scripts/verify.ps1 -Stage fast -NoRestore` exit 0: TEST PASS fast, Failed 0, Passed 7456, Skipped 34
+- Files: scripts/integration-plan.ps1 (7 +4/-3), scripts/tests/integration-plan-selftest.ps1 (17 +14/-3)
+- Criterion 1 (ASCII only, [char]0x00E0/0x00E9) -> case ascii_only; criterion 2 (full sha 40/64 hex, equal, as gate.py HEAD_RE) -> head_prefix_rejected + ready (full sha); criterion 3 -> all 13 earlier cases still PASS
+- revisore-codice: VERDICT: APPROVE (low: header comment line ~130 chars, cosmetic)
+- revisore-sicurezza: VERDICT: APPROVE (low: no case for uppercase hex or 64-hex head, coverage only)
+- Reviewers were run as general-purpose agents following .claude/agents/revisore-*.md (repo agent types were not registered yet)
+- Not run here: Windows PowerShell 5.1 itself (no Windows); Slow classes not run (none touched)
+- Open findings: none high; the two lows above are left as is (outside the brief)

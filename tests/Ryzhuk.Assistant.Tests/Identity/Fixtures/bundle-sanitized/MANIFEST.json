@@ -1,0 +1,24 @@
+{
+  "created": "2026-11-01",
+  "root": "synthetic",
+  "files": {
+    "hooks/pre-commit.sh": "875afa7d7daea62bb087e4d67972eda2f71bc4c063882e3b5a74e1b66bb7026d",
+    "projects/sintetico/memory/MEMORY.md": "5cec1778a53a720b51c4d72e08d858f296b9f4b79e26acf0404db12fe0bad3fc",
+    "projects/sintetico/memory/feedback-brevita.md": "70a2b5260c9b192782e52358d4af547df72915183fa827bf9e54104b3b09998c",
+    "projects/sintetico/memory/feedback-troppo-lungo.md": "834aa874cdd56bd8b871db9b0c2f31a81991c6b8791b34a7c9749fec2bee86fa",
+    "projects/sintetico/memory/owner-regola-50-errori.md": "32f53e9bdf45497edcad8b96a2d503280ebfe6ddc93f670b2703a9b2422159da",
+    "projects/sintetico/memory/project-stato.md": "2dd15f6f238555df4ae4cbab19ea0944c20eaf04e6e18b8f179a7c6666566fa6",
+    "projects/sintetico/memory/reference-docs.md": "f7c03a82f148a8db70f9b885c07517f60eadb3b604899a26f1d47ded19e9cd9a",
+    "projects/sintetico/memory/user-ruolo.md": "e470002ae4ea2357bf52974329c0c202407110372418f816aca3ef70db88858c",
+    "skills/avvio-lavoro/SKILL.md": "d6cfe44ad03de55d7dc66e4169f61bd827705a6f03e970eb0a9f1ac6839b8b55",
+    "skills/carlo/CRESCITA.md": "5788d1ecd2b1d15b23d84464254480ab3fc81012276f4304c16fecc51eea7658",
+    "skills/carlo/SKILL.md": "89645962b35beb2494217f385a2d97b9af03ca4e2aa709b38c38dc9ca46ea23d",
+    "skills/local-first/SKILL.md": "a49dbdd6acff47af28fb76c494af180604be711af920a1cd77442edda45b6978",
+    "skills/scrivere-task/SKILL.md": "67172ce1f8e372472934b107a2a5077c76507c9e0d9be72b9d27d80bde32d935",
+    "skills/writing-prompts/SKILL.md": "d691aa0e4e0e2a1c97e9b5a416fef30e24f8de425d73cf65cb7e089d8894c523",
+    "tools/sessions/pulisci.ps1": "6a7988f6ebd3f808963ab1892da740d0be77644987aca6f2649310defc24146d",
+    "tools/sessions/sincronizza.py": "76182245aa39f74d298867137c181797e90a25ca9a35621e15d9c58dd2c1497a"
+  },
+  "skipped": [],
+  "repos": []
+}

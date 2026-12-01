@@ -1,0 +1,11 @@
+SOGGIORNO-SPEC1 — FATTO: docs/superpowers/specs/2026-11-02-soggiorno-design.md (27851 byte). RESTA: niente (merge e riga d'indice al coordinatore).
+Base f6981e95 (task/LACUNE-BASE); spec a da0929ba. git diff --stat f6981e95: 1 file, +316 (solo la spec; DOCUMENTATION_INDEX non toccato).
+lint-spec.py --owns "" --uses L3,L5,L17,L28: exit 0, SPEC OK, nessun WARN (2 WARN D3/D4 corretti con la sigla). verify.ps1 -Stage build: exit 0, BUILD PASS 0 errori 0 warning. Stage fast non eseguito (solo documenti); nessuna classe Slow toccata. gitleaks scan: no leaks found.
+Riga d'indice proposta: | `docs/superpowers/specs/2026-11-02-soggiorno-design.md` | SOGGIORNO (SOG): rinnovo del permesso di soggiorno e grafo delle dipendenze, spento di default (OD4); bozza |
+Decisioni: SOG-D1 spento finché l'owner non lo accende con prova VER, store chiuso, nessun dato prima; SOG-D2/D3 grafo di 7 nodi con legami come chiavi DOM confermate dall'owner, Drag dice quali scadenze ne trascinano altre; SOG-D4 anticipo da DOM (L3) dello Stato emittente, con ToVerify il valore più prudente; scadenze come ancore RIC DeadlineRegister (L5), schede nel compartimento Documenti (L17).
+§7: PermitAt90Days_AlertListsDocumentsToPrepare, ModuleOff_NoAlertAndNoData. §11: SOG-Q1 spegnimento (A, p=0.7), SOG-Q2 margine di preparazione (A, p=0.65), SOG-Q3 viaggio con ricevuta (A, p=0.75); nessuna OD riaperta.
+Fonti: Dir. (UE) 2024/1233 (2024); Reg. (UE) 2025/1534 (2025); Reg. (UE) 2024/1183 (2024); Reg. (UE) 2024/1689 (2024) + L. 132/2025; D.L. 146/2025 (da verificare).
+Codice (ref.ps1): AuditLedger AuditLedger.cs:16-894, AssistantDataPaths.cs:5-190; DeadlineRegister, IOwnerClock, CheckInKind, AccessClass non trovati.
+Conflitti: FRO deduce la nazionalità da L17 a prescindere da OD4 (§10.13, cancello proposto); RIC DeadlineRegister da estendere con anticipi DOM (§10.7); VER §8.1 compartimento Documenti (C11, §10.8). Rapporto «60 o 90 giorni» lasciato da verificare (§10.1).
+Revisori: revisore-codice VERDICT: APPROVE (al secondo giro; 2 medium risolti); revisore-sicurezza VERDICT: APPROVE (al secondo giro; 1 high + 3 medium risolti). Aperto: low, ClosedSojournStore senza abbozzo in §3.
+Classi nuove proposte per RECURRING-FINDINGS (dal revisore sicurezza): classe d'accesso sotto i propri input del caveau; tipo fuori dal caveau; spegnimento del modulo senza prova.

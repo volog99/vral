@@ -1,0 +1,12 @@
+# CLOSEPUB1 cloud report
+- Base main 250da4a; head dd0ee9b (+ this report). Branch task/CLOSEPUB1.
+- verify -Stage build: exit 0, `BUILD PASS (138.4s): 0 errors, 0 warnings`. -Stage fast -NoRestore: exit 0, `Passed! - Failed: 0, Passed: 7159, Skipped: 34`.
+- Self-tests NOT run: the publish-main-pr, auto1, sync-git and cloud-merge self-tests are Windows-only. publish-main-pr-selftest.ps1:21 stops at `Cannot bind argument to parameter 'Path' because it is null` ($env:SystemRoot) and the fake gh is a .cmd file. Red/green proof and the PB9 mutation are still owed on the local gate (crit. 1-4, 6 UNVERIFIED here). Parse check of both files: 0 errors.
+- Changed files: scripts/publish-main-pr.ps1 (+32 -4), scripts/tests/publish-main-pr-selftest.ps1 (+47).
+- Behaviour: if the auto-merge stderr contains `Auto merge is not allowed` (case-insensitive) -> `gh pr view --json headRefOid,mergeStateStatus` -> one `gh pr merge <n> --merge --match-head-commit <sha>` -> `PR <url> merged` (exit 0), or `PR <url> merge FAILED` + `STOP 1 gh pr merge failed: ...` (exit 1). Any other error: `auto-merge FAILED`, exit 1, no second call.
+- Change beyond the brief, from the security review: the gh token is a ruleset-bypass admin (PROCESSO.md §14). The direct merge runs only when GitHub reports head == sha and the state is CLEAN/HAS_HOOKS. Otherwise `PR <url> merge NOT READY` + STOP 1, nothing merged. Right after `pr create` the state is usually UNKNOWN/BLOCKED, so close-task still ends at exit 1 and needs a rerun once the checks pass.
+- Tests: PB11 (merged, 2 calls, the 2nd pinned and without --auto, canary), PB12 (merge FAILED, canary), PB13 x6 (not ready -> no merge), PB9 extra check (exactly 1 pr merge call). `.DESCRIPTION` covers the merged/NOT READY/FAILED lines and exit codes (crit. 5).
+- revisore-codice: VERDICT: APPROVE (low: real gh wording not checked live).
+- revisore-sicurezza: VERDICT: CHANGES (medium: admin bypass on UNKNOWN state) -> fixed in dd0ee9b -> re-review VERDICT: APPROVE.
+- Open low items: no test for a hang/timeout on either merge call; a CLEAN state as seen by a bypass viewer is unverified (optional extra gate: `gh pr checks --required`); a non-zero `gh pr view` is untested (fails closed in code).
+- Why not in the bot: this changes an existing script; no new script or AI step.

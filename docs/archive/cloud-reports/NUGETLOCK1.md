@@ -1,0 +1,9 @@
+# NUGETLOCK1 report (base origin/main 97714f9)
+- Done: Directory.Build.props (+RestorePackagesWithLockFile, RestoreLockedMode unless RYZHUK_RESTORE_UNLOCKED=1, RuntimeIdentifiers win-x64); nuget.config (nuget.org only, mapping `*`); 8 packages.lock.json; scripts/tests/nugetlock1-selftest.ps1; runbook paragraph. verify.ps1 unchanged (its solution restore honours locked mode via the props).
+- C1: selftest `ALL PASS` exit 0. Red before code: "FAIL nuget.config exists", "FAIL unlocked restore generates packages.lock.json". NU1004 line: "error NU1004: The package reference System.Security.Cryptography.ProtectedData version has changed from [10.0.9, ) to [10.0.12, )". DEVIATION: changing only `resolved` gives NU1403/NU1601 (hash/version), not NU1004; NU1004 comes from a stale lock (requested range). A restore with an existing obj/ is a no-op and skips the lock check (selftest deletes obj/).
+- C2: mapped restore with an extra local feed: "error NU1102: Unable to find package Newtonsoft.Json with version (>= 99.0.0)"; control without mapping restores it.
+- C3: verify build "BUILD PASS (76.8s): 0 errors, 0 warnings"; fast "Passed! - Failed: 0, Passed: 7138, Skipped: 34, Total: 7172".
+- C4: Directory.Build.props diff only added lines (0 removed); NuGetAudit lines untouched. No .cs/android/Directory.Packages.props hunk.
+- Reviews: revisore-codice FINDINGS (major: package-velopack `-r win-x64` fails locked) -> fixed with RuntimeIdentifiers + selftest case; revisore-sicurezza FINDINGS (medium same RID, fixed; low: missing lock file silently written, covered by selftest "every csproj has a lock file"; CI porcelain check on lock files left open for coordinator).
+- Not run: Slow classes, Windows build, real publish/vpk. gitleaks binary missing: regex scan of the diff used.
+- Why not in the bot: one-off repo config, no repetitive model step.

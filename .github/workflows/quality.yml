@@ -1,0 +1,52 @@
+name: quality
+
+# GitHub Actions minutes cost money (owner 2026-10-22: 50 USD overage; "non consumare piu' credito su GitHub").
+# This workflow NEVER runs automatically: only by hand (Actions tab -> quality -> Run workflow), and only when the owner
+# decides to spend included minutes. The coordinator verifies locally with scripts/verify.ps1 (free) and never dispatches it.
+# Job names stay "quality (ubuntu-latest)" / "quality (windows-latest)" for the main-protetto ruleset.
+on:
+  workflow_dispatch:
+    inputs:
+      os:
+        description: 'Which runners (windows minutes count double)'
+        required: true
+        default: ubuntu
+        type: choice
+        options: [ubuntu, windows, both]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: quality-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ubuntu:
+    name: quality (ubuntu-latest)
+    if: inputs.os != 'windows'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - run: dotnet restore
+      - run: dotnet build --configuration Release --no-restore
+      # Same exclusions as scripts/verify.ps1: golden Eval cases and the intentionally RED AuditRed classes (open audit findings).
+      # Hosted runners have 2-4 vCPUs: four parallel test threads on Ubuntu (owner 2026-10-21); no test is skipped.
+      - run: dotnet test --configuration Release --no-build --filter "Category!=Eval&FullyQualifiedName!~.AuditRed." -- xUnit.MaxParallelThreads=4
+
+  windows:
+    name: quality (windows-latest)
+    if: inputs.os != 'ubuntu'
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - run: dotnet restore
+      - run: dotnet build --configuration Release --no-restore
+      # Two parallel test threads on Windows (owner 2026-10-21); same filter as Ubuntu.
+      - run: dotnet test --configuration Release --no-build --filter "Category!=Eval&FullyQualifiedName!~.AuditRed." -- xUnit.MaxParallelThreads=2

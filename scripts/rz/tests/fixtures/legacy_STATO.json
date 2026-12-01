@@ -1,0 +1,22 @@
+{
+  "versione": 1,
+  "aggiornato": "2026-10-20T09:00:00+02:00",
+  "coordinatore": {"pid": null, "sessione": null, "avvio": null, "battito": "2026-10-20T08:59:00+02:00"},
+  "task": {
+    "A-1": {"stato": "chiusa", "branch": "task/A-1", "worktree": null, "pid": null, "finestra": null,
+            "avvio": "2026-10-19T10:00:00+02:00", "aggiornato": "2026-10-19T11:30:00+02:00",
+            "merge": "1a2b3c4", "gate_log": null, "tentativi": 0, "note": "done"},
+    "B-2": {"stato": "in_review", "branch": "task/B-2", "worktree": "C:/tmp/wt-B-2", "pid": 4242, "pid_inizio": 1792400000.5,
+            "finestra": "task-B-2", "avvio": "2026-10-20T08:00:00+02:00", "aggiornato": "2026-10-20T08:40:00+02:00",
+            "merge": null, "gate_log": null, "tentativi": 0, "note": "nota con \u00e0ccenti e \u201cvirgolette\u201d"},
+    "C.3": {"stato": "in_coda", "branch": null, "worktree": null, "pid": null, "finestra": null, "avvio": null,
+            "aggiornato": "2026-10-20T07:00:00+02:00", "merge": null, "gate_log": null, "tentativi": 0, "note": ""},
+    "D_4": {"stato": "fallita", "branch": "task/D_4", "worktree": null, "pid": null, "finestra": null,
+            "avvio": "2026-10-18T10:00:00+02:00", "aggiornato": "2026-10-18T12:00:00+02:00",
+            "merge": null, "gate_log": null, "tentativi": 1, "note": "gate rosso"},
+    "\u00dc6": {"stato": "in_coda", "branch": null, "worktree": null, "pid": null, "finestra": null, "avvio": null,
+            "aggiornato": "2026-10-20T07:05:00+02:00", "merge": null, "gate_log": null, "tentativi": 0, "note": ""}
+  },
+  "risorse": {"max_task": 1, "ram_libera_gb": null},
+  "costi": {"cloud_usd_stima": 12.25}
+}

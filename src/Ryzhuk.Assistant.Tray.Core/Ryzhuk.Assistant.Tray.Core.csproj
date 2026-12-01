@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>Ryzhuk.Assistant.Tray.Core</AssemblyName>
+    <RootNamespace>Ryzhuk.Assistant.Tray</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Contracts: status DTO and wire labels. Core: read-only owner token access (OwnerTokenStore.TryReadToken) and data paths. -->
+    <ProjectReference Include="..\Ryzhuk.Assistant.Contracts\Ryzhuk.Assistant.Contracts.csproj" />
+    <ProjectReference Include="..\Ryzhuk.Assistant.Core\Ryzhuk.Assistant.Core.csproj" />
+  </ItemGroup>
+</Project>

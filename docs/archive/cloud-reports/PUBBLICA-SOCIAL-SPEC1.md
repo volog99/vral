@@ -1,0 +1,11 @@
+# PUBBLICA-SOCIAL-SPEC1 — FATTO
+- Base 30400024 (task/LACUNE-BASE); head: vedi `git log` di task/PUBBLICA-SOCIAL-SPEC1. Spec: docs/superpowers/specs/2026-11-03-pubblica-social-design.md (17533 byte, tetto 30720).
+- `python -I scripts/lint-spec.py … --uses L9,L10,L12,L20,L24` → exit 0, `SPEC OK`, nessun WARN. `verify.ps1 -Stage build` → `BUILD PASS: 0 errors, 0 warnings` (solo documenti; fast/Slow non eseguiti).
+- Diff: 1 spec nuova + questo rapporto; DOCUMENTATION_INDEX non toccato.
+- Riga d'indice proposta: `docs/superpowers/specs/2026-11-03-pubblica-social-design.md` — SOC, connettori social, coda di bozze/approvazione (bozza).
+- Decisioni: SOC-D2 pubblicazione mista (RPT verificata ⇒ Carlo, altrimenti bozza all'owner); SOC-D3 limiti letti dall'API, limite raggiunto ⇒ rimandato; SOC-D4 senza etichetta ETC non esce.
+- §11: 4 punti (SOC-Q1..Q4) con A/B e p; OD1-OD13 e decisioni del capo non riaperte.
+- Fonti: Meta «IG User Content Publishing Limit» (2026-11-03); Google «YouTube Data API videos.insert» (2026-11-03); Reg. UE 2024/1689 art. 50 (2024); TikTok Content Posting API solo secondarie ⇒ «da verificare».
+- Conflitti/mancanze: #119 RPT e #123 ETC senza riga L (proposta in §10.1); ChannelKind social per L12 (§10.2); redazione token OAuth a punti (§10.8).
+- Revisori: revisore-codice VERDICT: FINDINGS (2 high, 4 medium, 2 low) → tutti corretti in ea76d696; revisore-sicurezza VERDICT: FINDINGS (1 high, 2 medium, 2 low) → corretti (SOC-15/16/17, AwaitLabel, test). Nessuna ri-revisione.
+- Perché non nel bot: nessuno script nuovo.

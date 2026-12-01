@@ -1,0 +1,37 @@
+# lint-security baseline: findings that exist today, one per line: tool|path|rule|count
+# Entries are removed when the finding is fixed (a gone finding fails with BASELINE STALE), never added except by the owner.
+# Regenerate for review only: scripts/lint-security.ps1 -PrintBaseline
+ruff|scripts/docs-search.py|S608|1
+ruff|scripts/rz/__main__.py|S603|1
+ruff|scripts/rz/hooks/rz_hook.py|S110|2
+ruff|scripts/rz/hooks/rz_statusline.py|S110|3
+ruff|scripts/rz/ipc.py|S603|1
+ruff|scripts/rz/modules/auto.py|S603|2
+ruff|scripts/rz/modules/gate.py|S603|7
+ruff|scripts/rz/modules/gate.py|S607|1
+ruff|scripts/rz/modules/liveness.py|S603|1
+ruff|scripts/rz/modules/ram.py|S603|1
+ruff|scripts/rz/modules/telegram.py|S310|1
+ruff|scripts/rz/state.py|S311|1
+ruff|scripts/rz/stato.py|S110|3
+ruff|scripts/rz/stato.py|S603|1
+ruff|scripts/rz/terminal.py|S603|2
+ruff|scripts/rz/tests/compat_cases.py|S603|1
+ruff|scripts/rz/tests/support.py|S603|2
+ruff|scripts/rz/tests/test_compat.py|S603|1
+ruff|scripts/rz/tests/test_gate.py|S603|1
+ruff|scripts/rz/tests/test_hook.py|S603|2
+ruff|scripts/rz/tests/test_pannello.py|S603|1
+ruff|scripts/rz/tests/test_pulizia.py|S105|1
+ruff|scripts/rz/tests/test_terminal.py|S603|1
+ruff|scripts/rz/tests/test_usage.py|S603|1
+ruff|scripts/rz/tests/test_winproc.py|S603|2
+ruff|scripts/rz/winproc.py|S603|1
+ruff|scripts/tests/cloud_notify_format_test.py|S603|1
+ruff|scripts/tests/docs_search_test.py|S603|2
+ruff|scripts/tools-mirror/gate_idle.py|S110|3
+ruff|scripts/tools-mirror/gate_idle.py|S603|2
+ruff|scripts/tools-mirror/pulitore_finestre.py|S603|2
+ruff|scripts/tools-mirror/test_pulitore_finestre.py|S603|1
+shellcheck|sandbox-images/node22-pnpm/build.sh|SC1007|1
+shellcheck|scripts/localpersonalai-install.sh|SC2027|1

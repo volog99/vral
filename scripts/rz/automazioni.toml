@@ -1,0 +1,516 @@
+# Registro delle automazioni di rz (spec processo v2 6f, decisione 26). Fonte unica: nessuna automazione fuori da qui.
+# Campi: id, descrizione (italiano), modulo, comando (CLI `rz ...`), livello 1-4 (1-2 dal pannello, 3-4 solo da terminale),
+# modalita iniziale (spenta|prova|armata), frequenza ("manuale", "tick del demone" = la esegue il suo modulo, oppure
+# "ogni <N>s" = la avvia auto a ogni tick se non e' spenta), involucro (true = script PowerShell esistente, mai riscritto).
+# Opzionali: script (percorso relativo al repo; esterno = true se fuori dal repo), azione (comando del demone che "Esegui ora"
+# lancia), args, distruttiva = true, consenso = "<data e chi>" (SERVE per armare una distruttiva; lo scrive solo il proprietario).
+# Lo stato di esecuzione sta in STATO.json ("automazioni"), scritto solo da rz. Controllo: scripts/lint-automazioni.ps1.
+
+# ---- comandi di rz ----------------------------------------------------------------------------------------------
+[[automazione]]
+id = "stato-demone"
+descrizione = "Mostra lo stato del demone (pausa, moduli, task per stato)."
+modulo = "core"
+comando = "rz status"
+livello = 1
+modalita = "armata"
+frequenza = "manuale"
+involucro = false
+azione = "status"
+
+[[automazione]]
+id = "pausa"
+descrizione = "Mette il demone in pausa: i moduli non girano al tick."
+modulo = "core"
+comando = "rz pause"
+livello = 1
+modalita = "armata"
+frequenza = "manuale"
+involucro = false
+azione = "pause"
+
+[[automazione]]
+id = "riprendi"
+descrizione = "Toglie la pausa del demone."
+modulo = "core"
+comando = "rz resume"
+livello = 1
+modalita = "armata"
+frequenza = "manuale"
+involucro = false
+azione = "resume"
+
+[[automazione]]
+id = "coda"
+descrizione = "Elenca le task in coda non parcheggiate."
+modulo = "core"
+comando = "rz queue"
+livello = 1
+modalita = "armata"
+frequenza = "manuale"
+involucro = false
+azione = "queue"
+
+[[automazione]]
+id = "diagnosi"
+descrizione = "Controlli di salute: stato, token, lock vecchi, attivita pianificata."
+modulo = "liveness"
+comando = "rz doctor"
+livello = 1
+modalita = "armata"
+frequenza = "manuale"
+involucro = false
+azione = "doctor"
+
+[[automazione]]
+id = "ferma-demone"
+descrizione = "Ferma il demone e revoca le sessioni del pannello."
+modulo = "core"
+comando = "rz stop"
+livello = 3
+modalita = "prova"
+frequenza = "manuale"
+involucro = false
+
+[[automazione]]
+id = "avvia-demone"
+descrizione = "Avvia il demone in primo piano (istanza unica)."
+modulo = "core"
+comando = "rz serve"
+livello = 3
+modalita = "prova"
+frequenza = "manuale"
+involucro = false
+
+[[automazione]]
+id = "parcheggia-task"
+descrizione = "Parcheggia una task con nota: il gate la esclude."
+modulo = "core"
+comando = "rz park"
+livello = 2
+modalita = "prova"
+frequenza = "manuale"
+involucro = false
+
+[[automazione]]
+id = "riattiva-task"
+descrizione = "Riattiva una task parcheggiata."
+modulo = "core"
+comando = "rz unpark"
+livello = 2
+modalita = "prova"
+frequenza = "manuale"
+involucro = false
+
+[[automazione]]
+id = "log-demone"
+descrizione = "Ultime righe del log del demone, con segreti censurati."
+modulo = "core"
+comando = "rz log"
+livello = 1
+modalita = "armata"
+frequenza = "manuale"
+involucro = false
+azione = "log.tail"
+
+[[automazione]]
+id = "blocchi-stato-doc"
+descrizione = "Rigenera o controlla i blocchi di stato nei documenti (rz docs --write|--check)."
+modulo = "docs"
+comando = "rz docs"
+livello = 2
+modalita = "prova"
+frequenza = "manuale"
+involucro = false
+
+[[automazione]]
+id = "link-doc"
+descrizione = "Trova link rotti e documenti fuori indice (rz docs --links|--index), in prova."
+modulo = "docs"
+comando = "rz docs --links"
+livello = 1
+modalita = "prova"
+frequenza = "manuale"
+involucro = false
+
+[[automazione]]
+id = "ram-stato"
+descrizione = "Mostra la RAM libera e la baseline."
+modulo = "ram"
+comando = "rz ram status"
+livello = 1
+modalita = "armata"
+frequenza = "manuale"
+involucro = false
+azione = "ram.status"
+
+[[automazione]]
+id = "ram-perdite"
+descrizione = "Pool del kernel e handle per processo: segnala i processi sospetti di leak (solo lettura)."
+modulo = "ram"
+comando = "rz ram leaks"
+livello = 1
+modalita = "armata"
+frequenza = "tick del demone"
+involucro = false
+azione = "ram.leaks"
+
+[[automazione]]
+id = "ram-rilascio"
+descrizione = "Chiude i processi di una task chiusa per liberare RAM (tre liste, DRY-RUN finche' non armato)."
+modulo = "ram"
+comando = "rz ram release"
+livello = 3
+modalita = "prova"
+frequenza = "tick del demone"
+involucro = false
+distruttiva = true
+
+[[automazione]]
+id = "metriche"
+descrizione = "Tempo di ciclo, token e task normali dal dato registrato, piu' i candidati ad automazione."
+modulo = "core"
+comando = "rz metrics"
+livello = 1
+modalita = "armata"
+frequenza = "manuale"
+involucro = false
+
+[[automazione]]
+id = "lancio-task"
+descrizione = "Lancia la finestra di una task (DRY-RUN finche' non armato)."
+modulo = "lancio"
+comando = "rz launch"
+livello = 3
+modalita = "prova"
+frequenza = "manuale"
+involucro = false
+
+[[automazione]]
+id = "pulizia"
+descrizione = "Chiude le finestre e i processi orfani di una task, a due fasi."
+modulo = "pulizia"
+comando = "rz clean"
+livello = 3
+modalita = "prova"
+frequenza = "manuale"
+involucro = false
+distruttiva = true
+
+[[automazione]]
+id = "guardiano-rz"
+descrizione = "Riavvia rz se non risponde (al massimo 3 volte all'ora); attivita pianificata non ancora registrata."
+modulo = "liveness"
+comando = "rz watchdog"
+livello = 3
+modalita = "prova"
+frequenza = "manuale"
+involucro = false
+
+[[automazione]]
+id = "batch"
+descrizione = "Unione in batch/<area>, controllo di sovrapposizione e chiusura del batch."
+modulo = "gate"
+comando = "rz batch"
+livello = 3
+modalita = "prova"
+frequenza = "manuale"
+involucro = false
+
+[[automazione]]
+id = "prova-verde"
+descrizione = "Prova di verde di una task sul batch (gate completo)."
+modulo = "gate"
+comando = "rz gate"
+livello = 3
+modalita = "prova"
+frequenza = "manuale"
+involucro = false
+
+[[automazione]]
+id = "costi"
+descrizione = "Token e costo stimato per task dai transcript (mai un tetto)."
+modulo = "costi"
+comando = "rz cost"
+livello = 1
+modalita = "armata"
+frequenza = "manuale"
+involucro = false
+azione = "costi.status"
+
+[[automazione]]
+id = "telegram-stato"
+descrizione = "Stato del canale Telegram (invii reali solo con consenso e armamento)."
+modulo = "telegram"
+comando = "rz telegram"
+livello = 1
+modalita = "armata"
+frequenza = "manuale"
+involucro = false
+azione = "telegram.status"
+
+[[automazione]]
+id = "git-protetto"
+descrizione = "Push, force-push, cancellazione di branch: livello 4, due fasi, solo terminale."
+modulo = "terminal"
+comando = "rz git"
+livello = 4
+modalita = "prova"
+frequenza = "manuale"
+involucro = false
+distruttiva = true
+
+[[automazione]]
+id = "kill-processo"
+descrizione = "Chiude un processo per pid: livello 4, due fasi, solo terminale."
+modulo = "terminal"
+comando = "rz kill"
+livello = 4
+modalita = "prova"
+frequenza = "manuale"
+involucro = false
+distruttiva = true
+
+[[automazione]]
+id = "stato-scrittura"
+descrizione = "Scrive un campo di STATO.json: livello 4, due fasi, solo terminale."
+modulo = "terminal"
+comando = "rz stato"
+livello = 4
+modalita = "prova"
+frequenza = "manuale"
+involucro = false
+distruttiva = true
+
+[[automazione]]
+id = "token-rotazione"
+descrizione = "Ruota il token locale: livello 4, due fasi, solo terminale."
+modulo = "terminal"
+comando = "rz token"
+livello = 4
+modalita = "prova"
+frequenza = "manuale"
+involucro = false
+distruttiva = true
+
+[[automazione]]
+id = "apri-pannello"
+descrizione = "Stampa l'indirizzo monouso del pannello."
+modulo = "pannello"
+comando = "rz panel"
+livello = 1
+modalita = "armata"
+frequenza = "manuale"
+involucro = false
+
+[[automazione]]
+id = "registro-automazioni"
+descrizione = "Elenco, stato, esecuzione e modalita delle automazioni (questo registro)."
+modulo = "auto"
+comando = "rz auto"
+livello = 2
+modalita = "armata"
+frequenza = "manuale"
+involucro = false
+azione = "auto.list"
+
+# ---- script PowerShell invocati dal demone (involucri: non si riscrivono) ----------------------------------------
+[[automazione]]
+id = "wrap-verify"
+descrizione = "Gate completo: restore, build e test in Release (verify.ps1)."
+modulo = "gate"
+comando = "rz gate prove"
+livello = 3
+modalita = "prova"
+frequenza = "manuale"
+involucro = true
+script = "scripts/verify.ps1"
+
+[[automazione]]
+id = "wrap-status"
+descrizione = "Stato del progetto dal ROADMAP (status.ps1)."
+modulo = "docs"
+comando = "rz docs"
+livello = 1
+modalita = "prova"
+frequenza = "manuale"
+involucro = true
+script = "scripts/status.ps1"
+
+[[automazione]]
+id = "wrap-check-docs"
+descrizione = "Controllo dei documenti (check-docs.ps1)."
+modulo = "docs"
+comando = "rz docs --check"
+livello = 1
+modalita = "prova"
+frequenza = "manuale"
+involucro = true
+script = "scripts/check-docs.ps1"
+
+[[automazione]]
+id = "wrap-lint-brief"
+descrizione = "Controllo del brief di una task (lint-brief.ps1), usato da rz doctor --restart."
+modulo = "liveness"
+comando = "rz doctor"
+livello = 1
+modalita = "prova"
+frequenza = "manuale"
+involucro = true
+script = "scripts/lint-brief.ps1"
+
+[[automazione]]
+id = "wrap-pick-reviewer"
+descrizione = "Sceglie il revisore dal diff e dal rischio (pick-reviewer.ps1)."
+modulo = "gate"
+comando = "rz batch merge"
+livello = 2
+modalita = "prova"
+frequenza = "manuale"
+involucro = true
+script = "scripts/pick-reviewer.ps1"
+
+[[automazione]]
+id = "wrap-review-pack"
+descrizione = "Prepara il pacchetto di review (review-pack.ps1)."
+modulo = "gate"
+comando = "rz batch merge"
+livello = 2
+modalita = "prova"
+frequenza = "manuale"
+involucro = true
+script = "scripts/review-pack.ps1"
+
+[[automazione]]
+id = "wrap-gate-summary"
+descrizione = "Riepilogo compatto del gate (gate-summary.ps1)."
+modulo = "gate"
+comando = "rz gate prove"
+livello = 2
+modalita = "prova"
+frequenza = "manuale"
+involucro = true
+script = "scripts/gate-summary.ps1"
+
+[[automazione]]
+id = "wrap-gate-ledger"
+descrizione = "Registro degli esiti del gate (gate-ledger.ps1)."
+modulo = "gate"
+comando = "rz gate prove"
+livello = 2
+modalita = "prova"
+frequenza = "manuale"
+involucro = true
+script = "scripts/gate-ledger.ps1"
+
+[[automazione]]
+id = "wrap-select-tests"
+descrizione = "Sceglie i test mirati dai file toccati (select-tests.ps1)."
+modulo = "gate"
+comando = "rz gate prove"
+livello = 2
+modalita = "prova"
+frequenza = "manuale"
+involucro = true
+script = "scripts/select-tests.ps1"
+
+[[automazione]]
+id = "wrap-coverage-gate"
+descrizione = "Controllo della copertura (coverage-gate.ps1)."
+modulo = "gate"
+comando = "rz gate prove"
+livello = 2
+modalita = "prova"
+frequenza = "manuale"
+involucro = true
+script = "scripts/coverage-gate.ps1"
+
+[[automazione]]
+id = "wrap-lint-tests"
+descrizione = "Guardia anti-test-deboli (lint-tests.ps1)."
+modulo = "gate"
+comando = "rz gate prove"
+livello = 1
+modalita = "prova"
+frequenza = "manuale"
+involucro = true
+script = "scripts/lint-tests.ps1"
+
+[[automazione]]
+id = "wrap-close-task"
+descrizione = "Chiusura della task: merge e pulizia (close-task.ps1)."
+modulo = "gate"
+comando = "rz batch close"
+livello = 3
+modalita = "prova"
+frequenza = "manuale"
+involucro = true
+script = "scripts/close-task.ps1"
+distruttiva = true
+
+[[automazione]]
+id = "wrap-audit-export"
+descrizione = "Esporta il registro di audit (audit-export.ps1)."
+modulo = "terminal"
+comando = "rz stato"
+livello = 3
+modalita = "prova"
+frequenza = "manuale"
+involucro = true
+script = "scripts/audit-export.ps1"
+
+[[automazione]]
+id = "wrap-launch-rc"
+descrizione = "Apre la finestra di una task con Remote Control (launch-rc.ps1, fuori dal repo)."
+modulo = "lancio"
+comando = "rz launch"
+livello = 3
+modalita = "prova"
+frequenza = "manuale"
+involucro = true
+script = "launch-rc.ps1"
+esterno = true
+
+[[automazione]]
+id = "wrap-lint-agents"
+descrizione = "Controllo dei sei agenti (lint-agents.ps1)."
+modulo = "gate"
+comando = "rz gate prove"
+livello = 1
+modalita = "prova"
+frequenza = "manuale"
+involucro = true
+script = "scripts/lint-agents.ps1"
+
+[[automazione]]
+id = "wrap-lint-strumenti"
+descrizione = "Controllo del registro degli strumenti esterni (lint-strumenti.ps1)."
+modulo = "gate"
+comando = "rz gate prove"
+livello = 1
+modalita = "prova"
+frequenza = "manuale"
+involucro = true
+script = "scripts/lint-strumenti.ps1"
+
+[[automazione]]
+id = "wrap-lint-automazioni"
+descrizione = "Controllo di questo registro (lint-automazioni.ps1)."
+modulo = "auto"
+comando = "rz auto"
+livello = 1
+modalita = "prova"
+frequenza = "manuale"
+involucro = true
+script = "scripts/lint-automazioni.ps1"
+
+[[automazione]]
+id = "wrap-lessons-add"
+descrizione = "Aggiunge una riga a LEZIONI.md dopo un gate rosso (lessons-add.ps1)."
+modulo = "gate"
+comando = "rz gate prove"
+livello = 2
+modalita = "prova"
+frequenza = "manuale"
+involucro = true
+script = "scripts/lessons-add.ps1"

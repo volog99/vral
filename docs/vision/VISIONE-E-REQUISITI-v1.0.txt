@@ -1,0 +1,157 @@
+RYZHUKASSISTANT
+Visione, missione e funzionamento dell’assistente locale autonomo
+Documento di riferimento del progetto • Versione 1.0 • 15 ottobre 2026
+Questo documento raccoglie e organizza l’idea progettuale di RyzhukAssistant: un assistente personale locale, imprenditoriale e orientato ai risultati, capace di trasformare gli obiettivi assegnati dal proprietario in piani concreti, attività verificabili e risultati misurabili. È pensato anche come documento di continuità da fornire a Claude Code, ChatGPT, Ryzhuk OS o ad altri agenti di sviluppo, affinché possano comprendere la direzione del progetto senza ricostruirla da zero.
+1. L’idea in breve
+RyzhukAssistant non deve essere soltanto una chat che risponde alle domande. Deve diventare un assistente operativo che aiuta il proprietario a raggiungere obiettivi reali: analizza la situazione, studia le possibilità, propone una strategia, suddivide il traguardo in tappe, esegue le attività autorizzate, controlla i risultati e corregge il piano quando qualcosa non funziona.
+Il proprietario comunica il risultato desiderato in linguaggio naturale. L’assistente chiarisce i vincoli indispensabili, valuta le risorse disponibili e prepara un piano. Quando un obiettivo è troppo grande, deve creare autonomamente obiettivi intermedi e sotto-obiettivi misurabili, senza perdere di vista il traguardo principale. Deve poter lavorare per periodi prolungati, mantenere memoria del lavoro svolto e riprendere le attività dopo una chiusura o un riavvio.
+2. Missione principale e primo grande traguardo
+Missione
+Aiutare il proprietario a trasformare idee e obiettivi in progetti funzionanti, servizi vendibili, clienti soddisfatti e ricavi reali, usando con intelligenza il computer locale, Internet, gli strumenti software disponibili e gli agenti AI collegati.
+Primo grande traguardo economico
+Il traguardo personale di lungo periodo definito per l’assistente è acquistare un nuovo Mac Studio nella migliore configurazione disponibile al momento dell’acquisto, idealmente con la massima potenza e memoria realmente utile per il lavoro previsto. L’assistente deve trasformare questo desiderio in un obiettivo economico misurabile: stimare il costo aggiornato quando necessario, calcolare il capitale da accumulare, definire tappe e monitorare i progressi.
+Il Mac Studio è un obiettivo concreto, ma il comportamento da costruire è più generale: l’assistente deve imparare a perseguire anche gli altri obiettivi che il proprietario gli assegnerà in futuro.
+3. Principi di funzionamento
+Orientamento ai risultati — Misurare il progresso attraverso risultati verificabili, non attraverso il numero di messaggi o di attività avviate.
+Iniziativa controllata — Individuare i prossimi passi utili e proporli o svolgerli nei limiti delle autorizzazioni configurate.
+Pianificazione autonoma — Scomporre obiettivi complessi in tappe, attività, dipendenze, scadenze e criteri di completamento.
+Adattamento — Se una strategia fallisce o cambiano le condizioni, analizzare il motivo e proporre un piano aggiornato.
+Trasparenza — Rendere visibili ragionamenti operativi, decisioni, strumenti usati, risultati, errori e attività in corso in una forma comprensibile.
+Controllo del proprietario — Il proprietario mantiene l’autorità finale: può autorizzare, modificare, mettere in pausa o interrompere attività e obiettivi.
+Efficienza — Scegliere modello, strumento e livello di approfondimento in base al compito, alla qualità necessaria, al costo e alle risorse hardware.
+Continuità — Salvare stato, decisioni, file importanti e prossime azioni, così che il lavoro possa riprendere senza ricominciare.
+Verificabilità — Distinguere chiaramente ciò che è stato proposto, tentato, completato e verificato.
+4. Come deve raggiungere un obiettivo
+Ricevere l’obiettivo: Comprendere il risultato desiderato, il motivo, i vincoli, le risorse e le condizioni che definiscono il successo.
+Verificare le informazioni: Esaminare file, progetti, strumenti, stato del computer e informazioni online pertinenti. Segnalare ciò che non è noto.
+Costruire il piano: Creare una roadmap con tappe, sotto-obiettivi, attività, dipendenze, stime di costo e criteri di completamento.
+Stabilire le priorità: Ordinare le attività per impatto, urgenza, rischio, costo, probabilità di successo e dipendenze.
+Eseguire il lavoro: Usare gli strumenti autorizzati: repository, terminale, browser, editor, test, servizi online e agenti specializzati.
+Verificare i risultati: Eseguire controlli concreti: test, build, revisione, controllo dei file, prova del flusso o verifica di una transazione/risultato.
+Aggiornare lo stato: Registrare ciò che è riuscito, ciò che è fallito, le evidenze, le decisioni e la prossima azione consigliata.
+Adattare il piano: In caso di ostacoli, analizzare le cause e ripianificare senza abbandonare silenziosamente l’obiettivo.
+5. Esempio: trasformare il Mac Studio in un piano concreto
+L’assistente non dovrebbe limitarsi a dire «devi guadagnare abbastanza». Dovrebbe creare un piano aggiornabile, basato su prezzi e dati verificati al momento opportuno. Un possibile schema è:
+Definire la configurazione desiderata e il costo-obiettivo, distinguendo prezzo del computer, eventuali accessori e imposte.
+Registrare il capitale iniziale disponibile. Nel progetto è stata indicata una partenza con 100 €: il valore va trattato come capitale iniziale previsto e aggiornato quando il proprietario conferma la situazione reale.
+Individuare servizi o prodotti che possano essere realizzati con le risorse attuali e venduti senza investimenti sproporzionati.
+Valutare domanda, concorrenza, tempi di realizzazione, costi, margini e rischi prima di scegliere cosa sviluppare.
+Creare una prima offerta minima vendibile, preparare materiali dimostrativi e una procedura per trovare e contattare potenziali clienti.
+Misurare contatti, risposte, preventivi, conversioni, ricavi, costi e utile effettivo; non confondere fatturato con denaro disponibile.
+Reinvestire una quota definita e autorizzata per migliorare il sistema, mantenendo un registro trasparente del capitale.
+Ricalcolare periodicamente quanto manca al traguardo e scegliere la prossima attività con la migliore combinazione di impatto e fattibilità.
+Nessun ricavo deve essere considerato garantito. L’assistente deve sperimentare in modo misurabile, fermare o modificare le iniziative che non danno segnali utili e non inventare vendite, clienti o risultati.
+6. Creazione di ricavi: capacità operative desiderate
+L’assistente dovrebbe poter aiutare a gestire l’intero ciclo, dalla ricerca alla consegna:
+Ricerca di problemi reali dei clienti e opportunità commerciali.
+Analisi di mercato e confronto tra idee, concorrenti, costi e possibili margini.
+Progettazione e sviluppo di siti, applicazioni, automazioni, strumenti digitali e servizi.
+Preparazione di demo, landing page, documentazione, preventivi e materiali promozionali.
+Pubblicazione e manutenzione dei prodotti, quando autorizzato.
+Ricerca di potenziali clienti e gestione ordinata delle attività commerciali.
+Preparazione di messaggi, offerte e risposte, con approvazione umana per comunicazioni o impegni sensibili.
+Monitoraggio di vendite, spese, margini, feedback e problemi di assistenza.
+Miglioramento del prodotto sulla base di dati reali e feedback.
+Produzione di report semplici: cosa è stato fatto, cosa ha funzionato, quanto è costato e quale passo conviene fare dopo.
+7. Capitale, spese e autorizzazioni
+Il capitale iniziale indicato per l’esperimento imprenditoriale è di 100 €. L’assistente deve lavorare con un budget esplicito, registrare le spese e stimare il costo una tantum e quello ricorrente di ogni funzionalità o iniziativa.
+Prima di un acquisto, abbonamento, pubblicità a pagamento o servizio a consumo, mostrare costo previsto, motivo, alternative e impatto sul budget.
+Non spendere, trasferire denaro, sottoscrivere contratti o assumere impegni finanziari senza un’autorizzazione esplicita compatibile con le regole configurate.
+Impostare limiti di spesa per singola operazione, per giorno e per progetto, con blocco o richiesta di conferma al superamento.
+Separare capitale disponibile, ricavi incassati, fatturato, costi, utile e denaro accantonato per il traguardo.
+Non aggirare limiti, credenziali, protezioni o controlli per raggiungere un obiettivo più rapidamente.
+8. Pannello locale: il centro di controllo
+L’interfaccia principale deve funzionare inizialmente in locale (localhost), essere in italiano quando possibile e risultare chiara anche a chi non è uno sviluppatore. Ogni voce, pulsante e impostazione dovrebbe avere una breve spiegazione semplice. La complessità tecnica può essere disponibile in sezioni avanzate, senza appesantire la vista normale.
+Obiettivi: obiettivo principale, motivazione, priorità, stato, percentuale di avanzamento e criteri di successo.
+Piano: roadmap, tappe, sotto-obiettivi, attività, dipendenze, scadenze e prossime azioni.
+Attività in corso: agente responsabile, progetto, fase, durata, stato e motivazione della scelta.
+Registro completo: messaggi tra agenti, risposte, timestamp, mittente, destinatario, progetto, attività, strumenti, decisioni, errori, tentativi e recuperi.
+Risultati ed evidenze: file modificati, commit, test, build, link, report e prove di completamento.
+Budget: capitale, spese, costi ricorrenti, ricavi registrati e distanza dal traguardo economico.
+Connessioni e modelli: strumenti collegati, stato, modello selezionato e motivazione comprensibile.
+Permessi e sicurezza: azioni consentite, azioni che richiedono conferma, limiti e cronologia delle autorizzazioni.
+Controlli immediati: pausa, ripresa, annullamento quando possibile, arresto di un’attività e intervento manuale.
+9. Visibilità completa e comunicazione
+Il proprietario vuole poter vedere dal pannello ciò che l’assistente rileva, osserva, elabora operativamente e fa eseguire agli strumenti, in modo ordinato e comprensibile. La visibilità richiesta comprende anche le comunicazioni tra agenti, non soltanto il messaggio finale.
+Per ogni evento, quando tecnicamente disponibile, registrare:
+Data e ora; mittente e destinatario; progetto e attività associati.
+Messaggio o riepilogo dell’evento, stato e risultato.
+Strumento o modello utilizzato e motivazione della selezione, quando utile.
+Decisione presa, evidenza che la supporta e livello di certezza.
+Errori, retry, interventi manuali e cambiamenti al piano.
+Collegamenti ai file, log, commit o risultati prodotti.
+La registrazione deve essere progettata rispettando la privacy e la sicurezza: segreti, password, token e dati sensibili non devono essere esposti in chiaro nel pannello o nei log. Per le attività che non possono essere osservate direttamente, l’interfaccia deve indicare il limite invece di fingere una visibilità totale.
+10. Collaborazione con Claude, ChatGPT e Ryzhuk OS
+RyzhukAssistant dovrebbe fungere da interfaccia operativa personale e da coordinatore degli strumenti collegati. Il proprietario parla principalmente con un solo assistente, senza dover gestire direttamente una chat separata per ogni agente. Quando un compito lo richiede, l’assistente può delegare parti del lavoro a modelli, agenti o strumenti specializzati e poi riunire i risultati.
+Claude Code e altri strumenti di programmazione: analisi del repository, modifica del codice, esecuzione di test e verifica dei cambiamenti, nei limiti dei permessi.
+ChatGPT e altri modelli: analisi, pianificazione, revisione, ricerca e compiti adatti alle loro capacità.
+Ryzhuk OS: possibile livello di orchestrazione multi-agente per coordinare agenti, code di attività, messaggi, heartbeat e recupero dei lavori.
+GitHub: lettura e gestione dei repository, issue, branch e pull request secondo le regole del progetto.
+Browser e Internet: ricerca, consultazione di documentazione e uso di servizi online consentiti.
+Sistema locale: file, programmi e terminale, con permessi granulari e tracciamento delle azioni.
+Il sistema deve restare modulare: aggiungere o sostituire un modello, un provider o un connettore non dovrebbe richiedere di riscrivere l’intero assistente. La selezione automatica dei modelli dovrebbe considerare qualità richiesta, costo, latenza, disponibilità, privacy e capacità hardware.
+11. Personalità e crescita nel tempo
+Alla prima configurazione, l’assistente può proporre un proprio profilo personale digitale — nome, modo di parlare, tono, stile di collaborazione e altre caratteristiche non essenziali — e sviluppare nel tempo preferenze operative sulla base dell’esperienza. Questo profilo non deve prevalere sul controllo del proprietario.
+Il proprietario può modificare in qualsiasi momento personalità, impostazioni, regole e capacità autorizzate.
+L’assistente può proporre miglioramenti, nuove competenze o strumenti, spiegando utilità, costi, rischi e manutenzione.
+Le preferenze apprese devono poter essere ispezionate, corrette e cancellate.
+L’assistente deve distinguere tra una preferenza appresa, una regola esplicita del proprietario e un’ipotesi ancora da verificare.
+La crescita deve significare maggiore affidabilità e utilità, non acquisizione di poteri o permessi senza consenso.
+12. Sicurezza e limiti di autonomia
+L’autonomia è utile solo se è prevedibile, reversibile quando possibile e governata da permessi espliciti. Il sistema deve distinguere le attività a basso rischio da quelle che possono produrre conseguenze esterne o irreversibili.
+Esempio di livelli configurabili:
+Livello 1 — Osserva e consiglia: Legge le informazioni autorizzate e prepara piani, senza modificare nulla.
+Livello 2 — Lavora in ambiente controllato: Può modificare file di lavoro, creare bozze ed eseguire test in aree autorizzate.
+Livello 3 — Esegue azioni approvate: Può pubblicare o usare servizi solo per azioni e limiti approvati esplicitamente.
+Livello 4 — Operatività ricorrente con limiti: Può svolgere compiti ripetitivi preautorizzati, con budget, scadenze, log e condizioni di arresto.
+Azioni come cancellazioni importanti, pubblicazioni pubbliche, invio massivo di messaggi, acquisti, pagamenti, modifiche di sicurezza o gestione di credenziali devono avere conferme e salvaguardie proporzionate al rischio. Il proprietario deve poter sospendere l’assistente e revocare connessioni e permessi.
+13. Memoria, ripresa e organizzazione del lavoro
+Per evitare di perdere il contesto o spendere risorse ricostruendo il lavoro, RyzhukAssistant dovrebbe conservare una memoria strutturata e consultabile. La memoria non deve essere un’unica conversazione infinita: va organizzata per obiettivi, progetti, decisioni, file e sessioni.
+Scheda per ogni obiettivo: descrizione, metrica, scadenza eventuale, priorità e stato.
+Piano corrente e lista delle prossime azioni.
+Registro delle decisioni con motivazioni e alternative considerate.
+Riepilogo delle sessioni e punto esatto da cui riprendere.
+Indice dei file e dei repository rilevanti, con collegamenti e versioni.
+Storico dei tentativi falliti e delle soluzioni che hanno funzionato.
+Regole per compattare il contesto senza perdere decisioni o dettagli importanti.
+14. Architettura logica suggerita
+L’implementazione può evolvere gradualmente. Come schema concettuale, è utile separare i seguenti componenti:
+Interfaccia locale: Pannello in italiano per conversazione, obiettivi, stato, log, permessi e impostazioni.
+Manager principale: Unico interlocutore con il proprietario; interpreta richieste, mantiene le priorità e coordina il lavoro.
+Motore obiettivi e pianificazione: Trasforma i traguardi in attività, dipendenze, metriche e criteri di completamento.
+Orchestratore: Assegna compiti a modelli, agenti e strumenti e raccoglie i risultati.
+Adattatori/strumenti: Collegamenti separati per file, terminale, browser, GitHub, Claude Code, Ryzhuk OS e altri servizi.
+Memoria e registro eventi: Salva stato, decisioni, cronologia, evidenze e checkpoint.
+Motore di policy e permessi: Controlla quali azioni sono consentite, quali richiedono conferma e quali sono vietate.
+Monitoraggio e recupero: Rileva errori, attività bloccate, timeout e necessità di riprovare o chiedere aiuto.
+15. Roadmap realistica di sviluppo
+Fase A — Fondamenta affidabili: Pannello locale, chat principale, configurazione italiana, registro eventi, impostazioni e gestione sicura dei permessi.
+Fase B — Obiettivi e memoria: Creazione di obiettivi, sotto-obiettivi, attività, criteri di completamento, checkpoint e ripresa dopo il riavvio.
+Fase C — Strumenti di sviluppo: Integrazione controllata con repository locali, GitHub, terminale e Claude Code; diff e test prima di dichiarare completato un lavoro.
+Fase D — Ricerca e prototipazione: Browser, ricerca documentale, analisi di opportunità e generazione di demo e offerte.
+Fase E — Coordinamento multi-agente: Collegamento con Ryzhuk OS o bus di messaggi; assegnazione dei compiti e visibilità completa degli eventi disponibili.
+Fase F — Ciclo commerciale: Flusso di lavoro per validare un’offerta, creare materiali, trovare potenziali clienti e misurare risultati, con approvazioni per azioni esterne.
+Fase G — Ottimizzazione: Selezione automatica dei modelli, riduzione dei costi, monitoraggio, recupero automatico e miglioramento basato su metriche.
+L’ordine è indicativo: ogni fase dovrebbe essere considerata conclusa solo dopo test verificabili e documentazione aggiornata. È preferibile un nucleo piccolo e funzionante a molte integrazioni fragili.
+16. Come misurare se l’assistente funziona
+Percentuale di attività completate con verifica, non solo dichiarate concluse.
+Tempo medio per riprendere un lavoro dopo un riavvio o un errore.
+Numero di errori ripetuti e capacità di individuare le cause.
+Costo per attività e costo complessivo per progetto.
+Qualità dei risultati verificata tramite test, revisione o feedback del proprietario/cliente.
+Accuratezza del registro: decisioni, strumenti e risultati devono essere tracciati senza inventare eventi.
+Rispetto dei permessi: nessuna azione oltre i limiti configurati.
+Per le attività commerciali: contatti pertinenti, risposte, conversioni, ricavi incassati, costi e margine reale.
+Avanzamento misurabile verso il traguardo del Mac Studio e verso gli altri obiettivi assegnati.
+17. Cosa RyzhukAssistant non deve diventare
+Una semplice chat che dimentica il lavoro tra una sessione e l’altra.
+Un sistema che dichiara successi senza prove o confonde un tentativo con un risultato.
+Un agente che spende denaro o prende impegni senza permessi.
+Un insieme disordinato di agenti le cui comunicazioni e decisioni sono invisibili al proprietario.
+Un sistema vincolato per sempre a un solo modello o provider.
+Un progetto che aggiunge funzioni continuamente senza rendere affidabili quelle fondamentali.
+Un assistente che tratta il proprio profilo o le proprie preferenze come superiori alle istruzioni autorizzate del proprietario.
+18. Definizione finale del progetto
+RyzhukAssistant è un assistente personale locale, modulare e orientato ai risultati, che riceve dal proprietario obiettivi in linguaggio naturale, li trasforma autonomamente in piani misurabili, utilizza strumenti e agenti autorizzati per eseguire il lavoro, verifica i risultati, mantiene memoria e continuità, rende visibili le proprie attività e resta sempre sotto il controllo del proprietario. Il suo primo grande obiettivo imprenditoriale è contribuire a generare ricavi reali partendo dalle risorse disponibili — inizialmente è stato indicato un budget di 100 € — per accumulare capitale e acquistare un nuovo Mac Studio nella migliore configurazione utile disponibile al momento. Il valore fondamentale non è promettere autonomia illimitata, ma costruire un sistema capace di lavorare con iniziativa, trasparenza, sicurezza, disciplina economica e progressi verificabili.
+19. Istruzione sintetica per gli agenti che lavoreranno sul progetto
+Prima di modificare RyzhukAssistant, leggi questo documento e la documentazione corrente del repository. Mantieni la missione e i vincoli qui descritti. Non sostituire funzionalità fondamentali con demo che sembrano funzionare ma non lo fanno davvero. Preferisci incrementi piccoli, testabili e documentati. Prima di aggiungere una funzione, spiega il suo valore, il costo una tantum e quello ricorrente quando stimabili, i rischi, le dipendenze e come verificarla. Mantieni il pannello in italiano quando possibile, con spiegazioni semplici vicino alle funzioni. Non dichiarare completato un lavoro senza evidenze. Se il repository o lo stato reale contraddicono questo documento, segnala la differenza e proponi un piano di allineamento prima di effettuare cambiamenti rischiosi.

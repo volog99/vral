@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "entries": [
+    { "name": "testhost", "category": "orphan_only", "reason": "dotnet test host left behind after its test run ended (only when its parent is gone)" },
+    { "name": "vstest.console", "category": "orphan_only", "reason": "VSTest console runner left behind after its caller exited (only when orphaned)" },
+    { "name": "MSBuild", "category": "orphan_only", "reason": "MSBuild node left behind after the build that started it (only when orphaned)" },
+    { "name": "node", "category": "orphan_only", "reason": "Node.js process whose parent is gone and that listens on no port (listening processes are protected)" },
+    { "name": "GoogleUpdate", "category": "updater", "reason": "Google background updater, no window, idle" },
+    { "name": "GoogleCrashHandler", "category": "updater", "reason": "Google crash reporter helper, no window, idle" },
+    { "name": "GoogleCrashHandler64", "category": "updater", "reason": "Google crash reporter helper (64 bit), no window, idle" },
+    { "name": "MicrosoftEdgeUpdate", "category": "updater", "reason": "Microsoft Edge background updater, no window, idle" },
+    { "name": "OneDriveStandaloneUpdater", "category": "updater", "reason": "OneDrive standalone updater, no window, idle" },
+    { "name": "jusched", "category": "updater", "reason": "Java update scheduler, no window, idle" },
+    { "name": "BraveUpdate", "category": "updater", "reason": "Brave browser background updater, no window, idle" }
+  ]
+}

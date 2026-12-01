@@ -1,0 +1,10 @@
+# OPPLLM1FIX1 report
+Base: origin/main 4e9602e (task/OPPLLM1 rebased onto it, clean). Head: see the last commit of task/OPPLLM1FIX1 on origin.
+Commands (scripts/verify.ps1 not runnable: no pwsh in the container; raw quiet dotnet used instead):
+- dotnet build tests -c Release -v q: exit 0, "Build succeeded", 0 warnings.
+- dotnet test --filter "Category!=Slow": exit 0, "Passed! Failed: 0, Passed: 7128, Skipped: 34" (before the last small fix); Opportunit* after it: Passed 364, Failed 0.
+- Red evidence: 5 temporary mutations (no stop link, no switch re-check in collect, surrogate cut, title not first, empty-after-Clean) turned 7 tests red (e.g. Truncation_never_splits_a_surrogate_pair, The_run_token_is_cancelled_by_the_emergency_stop, Collect_with_the_switch_off_denies...); reverted.
+Criteria: 1 Approval_required_gives_the_approval_id_and_stores_nothing_yet + POST analysis answers 202; 2 Collect_after_the_owner_approved_stores_once (route POST /opportunities/{id}/analysis/{approvalId}/collect); 3 Collect_with_the_switch_off.../emergency_stop.../rejected_request; 4 OpportunityAnalysisRealExecutorTests (real ExecutionService + PolicyEngine: supervised approval then settle, sandbox and emergency stop policy_denied); 5 title first in goal + comment in OpportunityScoutAnalyzer; 6 LinkTo test; 7 no_output, surrogate, enabled audit after Approve; 8 existing opportunity tests green.
+Files: OpportunityAnalysisService.cs, OpportunitiesEndpoints.cs, ExecutionService.cs (DenyApproval), OpportunityScoutAnalyzer.cs (comment), two test files.
+Reviews (repo subagents revisore-* were not registered in this session; general-purpose agents with the same brief were used): codice APPROVE, no high; sicurezza APPROVE, no high; its 1 medium (Postponed approval cannot be denied) fixed: DenyApproval returns bool, audit says approval_denied=False, test added.
+Open: parked requests live in memory (_pending): a restart orphans them (collect 404; approving then pays but stores nothing); no sweep. Slow classes not run. gitleaks missing: regex scan of the diff was clean.

@@ -1,0 +1,14 @@
+# CASELLA-PA-SPEC1 — report
+- FATTO: spec `docs/superpowers/specs/2026-11-02-casella-pa-design.md` (27325 byte, 15 `## `); index line 71 added. RESTA: none (owner approves §12).
+- Base `task/LACUNE-BASE` 753e8434 (brief said 2bb8cf5a, an ancestor of it); head: last commit of task/CASELLA-PA-SPEC1.
+- Commands: `verify.ps1 -Stage build` exit 0 "BUILD PASS (133.2s): 0 errors, 0 warnings"; `-Stage fast -NoRestore` "Passed! Failed: 0, Passed: 8441, Skipped: 34". Slow classes not run (none touched). gitleaks scan: "no leaks found".
+- Diff: DOCUMENTATION_INDEX.md +1; casella-pa-design.md +282 (docs only, no src/tests).
+- Decisions: CPA-D2 OD2 applied (SPID/CIE alone only under a VER-signed grant in L32, re-verified on every access); CPA-D3 API before browser; CPA-D4 read-only phase 1 enforced by code (CPA-15).
+- §11: CPA-Q1 scope (A read-only, p 0.8), CPA-Q2 expiry (A 30 days, p 0.7), CPA-Q3 SEND not yet perfected (A, p 0.75), CPA-Q4 INAD domicile (A, p 0.55).
+- Sources: Reg. (UE) 2024/1183 eIDAS 2 (2024); AI Act 2024/1689 + L. 132/2025; INPS Messaggio 4121 (2024, to verify); AdE Provv. 200918 (2026, official text to verify); NIST SP 800-63-4 (2025).
+- Conflicts: report row #8 "never SPID/CIE alone" vs OD2/L7 (L7 applied, §10.11); vincolo 10 of LACUNE-comune forbids the index line but brief criterion 7 requires it (brief followed); MU-109 must exclude PEC (§10.6); VER injector needs an IMAP binding (§10.13).
+- Index line proposed/added: `2026-11-02-casella-pa-design.md` | Official inbox (CASELLA-PA-SPEC1, prefix CPA) ... | proposed.
+- revisore-codice: VERDICT: CHANGES (1 medium, 3 low) -> fixed (INPS source "da verificare", 3 tests added).
+- revisore-sicurezza: VERDICT: CHANGES (2 high, 7 medium, 1 low) -> all fixed; re-check VERDICT: APPROVE; 2 optional lows also applied.
+- Open findings: none. New finding classes proposed for RECURRING-FINDINGS: multi-writer registry trusted without per-entry proof; read-only flag without an enforcement point.
+- Why not in the bot: n/a (no script proposed).

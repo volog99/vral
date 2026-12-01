@@ -1,0 +1,11 @@
+# CLOUD-C1 report (main 0a7a50f, Linux cloud)
+- A1 build Release, warnings as errors: 0 warnings, 0 errors.
+- A2 `dotnet test --filter "Category!=Slow"`: Passed 5403, Failed 0, Skipped 28 (50 s).
+- A3 failing tests: none, nothing to classify. The 3 known locally-flaky tests (SecretsNeverLeak.memory_summary, EmergencyStop Resume_racing..., CodingAgentGitConfigAttack Claude_child_status...) all passed in this single run; no race cause derived from the run (not reproduced).
+- A4 other Linux-only failures: none (the Windows-only pin test is already skipped by 0a7a50f).
+- B1 `CommandBrokerFakeSandboxTests` (fake IExecutionSandbox, not Slow): allow routes once; out-of-list commands denied (sandbox untouched); 6 injection forms + extra-arg denied; default timeout 120 s / explicit wins; sandbox timeout => TimedOut; caller cancel => Cancelled; secret in args redacted in evidence+audit; no host env, .git protected, no network by default.
+- B2 `DockerSandboxArgsHardeningTests` (pure DockerArgsBuilder): no privileged/cap-add/pid/ipc/device/-v/-e/entrypoint/docker.sock in 6 variants, cap-drop ALL + no-new-privileges + non-root; network none default; mounts readonly unless declared (.git, cache w/o network); output mount only if declared; host env/secret never in args; mount-option injection (`,` `"` `=`) rejected.
+- B3 filter CommandBroker|DockerSandbox, warnings as errors: Passed 68 (incl. 30 new), Failed 0 (4 skipped are pre-existing Docker-integration tests).
+- Mutation proof (7 applied locally, all caught by the new tests, then reverted): network default->bridge; cache always rw; cap-drop removed (6 fail); output-dir unsafe-char check removed; TimedOut forced false; default timeout 120->600; args redaction removed from evidence.
+- Files changed: tests/.../Broker/CommandBrokerFakeSandboxTests.cs, tests/.../Broker/DockerSandboxArgsHardeningTests.cs, docs/cloud-reports/CLOUD-C1.md. No production code touched.
+- Open findings: no missing seams (IExecutionSandbox + pure DockerArgsBuilder suffice). Note: declared `containerEnvironment` values go into `--env KEY=VALUE` docker args (visible in `docker inspect`/ps); redacted only in evidence/audit, not in the real args.

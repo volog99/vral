@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>Ryzhuk.PrivilegedBroker</AssemblyName>
+    <RootNamespace>Ryzhuk.PrivilegedBroker</RootNamespace>
+  </PropertyGroup>
+  <!-- BROKERSVC1A/1B: key custody and handover, pipe ACL and first-instance start. BROKERSVC1C: request dispatcher, worker and UseWindowsService. -->
+  <ItemGroup>
+    <!-- BROKERSVC1C: the HandOverTo(PipeStream) seam, driven with anonymous pipes in portable tests. -->
+    <InternalsVisibleTo Include="Ryzhuk.Assistant.Tests" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Ryzhuk.Assistant.Core\Ryzhuk.Assistant.Core.csproj" />
+    <PackageReference Include="Microsoft.Extensions.Hosting.WindowsServices" />
+  </ItemGroup>
+</Project>

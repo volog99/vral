@@ -1,0 +1,13 @@
+# FORMATHOOK1 report
+- Base origin/main 9bbe840; head 139c6b8 (code) + this report commit. Branch task/FORMATHOOK1.
+- Red first: before the hook change `FAIL 8 badly formatted .cs: commit is blocked ... code=0`, `FAIL 9 dotnet missing ... code=0`, `FAIL 7 ... args=`; cases 5/6 (criteria 1/3) were proven by mutating the hook (`|| true`, no '*.cs' pathspec): `FAIL 5 ...`, `FAIL 6 ...`.
+- `powershell -NoProfile -File scripts/tests/precommit-selftest.ps1` exit 0: ALL PASS (old cases 1-4 unchanged, new 5-9 plus 7b/7c/7d; real dotnet used in case 8).
+- `scripts/verify.ps1 -Stage build` exit 0: BUILD PASS 0 errors, 0 warnings; `-Stage fast -NoRestore` exit 0: Passed! Failed 0, Passed 7225, Skipped 34. No Slow classes touched (no C# change).
+- `scripts/cloud-gitleaks.sh scan origin/main`: no leaks found (before each push).
+- Files: scripts/hooks/pre-commit +34, scripts/tests/precommit-selftest.ps1 +113/-?, scripts/README.md 2 rows (134 ins, 17 del total).
+- Hook: gitleaks first (`|| exit 1`), then `dotnet format whitespace <root> --folder --verify-no-changes --include <staged ACMR .cs>`; names from `git -c core.quotepath=false diff --cached`, `set -f` + newline IFS, git-quoted names refused, `-`/`@` names passed as `./name`.
+- revisore-codice: VERDICT: APPROVE (after fixes: BOM-less `café` literal on PS 5.1, leading `-`, SYNOPSIS).
+- revisore-sicurezza: VERDICT: APPROVE (after fix of MEDIUM `@` response-file argument injection into dotnet, and echo escape decoding).
+- Open (low, accepted): format check reads the working tree, not the staged blob (noted in hook header); fix hint uses unquoted `$*`; very large commits may exceed the Windows argv limit (fails closed).
+- Suggestion for RECURRING-FINDINGS (out of scope here): path-derived arguments to .NET CLIs starting with `@` or `-` must be prefixed with `./`.
+- Not run here: Windows PowerShell 5.1 / Git for Windows sh; case 7d is Linux-only by design. Why not in the bot: hook logic, not a repeated model step.

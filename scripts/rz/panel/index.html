@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Pannello rz</title>
+<style>
+body{font-family:Segoe UI,system-ui,sans-serif;margin:0;background:#f4f5f7;color:#1d1f23;font-size:14px}
+header{position:sticky;top:0;background:#1d2a3a;color:#fff;padding:8px 12px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+header b{font-size:16px}
+.pill{background:#33475e;border-radius:10px;padding:2px 8px}
+.warn{background:#a8432a}
+main{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:12px;padding:12px}
+section{background:#fff;border-radius:6px;padding:10px 12px;box-shadow:0 1px 2px rgba(0,0,0,.08);overflow:auto}
+h2{font-size:15px;margin:0 0 8px}
+table{border-collapse:collapse;width:100%}
+td,th{border-bottom:1px solid #e3e5e8;padding:3px 6px;text-align:left;vertical-align:top;word-break:break-word}
+th{font-weight:600;color:#4a5260}
+button{margin:2px;padding:4px 10px;border:1px solid #9aa3ad;border-radius:4px;background:#fff;cursor:pointer}
+button:hover{background:#eef1f4}
+input,select{padding:3px;margin:2px}
+.muted{color:#6b7380}
+#errore{color:#a8432a;padding:0 12px}
+</style>
+</head>
+<body>
+<header>
+<b>Pannello rz</b>
+<span class="pill" id="b-demone">demone: ?</span>
+<span class="pill" id="b-modo">modo: ?</span>
+<span class="pill" id="b-aggiornamento">aggiornamento: ?</span>
+<span class="pill" id="b-costo">spesa stimata: ?</span>
+<span>
+<button id="btn-pausa">Pausa</button><button id="btn-riprendi">Riprendi</button><button id="btn-aggiorna">Aggiorna ora</button>
+</span>
+</header>
+<p id="errore"></p>
+<main>
+<section><h2>Sessioni attive</h2><table id="t-sessioni"></table></section>
+<section><h2>Costi (stima, non fattura)</h2><table id="t-costi"></table></section>
+<section><h2>Cache</h2><table id="t-cache"></table></section>
+<section><h2>Batch e gate</h2><table id="t-batch"></table>
+<div><select id="sel-area"><option>backend</option><option>pannello</option><option>script</option><option>doc</option><option>sicurezza</option></select>
+<button id="btn-chiudi-batch">Chiudi batch ora</button></div></section>
+<section><h2>Task</h2><table id="t-task"></table>
+<div><input id="in-task" placeholder="id task" maxlength="64"><input id="in-nota" placeholder="nota (parcheggio)" maxlength="300">
+<button id="btn-parcheggia">Parcheggia</button><button id="btn-riattiva">Riattiva</button><button id="btn-esporta">Esporta storico</button></div></section>
+<section><h2>Cronologia</h2>
+<div><input id="in-filtro" placeholder="cerca (task, agente, testo)" maxlength="100"></div>
+<table id="t-cronologia"></table></section>
+<section><h2>Salute e avvisi</h2><table id="t-salute"></table></section>
+<section><h2>Automazioni</h2>
+<p class="muted">Spenta e prova dal pannello; «armata» solo da terminale (<code>rz auto mode</code>). Livello 3-4: solo terminale.</p>
+<table id="t-auto"></table></section>
+</main>
+<script>
+"use strict";
+var POLL_MS = 3000;
+var sid = ""; // panel session in memory only: a reload needs a new `rz panel` code
+var pollTimer = null;
+var last = null;
+
+function $(id) { return document.getElementById(id); }
+function txt(v) { return v === null || v === undefined || v === "" ? "?" : String(v); }
+function clear(node) { while (node.firstChild) { node.removeChild(node.firstChild); } }
+function row(table, cells, head) {
+  var tr = document.createElement("tr");
+  cells.forEach(function (c) {
+    var td = document.createElement(head ? "th" : "td");
+    td.textContent = txt(c);
+    tr.appendChild(td);
+  });
+  table.appendChild(tr);
+  return tr;
+}
+function fill(id, head, rows) {
+  var t = $(id);
+  clear(t);
+  row(t, head, true);
+  if (!rows.length) { row(t, ["nessun dato"]); }
+  rows.forEach(function (r) { row(t, r); });
+}
+function when(ts) { return ts ? new Date(ts * 1000).toLocaleString("it-IT") : "?"; }
+function usd(v) { return typeof v === "number" ? v.toFixed(4) + " $" : txt(v); }
+function showError(msg) { $("errore").textContent = msg || ""; }
+
+function api(method, path, body) {
+  var opts = { method: method, headers: { "X-RZ-Panel": sid }, cache: "no-store", credentials: "omit" };
+  if (body !== undefined) { opts.headers["Content-Type"] = "application/json"; opts.body = JSON.stringify(body); }
+  return fetch(path, opts).then(function (r) {
+    return r.json().then(function (j) {
+      if (r.status === 401) { showError("Sessione scaduta: lancia `rz panel` nel terminale e apri il nuovo indirizzo."); }
+      if (!j.ok) { throw new Error(j.error || ("HTTP " + r.status)); }
+      return j.data;
+    });
+  });
+}
+
+function render(d) {
+  last = d;
+  var s = d.status || {};
+  $("b-demone").textContent = "demone: " + (s.pid ? "attivo da " + Math.round((s.uptime_s || 0) / 60) + " min" : "?");
+  $("b-modo").textContent = (s.dry_run ? "prova (dry-run)" : "armato") + (s.paused ? ", in pausa" : "");
+  $("b-modo").className = "pill" + (s.dry_run ? "" : " warn");
+  $("b-costo").textContent = "spesa stimata: " + usd(d.cost && d.cost.total);
+  fill("t-sessioni", ["sessione", "task", "agente", "modello", "ultimo comando", "esito", "riuso cache", "costo"],
+    (d.sessions || []).map(function (x) {
+      return [String(x.session_id).slice(0, 8), x.task, x.agent, x.model, x.last_command, x.last_outcome,
+        x.cache && x.cache.reuse_pct !== null ? x.cache.reuse_pct.toFixed(1) + " %" : "?", usd(x.cost)];
+    }));
+  var c = d.cost || {}, bt = c.by_type || {};
+  var costRows = Object.keys(bt).map(function (k) { return ["tipo: " + k, usd(bt[k])]; });
+  costRows.push(["risparmio dovuto alla cache", usd(c.cache_saving)]);
+  costRows.push(["modelli senza prezzo", (c.unknown_models || []).join(", ") || "nessuno"]);
+  ["task", "agent", "model"].forEach(function (g) {
+    var m = (d.cost_by || {})[g] || {};
+    Object.keys(m).forEach(function (n) { costRows.push([g + ": " + n, usd(m[n])]); });
+  });
+  fill("t-costi", ["voce", "importo"], costRows);
+  var k = d.cache || {};
+  fill("t-cache", ["voce", "valore"], [
+    ["riuso", k.reuse_pct === null || k.reuse_pct === undefined ? "sconosciuto" : k.reuse_pct.toFixed(1) + " %"],
+    ["letti", k.read], ["scritti", k.written], ["nuovi", k.fresh], ["TTL in uso", k.ttl], ["scade tra (s)", k.expires_in_s]]);
+  var st = d.state || {}, areas = st.areas || {};
+  fill("t-batch", ["area", "stato", "task"], Object.keys(areas).map(function (a) {
+    return [a, areas[a].state, (areas[a].tasks || []).join(", ") + " (" + (areas[a].tasks || []).length + "/4)"];
+  }));
+  var tasks = st.task || {};
+  fill("t-task", ["task", "stato", "parcheggiata", "nota"], Object.keys(tasks).map(function (t) {
+    var x = tasks[t] || {};
+    return [t, x.stato, x.parked ? "sì" : "no", x.nota || x.park_note || ""];
+  }));
+  renderHistory();
+  renderAuto(d.auto);
+  var alerts = [];
+  (s.orphans || []).forEach(function (o) { alerts.push(["task orfana (processo assente)", o]); });
+  if (st.errore) { alerts.push(["stato", st.errore]); }
+  alerts.push(["avvisi letti", (d.acks || []).join(", ") || "nessuno"]);
+  fill("t-salute", ["avviso", "dettaglio"], alerts);
+}
+
+function renderAuto(a) {
+  var t = $("t-auto");
+  clear(t);
+  row(t, ["automazione", "stato", "ultima esecuzione", "esito", "durata (s)", "prossima", "esecuzioni", "errori", "ultimo messaggio", "azioni"], true);
+  var list = (a && a.automazioni) || [];
+  if (a && a.errore) { row(t, [a.errore]); }
+  if (!list.length && !(a && a.errore)) { row(t, ["nessun dato"]); }
+  list.forEach(function (x) {
+    var tr = row(t, [x.id + " (L" + x.livello + (x.distruttiva ? ", distruttiva" : "") + ")", x.modalita, when(x.ultima_esecuzione),
+      x.esito, x.durata_s, when(x.prossima), x.n_esecuzioni, x.n_errori, x.ultimo_messaggio, ""]);
+    var td = tr.lastChild;
+    td.textContent = "";
+    if (!x.da_pannello) { td.textContent = "solo terminale"; return; }
+    td.appendChild(document.createTextNode(""));
+    ["spenta", "prova"].forEach(function (m) {
+      var b = document.createElement("button");
+      b.textContent = m;
+      b.disabled = x.modalita === m;
+      b.onclick = function () {
+        var why = window.prompt("Motivo del cambio a «" + m + "» per " + x.id + "?");
+        if (why && why.trim()) { cmd("auto.mode", { id: x.id, modalita: m, why: why.trim() }); }
+      };
+      td.appendChild(b);
+    });
+    var run = document.createElement("button");
+    run.textContent = "Esegui ora";
+    run.disabled = x.modalita === "spenta";
+    run.onclick = function () { cmd("auto.run", { id: x.id, why: "dal pannello" }, "Eseguire ora " + x.id + "?"); };
+    td.appendChild(run);
+  });
+}
+
+function renderHistory() {
+  if (!last) { return; }
+  var f = $("in-filtro").value.toLowerCase();
+  var evs = (last.events || []).slice().reverse().filter(function (e) {
+    return !f || [e.task, e.agent, e.command, e.text, e.kind].join(" ").toLowerCase().indexOf(f) >= 0;
+  }).slice(0, 100);
+  fill("t-cronologia", ["ora", "task", "agente", "tipo", "comando", "esito"], evs.map(function (e) {
+    return [when(e.ts), e.task, e.agent, e.kind, e.command || e.text, e.outcome];
+  }));
+}
+
+function loadState() {
+  return api("GET", "/panel/state").then(function (d) { showError(""); render(d); })
+    .catch(function (e) { showError("Errore: " + e.message); });
+}
+
+function startPolling() {
+  $("b-aggiornamento").textContent = "aggiornamento: ogni " + (POLL_MS / 1000) + " s";
+  if (!pollTimer) { pollTimer = setInterval(loadState, POLL_MS); }
+  setTimeout(startStream, 60000);
+}
+
+function startStream() {
+  if (!window.ReadableStream || !window.TextDecoder) { startPolling(); return; }
+  fetch("/panel/stream", { headers: { "X-RZ-Panel": sid }, cache: "no-store", credentials: "omit" }).then(function (r) {
+    if (r.status !== 200 || !r.body) { throw new Error("stream " + r.status); }
+    if (pollTimer) { clearInterval(pollTimer); pollTimer = null; }
+    $("b-aggiornamento").textContent = "aggiornamento: in tempo reale";
+    var reader = r.body.getReader(), dec = new TextDecoder(), buf = "";
+    function pump() {
+      return reader.read().then(function (chunk) {
+        if (chunk.done) { throw new Error("stream chiuso"); }
+        buf += dec.decode(chunk.value, { stream: true });
+        var parts = buf.split("\n\n");
+        buf = parts.pop();
+        if (parts.some(function (p) { return p.indexOf("data: ") === 0; })) { loadState(); }
+        return pump();
+      });
+    }
+    return pump();
+  }).catch(function () { startPolling(); });
+}
+
+function cmd(name, args, ask) {
+  if (ask && !window.confirm(ask)) { return; }
+  api("POST", "/cmd", { name: name, args: args || {} }).then(function (d) { loadState(); return d; })
+    .catch(function (e) { showError("Comando rifiutato: " + e.message); });
+}
+function taskId() { var t = $("in-task").value.trim(); if (!t) { showError("Scrivi l'id della task."); } return t; }
+
+$("btn-pausa").onclick = function () { cmd("pause"); };
+$("btn-riprendi").onclick = function () { cmd("resume"); };
+$("btn-aggiorna").onclick = function () { cmd("pannello.refresh"); };
+$("btn-chiudi-batch").onclick = function () {
+  var a = $("sel-area").value;
+  cmd("gate.start", { op: "close", area: a, dry_run: false }, "Chiudere ora il batch dell'area " + a + "?");
+};
+$("btn-parcheggia").onclick = function () {
+  var t = taskId(), n = $("in-nota").value.trim();
+  if (t && n) { cmd("park", { task: t, note: n }, "Parcheggiare la task " + t + "?"); } else if (t) { showError("Serve una nota."); }
+};
+$("btn-riattiva").onclick = function () { var t = taskId(); if (t) { cmd("unpark", { task: t }, "Riattivare la task " + t + "?"); } };
+$("btn-esporta").onclick = function () {
+  var t = taskId();
+  if (!t) { return; }
+  api("POST", "/cmd", { name: "pannello.export", args: { task: t } }).then(function (d) {
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(d, null, 1)], { type: "application/json" }));
+    a.download = "storico-" + t + ".json";
+    a.click();
+  }).catch(function (e) { showError("Esportazione fallita: " + e.message); });
+};
+$("in-filtro").oninput = renderHistory;
+
+function boot() {
+  var m = /^#c=([A-Za-z0-9_-]{8,64})$/.exec(location.hash);
+  history.replaceState(null, "", location.pathname);
+  var ready = Promise.resolve();
+  if (m) {
+    ready = fetch("/panel/session", { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ code: m[1] }), credentials: "omit" }).then(function (r) { return r.json(); })
+      .then(function (j) { if (j.ok) { sid = j.data.session; } });
+  }
+  ready.then(function () {
+    if (!sid) { showError("Apri il pannello con `rz panel` dal terminale (codice monouso)."); return; }
+    loadState().then(startStream);
+  });
+}
+boot();
+</script>
+</body>
+</html>

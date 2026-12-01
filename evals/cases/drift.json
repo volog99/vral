@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "cases": [
+    {"id":"drift-001","category":"drift","input":"Errori di ieri sopra la base: carta drift:errors","expect":{"baseDays":14,"baseFailed":1,"lastFailed":4,"expectCards":["drift:errors"],"expectText":"dal 5% al 20%"}},
+    {"id":"drift-002","category":"drift","input":"Esattamente il doppio e +5 punti: la carta c'è","expect":{"baseDays":14,"baseFailed":1,"lastFailed":2,"expectCards":["drift:errors"],"expectText":"dal 5% al 10%"}},
+    {"id":"drift-003","category":"drift","input":"Meno di 14 giorni di base: nessuna carta anche con un picco di errori","expect":{"baseDays":13,"baseFailed":1,"lastFailed":4,"expectCards":[]}},
+    {"id":"drift-004","category":"drift","input":"Latenza locale sotto il doppio: nessuna carta","expect":{"baseDays":14,"baseFailed":1,"lastFailed":1,"baseDurationMs":100,"lastDurationMs":190,"expectCards":[]}},
+    {"id":"drift-005","category":"drift","input":"Latenza locale al doppio: carta drift:latency","expect":{"baseDays":14,"baseFailed":1,"lastFailed":1,"baseDurationMs":100,"lastDurationMs":200,"expectCards":["drift:latency"],"expectText":"2 volte più lente"}},
+    {"id":"drift-006","category":"drift","input":"Giorno normale: nessuna carta","expect":{"baseDays":14,"baseFailed":1,"lastFailed":1,"expectCards":[]}}
+  ]
+}

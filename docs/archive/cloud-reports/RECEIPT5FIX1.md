@@ -1,0 +1,13 @@
+# RECEIPT5FIX1 — rapporto cloud
+- Base origin/main 41e3842, head 344b9f6 (prima del commit di questo rapporto). RECEIPT3+4+4FIX1 (d16d2f4) portati su main con un merge, poi squash: gitleaks rifiuta i commit di merge. Albero uguale a quello del merge (b2e6394).
+- Comandi: verify -Stage build exit 0 "BUILD PASS 0 errors, 0 warnings"; -Stage test -Filter Audit exit 0 "Passed 699, Failed 0"; -Stage fast exit 0 "Passed 8405, Failed 0, Skipped 34"; gitleaks scan origin/main "no leaks found".
+- Crit.1: conflitti risolti tenendo VerifierJson/v2 e pins/marker; PipeSwapped trova la riga per action (il marker sposta le righe). Filtro Audit verde.
+- Crit.2: NeverTouchEarlyLines, rosso di oggi [3004,3005,3006] invece di 3003..3005; ora pin_mismatch deny 3006, Write 3007, Verify false: verde.
+- Crit.3: Constructor_WithValidCheckpointAndPins_AddsNothing_OverUnreadableHeadLines resta verde anche con la mutazione: con i pin validi la scansione finisce comunque fail-closed. Aggiunto Constructor_WithCheckpoint_NeverScansUnreadableHeadLines_EvenWhenPinsAreMissing: senza il return diventa rosso ("mancano il checkpoint..."), poi ripristinato.
+- Crit.4: DuplicateActionKey_CountsAsMarkerMayExist_PinsNotRecreated, rosso prima (pin ricreati), verde con VerifierJson.
+- Crit.5: PinsPresent_NoCheckpointNoMarker_FirstWriteAddsOneMarkerAndTheCheckpoint verde.
+- HIGH di revisore-sicurezza corretto: firme tolte + .start e pin alzati + checkpoint cancellato passavano Verify. Ora il marker nella catena fa da ancora (da lì in poi serve la firma; marker senza checkpoint = fallisce). StrippedSigs_* x2 rosso prima, verde dopo.
+- File: AuditLedger.cs, AssistantDataPaths.cs, test Audit/AuditLedgerTests/Retention, 3 rapporti cloud (10 file, +771/-41, merge incluso).
+- revisore-codice: VERDICT: APPROVE. revisore-sicurezza: VERDICT: CHANGES (HIGH), poi APPROVE sulla correzione 344b9f6.
+- Aperti (LOW, prossima task): all'avvio marker+pin senza checkpoint non scrive un deny (lo vede solo Verify); CheckpointMayAdvance può creare un checkpoint su un log con marker; se WriteCheckpoint fallisce dopo il marker il checkpoint non viene più creato.
+- Classi Slow non eseguite qui; nessun segreto nel rapporto.

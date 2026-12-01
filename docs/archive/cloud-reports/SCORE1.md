@@ -1,0 +1,12 @@
+# SCORE1 report (branch task/SCORE1, from dfbca8e)
+- Result: build PASS (0 warnings); `-Stage fast -NoRestore` PASS (5680 passed, 0 failed, 34 skipped). Slow classes NOT run here.
+- New `Core/Opportunities/CandidateCard.cs`: 6 evaluations (value, reliability, data_risk, ops_risk, cost, owner_effort), each with a source; pure evaluator, no learned model.
+- Rules tested (CandidateCardTests): risk >= threshold (default 70) => not ready even with value 100; no source => max risk / worst value; no history => 50 + initial_estimate flag; weights sign-checked; final score deterministic.
+- Config `candidate-card.json` in the data dir: absent = production defaults; unreadable/oversized/invalid/out-of-range => fail closed (card never ready, `config_unreadable`).
+- Service: `OpportunityService.Card()`, `RecordOutcome()`; audit `opportunity.card` (card + decision) after status_changed/rejected, `opportunity.outcome` feeds reliability per category. Ids/numbers only, no titles.
+- API: `card` object on every /opportunities row; panel shows the 6 Italian-labelled evaluations, sources, ready/not-ready.
+- Files: CandidateCard.cs, OpportunityService.cs, OpportunitiesEndpoints.cs, OpportunitiesPanel.cs, DependencyInjection.cs, CandidateCardTests.cs, OpportunityServiceTests.cs (2 audit-count expectations updated).
+- Slow classes to run locally: OpportunitiesEndpointsTests, OpportunitiesPanelTests (node), OpportunityScoutAnalyzerTests, OpportunityScoutEndpointsTests, OpportunityExperimentsEndpointsTests, MorningSummaryEndpointsTests.
+- Open findings: (1) register rows carry no risk profile, so data_risk/owner_effort are not computable => max risk => cards show "not ready" until the executor-choice step supplies a `CandidateRiskProfile`. (2) COST1 table is not in the repo: cost uses cost_eur + owner_hours only (tokens/time/RAM unmeasured). (3) No LLM value estimate (SCORE2). (4) The card is advisory: SetStatus/experiments do not yet block on `Ready`; policy engine wiring is a follow-up.
+- gitleaks binary not available in this session: replaced by a regex scan of origin/main..HEAD (no hits); run gitleaks locally before merge.
+- No new network egress, no secrets in logs or this report.

@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ryzhukai.net/schemas/rz.data.neural_core_edge/1.0.json",
+  "title": "rz.data.neural_core_edge 1.0 (D9, RFC-008)",
+  "description": "Relazione del grafo Ryzhuk Neural Core: unione dei tipi relazione delle fonti A e C (D9).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "type",
+    "source",
+    "target",
+    "mock"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "type": {
+      "description": "Unione delle relazioni di fonte A e fonte C. Scelta di naming quando le due fonti usavano nomi diversi per lo stesso concetto: 'blocked_by_policy' (fonte A: blocked_by). 'requires_permission' (fonte A, verifica se un permesso e' concesso) e 'requires_approval' (fonte C, serve conferma umana) restano distinti: non sono duplicati, indicano due cose diverse.",
+      "enum": [
+        "controls",
+        "uses_model",
+        "uses_tool",
+        "reads_memory",
+        "writes_memory",
+        "observes",
+        "created_by",
+        "improves",
+        "reports_to",
+        "calls_api",
+        "edits",
+        "executes_task",
+        "depends_on",
+        "blocked_by_policy",
+        "requires_permission",
+        "requires_approval"
+      ]
+    },
+    "source": {
+      "description": "id del nodo di origine (rz.data.neural_core_node).",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "target": {
+      "description": "id del nodo di destinazione (rz.data.neural_core_node).",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "label": {
+      "type": "string",
+      "maxLength": 200
+    },
+    "config_ref": {
+      "type": "string",
+      "pattern": "^config://",
+      "maxLength": 256
+    },
+    "mock": {
+      "description": "true solo quando la sorgente reale e' offline: mai mescolato a dati reali senza etichetta (D9).",
+      "type": "boolean"
+    }
+  }
+}

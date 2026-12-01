@@ -1,0 +1,14 @@
+# AUDITFIX1D report
+- Base: main 02ecca72; head before this report: 01d55e10 (branch task/AUDITFIX1D).
+- Change: `ModelProviderLocality.IsLocalService(provider, baseUrl)` = local provider AND absolute http(s) URL AND loopback host; `ServiceCatalog.IsLocal` delegates; `IsAllowedFor(provider, baseUrl, classification)`; `LocalRoute` passes `r.BaseUrl`. ApplyCreate/ApplyPatch/RestoreFrom untouched (APIROLE1).
+- Red first: with a provider-only stub 22 unit tests failed (e.g. `Expected: "ollama-local" Actual: "vllm-remote"`); a mutation back to provider-only turned 4/6 new endpoint cases red (409/ollama expected).
+- verify -Stage build: exit 0, `BUILD PASS: 0 errors, 0 warnings`.
+- verify -Stage test -Filter ModelRegistry|ModelRouting|ServicesEndpoints: exit 0, `Passed: 95, Failed: 0`.
+- verify -Stage fast -NoRestore: exit 0, `TEST PASS fast`, `Passed: 8315, Failed: 0, Skipped: 34`.
+- Slow: ModelRoutingAndContextBuildIntegrationTests ran on Linux through the filter (new theory 6/6 for unreachable and Blocked 423, plus existing 6/6).
+- Criteria: 1 `Non_public_with_only_a_remote_vllm_primary_has_no_route` + endpoint 409; 2 `..._remote_vllm_primary_and_loopback_ollama_fallback_selects_ollama`; 3 `A_local_provider_with_a_doubtful_or_remote_url_is_external` (17 URLs); 4 `Public_keeps_a_remote_vllm_primary_and_its_fallback`; 5 endpoint theory osBlocked=true; 6 filter green.
+- Files: ModelRoutingEndpoints.cs 2, ModelProviderLocality.cs 20, ModelRegistry.cs 7, ServiceCatalog.cs 7, tests 116 + 68 (199+/21-).
+- Behaviour change: llama_cpp/lm_studio/vllm without an explicit loopback BaseUrl (default "") are now external for non-public data (fail closed).
+- revisore-codice: VERDICT: APPROVE (lows: clearer 409 reason, fixed).
+- revisore-sicurezza: VERDICT: APPROVE (low: userinfo/trailing-dot/zone-id cases, added).
+- Open findings: none. gitleaks scan origin/main clean before each push.
