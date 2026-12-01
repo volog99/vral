@@ -56,6 +56,7 @@ Guardiano RAM [F2]: 1 task alla volta; 2 solo se la RAM libera è sopra soglia (
 
 ## 6. Git: `main` locale = `origin/main`, nessun branch sparso [F7]
 - A fine task: merge `--no-ff` in `main` (verificato per SHA), gate, **push di `main` fast-forward con gitleaks pulito**, cancellazione del branch in locale **e** su `origin`, rimozione del worktree. Tutto in `close-task.ps1`.
+- Repository GitHub `volog99/vral` (proprietario 2026-12-01, «ordinato in modo maniacale»): ogni task finita → un ramo `task/<ID>` con pochi commit logici (uno per criterio o uno solo), PR in `main`, merge, **cancellazione immediata del ramo** su GitHub e in locale. Mai rami di lotto lasciati aperti, mai commit di prova o «WIP» su GitHub, nessuna Action avviata (solo il proprietario, a mano, nel piano gratuito).
 - Un branch esiste solo mentre la sua task è attiva. Sul remoto solo se serve a una sessione cloud, e viene cancellato appena il risultato è unito.
 - Il push di un branch non-main (solo `task/<id>` della task stessa, per il cloud) richiede la stessa scansione gitleaks fail-closed del push di `main`, mai force-push, e viene fatto da script, non a mano.
 - Cloud Linux [DEC-043]: dove `close-task.ps1 -Push` e `publish-main-pr.ps1` non girano (richiedono Windows PowerShell), i task revisionati si integrano con `integrate-task.ps1` senza `-Push` in un ramo `task/<batch>`, che si pubblica solo con `bash scripts/cloud-push-task.sh` (scansione gitleaks e push dello stesso sha, mai force) e arriva in `main` con una PR.
