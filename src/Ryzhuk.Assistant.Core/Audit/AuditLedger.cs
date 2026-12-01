@@ -330,7 +330,21 @@ public class AuditLedger
     }
 
     /// <summary>Ricalcola tutta la catena; dice a quale riga si e' spezzata, se si e' spezzata.</summary>
-    public AuditVerifyResult Verify() => VerifyCore(() => File.ReadLines(_path), null);
+    public AuditVerifyResult Verify() => VerifyCore(() => EnumerateSharedLines(_path), null);
+
+    /// <summary>
+    /// Lazily reads the log with a shared handle: on Windows <c>File.ReadLines</c> opens with FileShare.Read and fails with a sharing violation
+    /// while an append (FileAccess.Write) is in flight (CI windows-latest, 2026-12-01). A missing file still throws, as before.
+    /// </summary>
+    private static IEnumerable<string> EnumerateSharedLines(string path)
+    {
+        using var stream = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete);
+        using var reader = new StreamReader(stream);
+        while (reader.ReadLine() is { } line)
+        {
+            yield return line;
+        }
+    }
 
     /// <summary>
     /// Verifies the chain and returns the very records it checked, from one read of the file: a line appended after that read is neither
@@ -702,7 +716,7 @@ public class AuditLedger
         else
         {
             // Fail closed: a lost seed next to signed records would silently orphan every old receipt.
-            if (File.Exists(logPath) && File.ReadLines(logPath).Any(l => l.Contains("\"sig\":", StringComparison.Ordinal)))
+            if (File.Exists(logPath) && EnumerateSharedLines(logPath).Any(l => l.Contains("\"sig\":", StringComparison.Ordinal)))
             {
                 throw new InvalidOperationException("audit receipt key is missing but the audit log holds signed records");
             }
