@@ -24,13 +24,23 @@ public static class SqliteConnectionFactory
         // file nativo (checkpoint WAL incluso) prima di restituire il controllo.
         var effectiveConnectionString = new SqliteConnectionStringBuilder(connectionString) { Pooling = false }.ToString();
         var connection = new SqliteConnection(effectiveConnectionString);
-        connection.Open();
+        try
+        {
+            connection.Open();
 
-        using var pragma = connection.CreateCommand();
-        // recursive_triggers is opt-in (MEMARCH1T): SQLite fires the delete triggers of a REPLACE conflict only with it on. MemoryStore asks
-        // for it so a REPLACE cannot delete a memory row behind its D6 triggers; every other store keeps the default (off).
-        pragma.CommandText = "PRAGMA journal_mode=WAL; PRAGMA busy_timeout=5000; PRAGMA foreign_keys=ON;" + (recursiveTriggers ? " PRAGMA recursive_triggers=ON;" : "");
-        pragma.ExecuteNonQuery();
+            using var pragma = connection.CreateCommand();
+            // recursive_triggers is opt-in (MEMARCH1T): SQLite fires the delete triggers of a REPLACE conflict only with it on. MemoryStore asks
+            // for it so a REPLACE cannot delete a memory row behind its D6 triggers; every other store keeps the default (off).
+            pragma.CommandText = "PRAGMA journal_mode=WAL; PRAGMA busy_timeout=5000; PRAGMA foreign_keys=ON;" + (recursiveTriggers ? " PRAGMA recursive_triggers=ON;" : "");
+            pragma.ExecuteNonQuery();
+        }
+        catch
+        {
+            // A file that is not a database fails the first pragma with the native handle already open; without this Dispose the handle
+            // stays locked on Windows until the finalizer runs, and the caller that repairs or deletes the file gets a sharing violation.
+            connection.Dispose();
+            throw;
+        }
 
         return connection;
     }
