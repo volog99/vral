@@ -1,14 +1,16 @@
 name: quality
 
-# GitHub Actions minutes cost money (owner 2026-10-22: 50 USD overage; "non consumare piu' credito su GitHub").
-# This workflow NEVER runs automatically: only by hand (Actions tab -> quality -> Run workflow), and only when the owner
-# decides to spend included minutes. The coordinator verifies locally with scripts/verify.ps1 (free) and never dispatches it.
+# DEC-058 (owner 2026-12-01): volog99/vral is public, so standard GitHub-hosted runners (Windows included) cost nothing.
+# Runs on every pull request into main (both jobs) and by hand (Actions tab -> quality -> Run workflow). If the repository
+# ever becomes private, this trigger must be revisited first (private minutes are capped, Windows counts double).
 # Job names stay "quality (ubuntu-latest)" / "quality (windows-latest)" for the main-protetto ruleset.
 on:
+  pull_request:
+    branches: [main]
   workflow_dispatch:
     inputs:
       os:
-        description: 'Which runners (windows minutes count double)'
+        description: 'Which runners (manual runs only; pull requests run both)'
         required: true
         default: ubuntu
         type: choice
