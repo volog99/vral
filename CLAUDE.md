@@ -20,7 +20,7 @@ Design sources (grep the section/task ID, never read whole): `C:\work\_volo\proj
 - Before changing behavior, inspect the relevant source and its nearest tests.
 - Locate code with `powershell -NoProfile -File scripts/ref.ps1 <Symbol>` (exact file:start-end from the Roslyn index), then Read with offset=start and limit=end-start+1; Grep for text that is not a symbol.
 - Never run the assistant host (`serve`, `token …`, `infra …`) against the real data dir (`%LOCALAPPDATA%\RyzhukAssistant`): set `RYZHUK_ASSISTANT_DATA`, `RYZHUK_ASSISTANT_PORT` and `RYZHUK_ASSISTANT_MISSIONS_DIR` to temp values in the SAME command (shell env does not persist between tool calls). Never run `token rotate` on real data, never kill processes you did not start.
-- GitHub Actions (DEC-058 supersedes DEC-033, owner 2026-12-01): `volog99/vral` is public, so hosted runners are free; `quality` (Ubuntu + Windows) and `secrets` run by themselves on every PR into main. Never add paid runners, never make a workflow run on every branch push, and if the repository turns private stop and ask first. Verify locally.
+- GitHub Actions (DEC-058 supersedes DEC-033, owner 2026-12-01): `volog99/vral` is public, so hosted runners are free; `quality` and `secrets` run by themselves on every PR into main: Ubuntu always, Windows only when the PR is ready for review or labelled `windows-ci` (open PRs as drafts, mark ready after the independent review). Never add paid runners, never make a workflow run on every branch push, and if the repository turns private stop and ask first. Verify locally.
 - Never delete or overwrite source documents; supersede them with a note. Update
   `docs/DOCUMENTATION_INDEX.md` when adding an important doc.
 

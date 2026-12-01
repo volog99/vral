@@ -1,12 +1,15 @@
 name: quality
 
 # DEC-058 (owner 2026-12-01): volog99/vral is public, so standard GitHub-hosted runners (Windows included) cost nothing.
-# Runs on every pull request into main (both jobs) and by hand (Actions tab -> quality -> Run workflow). If the repository
-# ever becomes private, this trigger must be revisited first (private minutes are capped, Windows counts double).
+# Ubuntu runs on every pull request into main. Windows (60-90 min) runs only when the PR is ready for review (not a
+# draft) or carries the label `windows-ci`, and by hand (Actions tab -> quality -> Run workflow). A newer push cancels the
+# older run. If the repository ever becomes private, these triggers must be revisited first (private minutes are capped,
+# Windows counts double) - the guard step below stops the run on a private repository.
 # Job names stay "quality (ubuntu-latest)" / "quality (windows-latest)" for the main-protetto ruleset.
 on:
   pull_request:
     branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review, labeled]
   workflow_dispatch:
     inputs:
       os:
@@ -30,9 +33,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - if: github.event.repository.private
+        run: |
+          echo "DEC-058: this workflow is free only on a public repository; ask the owner before running it on a private one."
+          exit 1
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 10.0.404
+          cache: true
+          cache-dependency-path: '**/packages.lock.json'
       # Same SDK as the local gate (scripts/verify.ps1): without a pin the runner picks its newest installed SDK, whose newer
       # analyzers (CA2026/CA2027) fail the warnings-as-errors build on code the local gate accepts.
       - run: dotnet new globaljson --sdk-version 10.0.404 --roll-forward disable --force
@@ -45,13 +54,21 @@ jobs:
 
   windows:
     name: quality (windows-latest)
-    if: inputs.os != 'ubuntu'
+    if: >-
+      (github.event_name == 'workflow_dispatch' && inputs.os != 'ubuntu') ||
+      (github.event_name == 'pull_request' && (!github.event.pull_request.draft || contains(github.event.pull_request.labels.*.name, 'windows-ci')))
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
+      - if: github.event.repository.private
+        run: |
+          echo "DEC-058: this workflow is free only on a public repository; ask the owner before running it on a private one."
+          exit 1
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 10.0.404
+          cache: true
+          cache-dependency-path: '**/packages.lock.json'
       # Same SDK as the local gate (scripts/verify.ps1): without a pin the runner picks its newest installed SDK, whose newer
       # analyzers (CA2026/CA2027) fail the warnings-as-errors build on code the local gate accepts.
       - run: dotnet new globaljson --sdk-version 10.0.404 --roll-forward disable --force
