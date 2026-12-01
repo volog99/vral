@@ -24,6 +24,7 @@ public sealed class EmergencyStopEndpointsTests : IDisposable
 {
     private const string Route = "/v1/assistant/emergency-stop";
     private const string ConfigRoute = "/v1/assistant/config";
+    private static readonly TimeSpan DeferredWritesDeadline = TimeSpan.FromSeconds(60);
 
     private readonly string _dataRoot = MissionIntegrationTests.NewTempDataRoot();
 
@@ -76,6 +77,8 @@ public sealed class EmergencyStopEndpointsTests : IDisposable
         Assert.Equal("emergency_stop", await ModeAsync(host));
         Assert.True(flag.IsActive);
         Assert.True(await ActiveAsync(host));
+        // DEC-054: the stop engages first and its audit records follow in the deferred queue; wait for that queue (an explicit gate), do not read the ledger on the response.
+        Assert.True(host.App.Services.GetRequiredService<AssistantService>().WaitForDeferredStopWrites(DeferredWritesDeadline), "the deferred stop audit writes did not finish");
         Assert.Contains(host.App.Services.GetRequiredService<AuditLedger>().ReadAll(), r => r.Action.StartsWith("autonomy.mode_change", StringComparison.Ordinal));
     }
 
