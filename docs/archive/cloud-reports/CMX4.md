@@ -1,0 +1,12 @@
+# CMX4 report
+- base 6b1958b (origin/main), head: see `git log task/CMX4` (last commit "CMX4: report")
+- scripts/tests/cmx4-selftest.ps1: exit 0, ALL PASS (red first: 3 doc cases FAIL before RECURRING-FINDINGS edit)
+- scripts/tests/pv2-agents-selftest.ps1: exit 0, ALL PASS (one assertion updated to the new line format)
+- Files: scripts/lessons-add.ps1 (-Owner, -Expires, trailing `| owner: X | scade: date`, defaults unassigned/+180d with WARN), docs/process/RECURRING-FINDINGS.md (+3 classes), scripts/tests/cmx4-selftest.ps1 (new), pv2-agents-selftest.ps1 (1 line)
+- Criteria: 1 -> 'owner+expires...' and 'old line kept...'; 2 -> 'defaults...WARN'; 3 -> three RECURRING-FINDINGS cases; 4 -> cmx4-selftest on throwaway copy
+- revisore-codice: REQUEST FIXES -> fixed (multi-word owner rejected, impossible -Date exit 1); both now have tests; not re-reviewed
+- revisore-sicurezza: not run, files not in SECURITY-PATHS.txt (no match)
+- gitleaks missing: regex scan of git diff origin/main..HEAD, no matches
+- Not run: verify.ps1 (no C# touched), Windows PowerShell 5.1 (tests ran under pwsh 7 on Linux), Slow classes
+- Open: reviewer finding 3 (-Expires before -Date not warned) left as optional
+- Why not in the bot: deterministic append to a text file, no model step

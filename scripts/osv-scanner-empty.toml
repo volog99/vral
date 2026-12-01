@@ -1,0 +1,3 @@
+# Intentionally empty osv-scanner config, passed with --config by scripts/osv-scan.ps1.
+# It stops osv-scanner from loading an osv-scanner.toml found next to a lockfile
+# (an untracked file could otherwise ignore vulnerabilities). Do not add ignore entries here.

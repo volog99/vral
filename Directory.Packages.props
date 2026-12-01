@@ -1,0 +1,44 @@
+<Project>
+  <PropertyGroup>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+    <CentralPackageTransitivePinningEnabled>true</CentralPackageTransitivePinningEnabled>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageVersion Include="Microsoft.Extensions.Hosting" Version="10.0.12" />
+    <!-- BROKERSVC1C: the LocalSystem Broker runs as a Windows service (UseWindowsService). Same release train as Hosting. -->
+    <PackageVersion Include="Microsoft.Extensions.Hosting.WindowsServices" Version="10.0.12" />
+    <PackageVersion Include="Microsoft.Data.Sqlite" Version="10.0.12" />
+    <PackageVersion Include="System.Security.Cryptography.ProtectedData" Version="10.0.12" />
+    <!-- TASK-019a: Ed25519 peer identity (Fabric, RFC-022). Stable 26.4.0 from nuget.org; brings libsodium. -->
+    <PackageVersion Include="NSec.Cryptography" Version="26.4.0" />
+    <PackageVersion Include="JsonSchema.Net" Version="9.4.0" />
+    <!-- TASK033FIXB: applies a verified staged update package (Host only, behind IVelopackUpdater). Exact version, locked. -->
+    <PackageVersion Include="Velopack" Version="1.2.161" />
+    <PackageVersion Include="ModelContextProtocol" Version="2.2.0" />
+    <PackageVersion Include="ModelContextProtocol.Core" Version="2.2.0" />
+    <!-- T-019b: runtime missioni su Microsoft Agent Framework (RFC-008 §7/§12 AS-7).
+         Versioni stabili piu' recenti su nuget.org compatibili con net10.0 al 2026-09-28. -->
+    <PackageVersion Include="Microsoft.Extensions.AI" Version="10.10.0" />
+    <PackageVersion Include="Microsoft.Extensions.AI.Abstractions" Version="10.10.0" />
+    <!-- TASK-040a: Ollama client behind the single IChatClient abstraction (MIT). 5.5.0 = latest stable on nuget.org
+         (2026-10-15); it depends on Microsoft.Extensions.AI(.Abstractions) >= 10.8.0, satisfied by the 10.10.0 pin above. -->
+    <PackageVersion Include="OllamaSharp" Version="5.5.0" />
+    <PackageVersion Include="Microsoft.Agents.AI" Version="1.22.0" />
+    <PackageVersion Include="Microsoft.Agents.AI.Abstractions" Version="1.22.0" />
+    <PackageVersion Include="Microsoft.AspNetCore.Mvc.Testing" Version="10.0.12" />
+    <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.10.1" />
+    <PackageVersion Include="xunit" Version="2.9.3" />
+    <PackageVersion Include="xunit.runner.visualstudio" Version="3.1.5" />
+    <!-- T-061 REVIEW2 N10 (MINORE): xunit 2.x non ha uno skip dinamico nativo
+         (Assert.Skip e' xunit v3) - Xunit.SkippableFact aggiunge [SkippableFact]/
+         Skip.If, cosi' un test Docker senza demone risulta SALTATO nel rapporto,
+         non "superato" senza aver verificato nulla. -->
+    <PackageVersion Include="Xunit.SkippableFact" Version="1.5.23" />
+    <PackageVersion Include="coverlet.collector" Version="10.0.1" />
+    <!-- OPS2c F1: architecture tests (module dependency rules). 1.3.2 = latest stable on nuget.org (MIT, Mono.Cecil based). -->
+    <PackageVersion Include="NetArchTest.Rules" Version="1.3.2" />
+    <!-- PANELTEST1: headless browser tests of /assistant (driver only, no browser download: tests use the installed Chrome/Edge).
+         1.63.0 = newest stable on nuget.org at least 2 weeks old (published 2026-09-23; 1.64.x is from 2026-10-21/22). -->
+    <PackageVersion Include="Microsoft.Playwright" Version="1.63.0" />
+  </ItemGroup>
+</Project>

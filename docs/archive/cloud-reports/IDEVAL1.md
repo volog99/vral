@@ -1,0 +1,12 @@
+ESITO: ✅ IDEVAL1 fatto: dominio eval `identity` (grader deterministico, conversazioni multi-turno, 14 casi, runner); base main cf98024, head 7ed4c52 + questo report.
+SERVE DA TE: registrare la cassetta in locale (IDEVAL1B, RYZHUK_EVAL_MODE=record con Ollama); 🟡 diff 758 righe, oltre il tetto di 500 (test 437 + casi 76 inclusi).
+Comandi (Linux pwsh): verify -Stage build exit 0 "BUILD PASS 0 errors, 0 warnings"; -Stage test -Filter IdentityEval|Profile exit 0 "Passed 243, Failed 0"; -Stage fast exit 0 "Passed 7526, Failed 0, Skipped 34"; gitleaks scan "no leaks found".
+File: EvalIdentity.cs (nuovo, 233), ProfileService.cs (FormatPromptBlock/DefaultProfile, 17), EvalItalian.cs (Compose internal, 2), evals/identity/identity.json (76), IdentityEvalTests.cs (355), IdentityEvalSuiteTests.cs (82), evals/README.md (2).
+C1 Grader_applies_* rosso "NotImplementedException"; mutazione senza eccezione "non ": rosso su "Non sono una persona..." e "No, non hai ragione...", poi ripristinata.
+C2 English_reply_fails_the_turn_as_italian; C3 Seventh_request/First_request/System_message_* (ChatService e ProfileRig reali) rossi "NotImplementedException"; mutazione del prompt: rosso System_message_*.
+C4 Failing_turn_*, Failing_check_is_named_*, Long_failing_reply_*, Passing_case_*; C5 Bad_case_data_* (15 righe), Fifty_turns, Cassette_miss_*, Unavailable_model_*: tutti rossi prima del codice.
+C6 FormatPromptBlock_of_the_default_profile_*: mutazione di DefaultProposal rossa; i test Profile esistenti verdi e non modificati. C7 Case_file_loads_* rosso con il file vuoto. C8 Suite_is_skipped_* (mutazione rossa), Record_promotes_*, Record_with_one_failing_case_promotes_nothing.
+Revisori: revisore-codice "VERDICT: CHANGES REQUESTED" (medio: il dettaglio italian citava la risposta; basso: otto/FINE deboli), corretto, ri-revisione "VERDICT: APPROVE"; revisore-sicurezza "VERDICT: APPROVE" (basso: match per sottostringa, corretto con parole intere).
+RECURRING: [x] default di produzione (HistoryTurns 10, MaxMessageChars) [x] percorsi di errore testati [x] input strano (accenti, spazi, maiuscole) [x] rosso prima per ogni criterio [x] nessun test vacuo (mutazioni) [x] limiti 50 turni / 200 caratteri / 10 messaggi [x] il doppio non reimplementa la regola.
+Finding aperti: nessuno. Classi Slow: nessuna toccata. Perché non nel bot: nessuno script nuovo.
+non verificato: comportamento del modello reale sui casi (fino a IDEVAL1B); IdentityEvalSuiteTests.Identity_cases_all_pass saltato (cassetta assente).

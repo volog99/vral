@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>Ryzhuk.Assistant.Contracts</AssemblyName>
+    <RootNamespace>Ryzhuk.Assistant.Contracts</RootNamespace>
+  </PropertyGroup>
+</Project>

@@ -1,0 +1,12 @@
+# CLOUD-FIX1 report (untrusted data)
+- A-009 FIXED: group endpoint filter in AssistantApiHost.MapEndpoints, body + non-JSON Content-Type -> 415 `unsupported_media_type` (covers every ReadFromJsonAsync caller; one place instead of ~30).
+- A-016 FIXED: ApprovalsEndpoints approve, non-object JSON body -> 422 `validation_error`. Chunked-body `current_hash` drop left as is (approvals out of scope).
+- A-010 FIXED: MissionStore.AppendSubTask (atomic json_insert) + DrainSubTasks (compare-and-swap); queue removed from the Save ON CONFLICT clause; MissionService/MissionRunner use them.
+- A-011 FIXED: MissionStore.AppendStep gives a `tool_call` the next free index instead of replacing the slot.
+- A-012 FIXED: requires_approval, loop_detected and mid-turn pause/cancel exits close the unanswered tool calls (WithPendingNotExecuted, "not executed: mission interrupted").
+- A-014 FIXED: fs.edit refuses a file that is not valid UTF-8 (no write).
+- A-017 FIXED: fs.read range shows the head of a first line longer than MaxRangeChars with a truncation marker.
+- Tests: deleted AuditRed A_C01/02/03/05/06, A_P03/04; added MissionAuditRegressionTests (3), ApiAuditRegressionTests (4 cases), MissionFileToolsTests (+2); runner host moved to Missions/MissionRunnerTestHost.cs (shared with AuditRed A_C04).
+- Gate: `-Stage build` BUILD PASS 0 errors, 0 warnings. `-Stage fast -NoRestore`: Passed 5435, Failed 1, Skipped 34 (EgressSanitizerTests.Hostile_input_is_linear_and_never_throws, timing under load; class rerun alone: PASS 79/79). Tray flake did not occur.
+- AuditRed now: 9 tests, all still red, only for out-of-scope findings (A-001..A-008, A-013/A-015 range). Slow classes NOT run on Linux (mission/runner Slow tests should run in the local gate).
+- Time ~40 min, tokens ~150k (estimates).

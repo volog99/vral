@@ -1,0 +1,9 @@
+# cloud-parity hash list (CLOUD2 F): sha256 of LF-normalised content. Regenerate with scripts/cloud-parity-check.ps1 -UpdateHashes after reviewing a change.
+53124a1afb819d472154aa65d17f5b8d3a7c58a9c5eed3d58eed99c018b98fd5  CLAUDE.md
+49b39fbf3be04262bdb589ccaaf00de3d67e968fc7dcbf51611a8e1017e47d0c  AGENTS.md
+230c2dc6ff609f2f1ed4f172c4bce1962799ae8850f236c9ef57c79d85ee6346  .claude/settings.json
+cbc1e231b658c84f89367ac7fbdca705cae7851ecc52e555222da1eb56df4d1b  .claude/agents/revisore-codice.md
+cc3c37795fca82b518fc0c5e8c609925b7baa635308afe7066804935d2c7078b  .claude/agents/revisore-sicurezza.md
+28f94f56f220c6eddb8d3ef9e5b78a803bca7b01d14105144c0b58b3ce26ddc4  scripts/cloud-notify.sh
+166cf0ad442999d7f79ad5805beabd16006ebf9d13c2fb06e395a948c2171a0a  docs/operations/CLOUD-RUNBOOK.md
+326e9321d953834781de3584a18f8726e85862b5e833794aed9c17c22eb7f129  docs/process/cloud-prompt.md

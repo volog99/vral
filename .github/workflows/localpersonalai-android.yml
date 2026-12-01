@@ -1,0 +1,50 @@
+name: LocalPersonalAI Android
+
+# Runs only when the Android companion changes (owner 2026-10-21: the app is not a priority; known compile errors in app sources).
+# Never automatic (owner 2026-10-22: no GitHub credit): run by hand only.
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.10.2'
+
+      # ubuntu-latest already ships the Android SDK (ANDROID_HOME / ANDROID_SDK_ROOT) with the command-line tools.
+      # Licences are accepted explicitly before any package is installed.
+      - name: Install Android SDK packages
+        run: |
+          SDK_ROOT="${ANDROID_HOME:-${ANDROID_SDK_ROOT:?Android SDK not found on the runner}}"
+          SDKMANAGER="$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager"
+          test -x "$SDKMANAGER" || SDKMANAGER="$(command -v sdkmanager)"
+          yes | "$SDKMANAGER" --sdk_root="$SDK_ROOT" --licenses >/dev/null || true
+          "$SDKMANAGER" --sdk_root="$SDK_ROOT" --install "platform-tools" "platforms;android-35" "build-tools;35.0.0"
+          echo "SDKMANAGER=$SDKMANAGER" >> "$GITHUB_ENV"
+          echo "ANDROID_HOME=$SDK_ROOT" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$SDK_ROOT" >> "$GITHUB_ENV"
+
+      - name: Verify toolchain
+        run: |
+          java -version
+          gradle --version
+          "$SDKMANAGER" --sdk_root="$ANDROID_HOME" --list_installed | head -n 40
+
+      - name: Build debug APK
+        working-directory: android/localpersonalai
+        run: gradle assembleDebug --stacktrace --info
+
+      - name: Upload debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: localpersonalai-debug-apk
+          path: android/localpersonalai/app/build/outputs/apk/debug/app-debug.apk

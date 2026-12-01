@@ -1,0 +1,264 @@
+[
+    {
+        "id":  "TASK0-LEAKS",
+        "kind":  "decisione",
+        "title":  "Task 0: sblocco commit del merge (falso positivo gitleaks)",
+        "why":  "Merge sync-main (19 conflitti risolti, build e fast verdi) e in staging ma NON committato: il pre-commit gitleaks blocca 2 finti token nei selftest arrivati da origin (scripts/tests/install-sync-task-selftest.ps1 riga 115 e sync-git-selftest.ps1 riga 813, valori ghp_xxSECRET0123, gia presenti su origin/main). Opzione A consigliata: verifica i 2 valori e committa in .claude/worktrees/sync-main con git commit --no-verify, messaggio: Merge origin/main into main (resolve EXEC2/SCORE1/GATE3 duplicates); poi dillo a Claude per gate completo, revisioni e merge. Opzione B: aggiungi i 2 fingerprint a .gitleaksignore (gli script non possono, solo owner) e ricommitta senza --no-verify. Aperto anche: selftest cloud-merge (1 FAIL) e auto1 (2 FAIL) su sync-main da confrontare con main prima del merge.",
+        "script":  "",
+        "args":  [
+
+                 ],
+        "status":  "fatta",
+        "added":  "2026-10-23T01:18:06",
+        "done":  "2026-10-23T08:16:48"
+    },
+    {
+        "id":  "SEC-POSTMERGE-HELPER",
+        "kind":  "decisione",
+        "title":  "Fix: script helper eseguiti dal ramo gia unito",
+        "why":  "Rilievo medio gia presente prima del merge (revisione sicurezza): close-task.ps1 righe 652 e 817 e cloud-merge.ps1 righe 41, 45 e 259 eseguono publish-main-pr.ps1 (cloud-merge anche verify.ps1) da PSScriptRoot, cioe la copia del ramo gia unito. Un ramo task/cloud che la modifica la fa girare con le credenziali dell owner. Correzione: eseguire la copia del commit pre-merge (git show in TEMP, come gia fatto per gate-summary) oppure aggiungere publish-main-pr.ps1 all elenco dei gate script e lo stesso controllo in cloud-merge. Aggiungere a RECURRING-FINDINGS la classe: esecuzione post-merge di uno script helper scritto dal ramo. Da fare come task dopo il Task 0.",
+        "script":  "",
+        "args":  [
+
+                 ],
+        "status":  "aperta",
+        "added":  "2026-10-23T08:20:34",
+        "done":  null
+    },
+    {
+        "id":  "USO-ATTIVA",
+        "kind":  "decisione",
+        "title":  "Attivare statusLine e telemetria per il residuo di utilizzo",
+        "why":  "Per il Task 6b (utilizzo e finestre): attivare in .claude/settings.json il comando statusLine di rz (scrive il JSON con rate_limits e context_window in un file) e, se vuoi il dettaglio per agente e tool, la telemetria OpenTelemetry locale (CLAUDE_CODE_ENABLE_TELEMETRY=1 con esportatore verso rz). Solo dopo che il Task 6b e merge. Decide il proprietario.",
+        "script":  "",
+        "args":  [
+
+                 ],
+        "status":  "aperta",
+        "added":  "2026-10-23T08:23:13",
+        "done":  null
+    },
+    {
+        "id":  "PUBLISH-PRURL",
+        "kind":  "decisione",
+        "title":  "publish-main-pr.ps1 non riconosce l URL della PR",
+        "why":  "gh pr create esce 0 e stampa la URL ma Invoke-Proc non la cattura: lo script si ferma con STOP 1 dopo il push. Stessa causa del caso rosso in cloud-merge-selftest e auto1 close-push-gh. Workaround usato 2026-10-23: PR aperta a mano e auto-merge con match-head-commit. Da correggere come task a parte.",
+        "script":  "",
+        "args":  [
+
+                 ],
+        "status":  "aperta",
+        "added":  "2026-10-23T09:00:40",
+        "done":  null
+    },
+    {
+        "id":  "TESTSPEED-RYZHUKOS-TIME",
+        "kind":  "decisione",
+        "title":  "Test timeout RyzhukOs: iniettare TimeProvider nel client?",
+        "why":  "RyzhukOsAdapterTimeoutTests costa 17 s perche SendAsync usa CancelAfter su orologio reale. Per velocizzare serve una modifica di produzione (TimeProvider nel timeout) in una cartella di sicurezza, con revisione di sicurezza. Guadagno circa 15 s su 13 min. Decidi se farla.",
+        "script":  "",
+        "args":  [
+
+                 ],
+        "status":  "aperta",
+        "added":  "2026-10-23T10:27:33",
+        "done":  null
+    },
+    {
+        "id":  "PV2-ARM-MODULES",
+        "kind":  "decisione",
+        "title":  "Armare i moduli rz (ram, telegram, lancio, auto)",
+        "why":  "Tutti in DRY-RUN. Servono consenso e aggiungere auto a modules in rz.toml; Telegram richiede telegram_armed e dry_run false.",
+        "script":  "",
+        "args":  [
+
+                 ],
+        "status":  "aperta",
+        "added":  "2026-10-23T15:54:51",
+        "done":  null
+    },
+    {
+        "id":  "PV2-WATCHDOG-TASK",
+        "kind":  "decisione",
+        "title":  "Registrare RyzhukRzWatchdog e avvio rz in DRY-RUN",
+        "why":  "register-watchdog.ps1 esiste ma non e stato eseguito; serve consenso.",
+        "script":  "",
+        "args":  [
+
+                 ],
+        "status":  "aperta",
+        "added":  "2026-10-23T15:54:52",
+        "done":  null
+    },
+    {
+        "id":  "PV2-JOB-KILL-DECISION",
+        "kind":  "decisione",
+        "title":  "Decisione job-object kill-on-close",
+        "why":  "Scelta provvisoria: limite rimosso dopo il lancio cosi le finestre sopravvivono a rz. Confermare o cambiare.",
+        "script":  "",
+        "args":  [
+
+                 ],
+        "status":  "aperta",
+        "added":  "2026-10-23T15:54:52",
+        "done":  null
+    },
+    {
+        "id":  "PV2-MODELLI-AGENTI",
+        "kind":  "decisione",
+        "title":  "Confermare modelli agenti sonnet/haiku",
+        "why":  "Modelli degli sei agenti v2 da confermare.",
+        "script":  "",
+        "args":  [
+
+                 ],
+        "status":  "aperta",
+        "added":  "2026-10-23T15:54:52",
+        "done":  null
+    },
+    {
+        "id":  "PV2-PREZZI",
+        "kind":  "decisione",
+        "title":  "Compilare la tabella prezzi per modello",
+        "why":  "Prendere i prezzi dalla pagina ufficiale; senza tabella i campi USD restano vuoti.",
+        "script":  "",
+        "args":  [
+
+                 ],
+        "status":  "aperta",
+        "added":  "2026-10-23T15:54:53",
+        "done":  null
+    },
+    {
+        "id":  "PV2-STATUSLINE",
+        "kind":  "decisione",
+        "title":  "Attivare statusLine per il tracking uso",
+        "why":  "Voce settings.json per rz_statusline.py; decisione del proprietario.",
+        "script":  "",
+        "args":  [
+
+                 ],
+        "status":  "aperta",
+        "added":  "2026-10-23T15:54:53",
+        "done":  null
+    },
+    {
+        "id":  "PV2-STRUMENTI-PROVE",
+        "kind":  "decisione",
+        "title":  "Provare telemetria locale, csharp-ls e Kotlin LSP",
+        "why":  "Una alla volta, misurando RAM e tempo di indicizzazione; nulla installato.",
+        "script":  "",
+        "args":  [
+
+                 ],
+        "status":  "aperta",
+        "added":  "2026-10-23T15:54:53",
+        "done":  null
+    },
+    {
+        "id":  "PV2-GAPS-TECNICI",
+        "kind":  "decisione",
+        "title":  "Lacune tecniche note del processo v2",
+        "why":  "ram release inerte senza collector reale; stato.py wrapper non attivato; guard-git non blocca push nudo su main; RZ_ALLOW_TEST_EDIT mai impostato; propose --accept senza gate L3 nel daemon; rz cost sources vuoto senza feed call; scansione script auto non vede 4 wrapper; scan-range-guard SCAN2 non portato; pannello non provato in browser reale; check-instruction-drift fallisce su base; auto1 close-push-gh e F10 gia noti.",
+        "script":  "",
+        "args":  [
+
+                 ],
+        "status":  "aperta",
+        "added":  "2026-10-23T15:54:54",
+        "done":  null
+    },
+    {
+        "id":  "PV2-SWITCH",
+        "kind":  "decisione",
+        "title":  "Impostare process_version 2, rz batch merge predefinito, ritirare RyzhukGateIdle",
+        "why":  "Passaggio finale al processo v2 dopo prova in DRY-RUN; richiede consenso.",
+        "script":  "",
+        "args":  [
+
+                 ],
+        "status":  "aperta",
+        "added":  "2026-10-23T15:54:54",
+        "done":  null
+    },
+    {
+        "id":  "PV2-RIPARTENZA-PILOTA",
+        "kind":  "decisione",
+        "title":  "Pilota Task 9: un solo batch (max 4 task, una area) con gate completo locale",
+        "why":  "Step 5-6 di Task 9 richiedono il tuo consenso. Prima compila coda: rz stato set per area, tipo, file_dichiarati di ogni task in_coda (campi in RIPARTENZA.md), poi rz doctor --restart deve dare READY. Piano di ritorno in docs/process/RIPARTENZA.md.",
+        "script":  "",
+        "args":  [
+
+                 ],
+        "status":  "aperta",
+        "added":  "2026-10-23T17:07:26",
+        "done":  null
+    },
+    {
+        "id":  "PV2-GUARD-GAPS",
+        "kind":  "decisione",
+        "title":  "Residui guard-git e hook",
+        "why":  "Denylist: alias scritto a mano in .gitconfig e comandi costruiti solo da variabili non sono visti. guard-tests copre solo tests/**.cs e RZ_ALLOW_TEST_EDIT non e mai impostato. guard-dotnet non vede RYZHUK_ASSISTANT_DATA con LOCALAPPDATA. Un hook con errore di parsing esce 1 e il harness non blocca: tenere selftest nel gate.",
+        "script":  "",
+        "args":  [
+
+                 ],
+        "status":  "aperta",
+        "added":  "2026-10-23T17:07:26",
+        "done":  null
+    },
+    {
+        "id":  "PV2-RZ-RESIDUI",
+        "kind":  "decisione",
+        "title":  "Residui moduli rz",
+        "why":  "rz ram release inerte (manca il collector); stato.py wrapper non commutato; panel_ok non controlla il livello del comando; propose --accept senza L3 nel daemon; rz cost sources vuoto; scan script daemon manca 4 wrapper; wrap-launch-rc richiede percorso assoluto; close-task non usa ancora rz batch merge; gate-tier.ps1 ancora nominato nelle liste di routing; Task 6 chain-supervisor ancora chiama tgapi; pannello mai aperto in browser reale.",
+        "script":  "",
+        "args":  [
+
+                 ],
+        "status":  "aperta",
+        "added":  "2026-10-23T17:07:27",
+        "done":  null
+    },
+    {
+        "id":  "PV2-TEST-RESIDUI",
+        "kind":  "decisione",
+        "title":  "Test noti rossi o saltati",
+        "why":  "auto1-selftest: close-push-gh e F10 stato-push-rejected; check-instruction-drift.ps1 fallisce anche su base; lanciatore selftest non nel repo; scan-range-guard SCAN2 non portato; test-speed: dotnet-tia -Changed, classi non esaminate, timeout RyzhukOs.",
+        "script":  "",
+        "args":  [
+
+                 ],
+        "status":  "aperta",
+        "added":  "2026-10-23T17:07:27",
+        "done":  null
+    },
+    {
+        "id":  "PV2-GUARD-ROUND4",
+        "kind":  "decisione",
+        "title":  "guard-git: residui del terzo giro",
+        "why":  "Non coperti: variabili GIT_EDITOR GIT_SSH_COMMAND GIT_PAGER GIT_EXTERNAL_DIFF, comandi scritti in uno script e poi eseguiti, push di cancellazione di branch remoto non main permesso. Falsi positivi noti: parole cd o GIT_DIR dentro un messaggio di commit bloccano un push nudo. Il hook e difesa in profondita, la protezione vera e la regola origin==main manuale.",
+        "script":  "",
+        "args":  [
+
+                 ],
+        "status":  "aperta",
+        "added":  "2026-10-23T17:24:28",
+        "done":  null
+    },
+    {
+        "id":  "PV2-GATE-FINALE",
+        "kind":  "esecuzione",
+        "title":  "Gate .NET completo sull albero finale di process v2",
+        "why":  "Fermato due volte per RAM libera 1.7 GB (soglia 2500 poi 1500, il sistema ha ucciso il processo). Eseguire a PC libero, poi pubblicare con PR manuale.",
+        "script":  "scripts/verify.ps1",
+        "args":  [
+                     "-SkipIfGated",
+                     "-MinFreeRamMB",
+                     "1500"
+                 ],
+        "status":  "aperta",
+        "added":  "2026-10-23T17:55:28",
+        "done":  null
+    }
+]

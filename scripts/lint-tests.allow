@@ -1,0 +1,3 @@
+# Allow-list for scripts/lint-tests.ps1: <relative path under tests/> :: <exact trimmed source line> :: <reason>
+Ryzhuk.Assistant.Tests/Summary/MorningSummaryServiceTests.cs :: Assert.Equal(auditBefore, _audit.ReadAll().Count); :: before/after equality around one awaited call on a private ledger, no concurrent writer
+Ryzhuk.Assistant.Tests/TestDirectories.cs :: File.Delete(path); :: the body of TestDirectories.ReplaceFileWithDirectory itself (the helper the rule points to, with its retry)

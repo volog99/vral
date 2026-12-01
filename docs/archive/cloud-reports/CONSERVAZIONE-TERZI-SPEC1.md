@@ -1,0 +1,9 @@
+# CONSERVAZIONE-TERZI-SPEC1 — FATTO (solo documenti)
+Base 2e1c14b2 (task/LACUNE-BASE); head dei commit di spec 9d1f417d; spec 23438 B (tetto 30720): docs/superpowers/specs/2026-11-02-conservazione-terzi-design.md
+Verifica: lint-spec `--owns "" --uses "L11"` exit 0, SPEC OK, 2 WARN controllati (P11 D6, decisione della madre, non OD6); gitleaks scan: no leaks. verify.ps1 NON eseguito: nessun file in src/, tests/, android/ (git diff --stat: 1 file, +215).
+Revisori: revisore-codice CHANGES (1 major, 4 minor) tutti applicati; revisore-sicurezza CHANGES (4 high, 4 medium) high e medium applicati (CTZ-D12/D13/D14, piano con id righe, test aggiunti). Non rilanciati dopo le correzioni.
+Criteri: 1 lint ok; 2 MemoryStore.cs:8-810, BackupService.cs:14-560 (:291-314), AssistantDataPaths.cs:5-190 via ref.ps1; 3 fonti: EDPB Opinion 28/2024, EDPB Guidelines 02/2025 blockchain, EDPB CEF 2025 art. 17, NIST SP 800-88 Rev. 2 (2025), tutte con parti «da verificare» in §10; 4 quote L11, P11 D6, ARC §13.3, RET D8/RC-23, C18; 5 CTZ-D1 e test ConfirmedRequest_SubjectDataAbsentFromEveryBackupCopy; 6 §11 CTZ-Q1..Q5 con A/B e p, nessuna OD riaperta; 7 DOCUMENTATION_INDEX non toccato.
+Riga d'indice proposta: | docs/superpowers/specs/2026-11-02-conservazione-terzi-design.md | CTZ: conservazione e cancellazione vera dei dati di terzi (OD1 = A), oscuramento d'urgenza, certificato di cancellazione | bozza |
+3 decisioni: due tempi (oscuramento poi cancellazione); registro e deny-list fuori dall'insieme ripristinabile; prove legate a operazione, richiesta e piano.
+Conflitti: ARC §13.3 tiene il commit con sale distrutto, RC-23 non tiene alcun hash (CTZ-D4 segue RC-23; ARC da allineare, L11). Proposte ai confini: `kind` erasure_event su L23; DTZ deve chiamare IsDenied.
+Aperti: servono guard test P11 con eccezione, modifiche a ARC/P11/DTZ/VER (§10); revisione dopo le correzioni non rifatta. Perché non nel bot: nessuno script nuovo.

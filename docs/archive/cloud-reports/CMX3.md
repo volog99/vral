@@ -1,0 +1,12 @@
+# CMX3 report
+- base 6b1958b (origin/main); head: see task/CMX3 tip after the report commit
+- `pwsh scripts/tests/lint-docs-size-selftest.ps1`: exit 0, last line ALL PASS (9 cases; red first: 7 FAIL before the code)
+- verify.ps1 (build/fast): NOT run, no src/tests/android change (scripts + AGENTS.md only); Slow classes: none
+- gitleaks: see push step below
+- files: AGENTS.md (+1 rule), scripts/lint-docs-size.ps1 (new), scripts/tests/lint-docs-size-selftest.ps1 (new), this report
+- criteria: 1 SIZE OK case, 2 warn exit 0 / enforce exit 1 cases, 3 AGENTS.md rule case, 4 selftest on throwaway dir: all pass
+- caps: CLAUDE.md 66 (60+10%), AGENTS.md 92 (84+10%); default mode warn
+- revisore-codice: APPROVE (minor notes: non-int cap exit code, CRLF/BOM cases) - cap now validated, exit 2
+- revisore-sicurezza: APPROVE WITH FIXES (low): added [CmdletBinding()] so unknown params are rejected, reworded rule to "line count", added removal condition
+- open: lint not wired into verify/hooks (not in brief); CRLF/BOM/empty-file selftest cases not added
+- why not in the bot: deterministic line count, no model needed; script is under scripts/

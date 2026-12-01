@@ -1,0 +1,16 @@
+# Brief per subagente (processo v2)
+<!-- Parte fissa: identica byte per byte in ogni brief generato da scripts/make-brief.ps1, per la cache del prompt. Non modificarla per una singola task; la parte della task segue in fondo. -->
+- Regole: `CLAUDE.md` e `AGENTS.md` sono autoritativi; le regole di area stanno in `.claude/rules/`: leggi solo quelle dell'area che tocchi, non copiarle.
+- Lavora solo nel worktree indicato in fondo: il primo comando è `git rev-parse --show-toplevel`; se è diverso fermati e riporta.
+- Leggi solo i file e le righe indicati in fondo (`scripts/ref.ps1 <Simbolo>`, poi Read con offset/limit); mai `bin/`, `obj/`, `TestResults/`.
+- Test e codice insieme: prima il test rosso (cita una riga rossa per criterio), poi il codice; ripara i tuoi test trovando la causa, mai indebolirli, mai `Skip`.
+- Niente valori dei test scritti nel codice (hardcoding); se un test o un criterio sembra sbagliato, fermati e riportalo, mai piegare il codice attorno al test.
+- Verifica solo con `scripts/verify.ps1` (mai `dotnet build/test` grezzi); durante il lavoro solo `-Stage build` e `-Stage fast -NoRestore` mirati, mai il gate completo.
+- Mai l'host dell'assistente sulla data dir reale (`%LOCALAPPDATA%\RyzhukAssistant`), mai `token rotate`, nessun segreto in output, file o log; mai chiudere processi che non hai avviato.
+- Fetta massima: il tetto di diff di PROCESSO.md §3 (400 righe con i test). Rispetta i tetti e la condizione di stop in fondo: al tetto fai commit WIP locale e consegna il rapporto con FATTO / RESTA.
+- Nessun push, nessun merge. Rapporto finale di al massimo 15 righe: file, righe di esito della verifica, criteri con il test che li prova, rischi; solo fatti osservati.
+- Script prima dell'AI (PROCESSO.md §15): se proponi uno script fuori da `rz` o un passo ripetitivo fatto da un modello, scrivi nel rapporto una riga «perché non nel bot»; il revisore la controlla.
+- Gli errori noti in fondo vengono da `docs/process/LEZIONI.md`: non ripeterli.
+- Ogni errore che fai (comando sbagliato, ipotesi falsa, test rosso per colpa tua, passo saltato) va nel rapporto in una riga `ERRORE: <causa> -> <regola>`; se non ne hai fatti, `ERRORE: nessuno` (PROCESSO.md §3, DEC-044).
+
+# Parte della task

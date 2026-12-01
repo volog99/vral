@@ -1,0 +1,13 @@
+# GITHARD1 report
+- Base 97714f9 (origin/main); head = task/GITHARD1 tip (see git log).
+- `powershell -NoProfile -File scripts/tests/githard1-selftest.ps1` exit 0, last line `ALL PASS` (pwsh 7 on Linux, git 2.43; 5.1 not run here).
+- `verify.ps1 -Stage build` exit 0: `BUILD PASS (116.3s): 0 errors, 0 warnings`. `-Stage fast` not run (no C# touched). No Slow classes.
+- Red first: `FAIL c1 check exits 1 with three MISSING :: code=64 missing=0` (script absent) before git-harden.ps1 existed.
+- C1 c1 cases (three MISSING, Apply sets key, global byte-identical); C2 `error: object ...: duplicateEntries: contains duplicate file entries` (fetch fails with keys, succeeds without); C3 store/manager/none/plaintext file, token absent; C4 Apply with store: global identical, exit 1.
+- Files: scripts/git-harden.ps1 (new), scripts/tests/githard1-selftest.ps1 (new), docs/operations/infrastructure-preflight.md (+section). Diff 217 lines. No hunk in sync-git, close-task, hooks, .cs.
+- `git config --local --list` of the cloud clone: md5 identical before and after.
+- Reviews: revisore-codice APPROVE WITH FIXES (credential-store spellings: fixed); revisore-sicurezza APPROVE WITH FIXES (url-scoped helpers, XDG credentials file, GIT_DIR isolation: fixed, tests added). No high findings open.
+- Scope additions beyond brief (from reviews): url-scoped `credential.<url>.helper` and `~/.config/git/credentials` checks.
+- gitleaks binary missing: regex scan of git diff origin/main..HEAD; only hit is the brief-mandated fake token in the self-test.
+- Open: empty `credential.helper =` reset gives a fail-closed false FAIL; run on Windows PowerShell 5.1 untested.
+- Why not in the bot: single local git/config check, deterministic script, no model step.

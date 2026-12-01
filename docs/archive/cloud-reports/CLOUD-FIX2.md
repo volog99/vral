@@ -1,0 +1,12 @@
+# CLOUD-FIX2 report (branch task/CLOUD-FIX2 from fee8879)
+- A-001 fixed: PathScope.TryResolveRealPath re-resolves each link target component by component (depth cap 16, fail closed). Test: Broker/PathScopeSymlinkTests (2).
+- A-002 fixed: OwnerTokenStore re-reads owner.token each call, decoded bytes reused only while the stored bytes are unchanged. Test: OwnerTokenStoreTests (+1).
+- A-004 fixed: legacy ApproveAsync claims Pending->Approved atomically before the handler; a throwing handler hands the entry back to Pending (old retry semantics). Test: Approvals/ApprovalsServiceLegacyClaimTests (2).
+- A-005 fixed: CapabilityGateway runs the capability on an emergency-stop-linked token; audited as emergency_stop. Test: Capabilities/CapabilityGatewayInFlightStopTests (1).
+- A-008 fixed for approve/reject/cancel (owner_command required, missing origin = 400). LEFT: pause/resume (existing tests/clients call them without origin headers; they grant nothing). Test: MissionsOwnerOriginTests.
+- A-013 fixed: fs.search skips symlink/reparse entries (fail closed), catches UnauthorizedAccessException. Not done: per-file size cap. Test: Missions/MissionRunnerFsSearchScopeTests.
+- A-016 fixed: chunked body (no Content-Length) is now read; malformed chunked JSON -> 422 instead of approving without the hash. Tests in MissionsOwnerOriginTests (2). Non-object body already 422.
+- Not touched: A-006 (secret-patterns.json parity copy: fix upstream in the site first; A_S05 red test kept), A-003, A-007 (A_C07 red kept), A-015, low items.
+- AuditRed: removed A_S01/S02/S04/P01/P02/C04; remaining A_S05 and A_C07 still fail as intended.
+- Gate: BUILD PASS 0 errors, 0 warnings; fast: Passed 5452, Failed 0, Skipped 34 (first run had a PeerIdentityStoreTests flake, passed on rerun). Slow security classes (CommandBroker sandbox etc.) NOT run: cannot run in the cloud; PathScope/broker callers are covered by fast tests only.
+- Time ~25 min, ~150k tokens (estimate).

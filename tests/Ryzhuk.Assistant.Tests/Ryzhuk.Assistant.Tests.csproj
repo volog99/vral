@@ -1,0 +1,50 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+    <AssemblyName>Ryzhuk.Assistant.Tests</AssemblyName>
+    <RootNamespace>Ryzhuk.Assistant.Tests</RootNamespace>
+    <!-- PANEL-P1a: RuntimeIdentifiers=win-x64 (Directory.Build.props) makes Playwright copy only the Windows node driver;
+         on a Linux build copy the Linux one so the panel browser tests can run. Windows builds are unchanged. -->
+    <PlaywrightPlatform Condition="$([MSBuild]::IsOSPlatform('Linux'))">linux-x64</PlaywrightPlatform>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="xunit" />
+    <PackageReference Include="xunit.runner.visualstudio" />
+    <PackageReference Include="coverlet.collector" />
+    <PackageReference Include="NetArchTest.Rules" />
+    <PackageReference Include="JsonSchema.Net" />
+    <!-- T-061 REVIEW2 N10: skip dinamico reale (SkippableFact) per i test d'integrazione Docker. -->
+    <PackageReference Include="Xunit.SkippableFact" />
+    <!-- PANELTEST1: Playwright driver for the Slow panel browser tests; the browser itself is never downloaded. -->
+    <PackageReference Include="Microsoft.Playwright" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Ryzhuk.Assistant.Contracts\Ryzhuk.Assistant.Contracts.csproj" />
+    <ProjectReference Include="..\..\src\Ryzhuk.Assistant.Core\Ryzhuk.Assistant.Core.csproj" />
+    <ProjectReference Include="..\..\src\Ryzhuk.Assistant.Api\Ryzhuk.Assistant.Api.csproj" />
+    <!-- TASK-022b: tray logic (the WinExe shell itself is not referenced). -->
+    <ProjectReference Include="..\..\src\Ryzhuk.Assistant.Tray.Core\Ryzhuk.Assistant.Tray.Core.csproj" />
+    <!-- BROKERSVC1A: portable key handover logic of the Privileged Broker. -->
+    <ProjectReference Include="..\..\src\Ryzhuk.PrivilegedBroker\Ryzhuk.PrivilegedBroker.csproj" />
+    <!-- Solo per garantire che Host sia gia' compilato quando SseEndToEndTests lo
+         avvia come processo separato (porta effimera vera, non TestServer): i test
+         non referenziano alcun tipo di Host, solo il suo output DLL su disco. -->
+    <ProjectReference Include="..\..\src\Ryzhuk.Assistant.Host\Ryzhuk.Assistant.Host.csproj" />
+    <!-- Idem per il server MCP finto (T-016 requisito 10): i test lo avviano come
+         processo stdio separato, non referenziano alcun suo tipo. -->
+    <ProjectReference Include="..\Ryzhuk.Assistant.FakeMcpServer\Ryzhuk.Assistant.FakeMcpServer.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="contracts\*.schema.json" CopyToOutputDirectory="PreserveNewest" />
+    <!-- U-t061l (diagnosi flakiness suite completa): limite di parallelismo xUnit
+         alla CPU reale disponibile — vedi commento nel file stesso e
+         /home/claude/agent-status/rev/DIAGNOSI-FLAKY-MISSIONI.md. -->
+    <!-- PANELTEST1: vendored axe-core (MPL-2.0), injected into the page offline by PanelBrowserTests. -->
+    <None Include="Panel/Assets/axe.min.js" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="xunit.runner.json" CopyToOutputDirectory="PreserveNewest" />
+    <!-- IDENT1E2A: sanitized synthetic Carlo bundle, copied into a temp drop folder and received through the real intake. -->
+    <None Include="Identity/Fixtures/**" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

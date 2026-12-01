@@ -1,0 +1,11 @@
+# TASK033FIXB — ESITO ✅ criteri 1-6 verdi, entrambi i revisori APPROVE · SERVE DA TE: merge locale + Slow/Windows
+- Base task/TASK033FIXA 203f5c9 · head fd10353 (+ questo rapporto). Diff: 14 file, +420/-6 (oltre il tetto di 220 righe: test 200, lock 15).
+- verify -Stage build (RYZHUK_RESTORE_UNLOCKED=1, lock aggiornati) exit 0: BUILD PASS 0 errors, 0 warnings.
+- Rosso prima: CS0246 VelopackUpdateApplier/IVelopackUpdater, CS0117 NotificationCategory.UpdateApplied; mutazione (tolto il controllo cartella) → 4 [FAIL] PathOutsideTheStagingFolder/EscapingPaths, ripristinata; pin auto-apply rosso (1 failed) prima del fix.
+- -Stage test -Filter "Tray|InstallUpdate|Update" exit 0: Passed 376, Failed 0. -Stage fast exit 0: Passed 7518, Failed 0, Skipped 34.
+- Criteri: 1-2 VelopackUpdateApplierTests; 3 TrayControllerTests.CheckUpdates_*; 4 TrayEventTests.UpdateApplied_*; 5 Directory.Packages.props Velopack 1.2.161 + 2 lock; 6 righe sopra.
+- File: Directory.Packages.props, Host csproj/Program.cs/VelopackUpdater.cs/lock, Core Install/VelopackUpdateApplier.cs, Tray.Core TrayController.cs/TrayNotifications.cs, Tray TrayApplicationContext.cs, AssistantApiHost.cs (commento), 3 file di test, test lock.
+- revisore-codice: VERDICT: APPROVE (nessun high). revisore-sicurezza: VERDICT: CHANGES → corretto (SetAutoApplyOnStartup(false), pacchetto omonimo vecchio cancellato) → VERDICT: APPROVE.
+- Aperti (low/medium): SHA della lista non passato a Velopack (ricalcolato dal file in staging); timeout tray 5 s per check lungo → "Esito sconosciuto"; notifica update_applied può perdersi allo stop dell'host; wiring Program.cs e adattatore reale senza test (Velopack reale mai eseguito qui).
+- Non eseguiti: classi Slow e test Windows-only; nessun aggiornamento Velopack reale provato.
+- Nuova classe per RECURRING-FINDINGS (proposta revisore): effetti di avvio di framework terzi (auto-apply/hook di default) prima dei gate dell'app.

@@ -1,0 +1,14 @@
+# EXEC2 cloud report (task/EXEC2-fallback)
+- Finding: EXEC2 is already implemented on origin/main (b231258 "EXEC2: deferred executions ... ported and hardened", ef56136 merge). The old origin/task/EXEC2 branch (EXEC2a/b/c, SCORE1, OBS1) is the pre-port history of that same work; nothing from it is missing on main.
+- Checked against the acceptance rules in `ExecutionService.RunBestAsync` (ExecutionService.cs:129-250):
+  - deterministic order: `ExecutorRegistry.PlanAsync` (owner pin, subscription first, verified success per EUR);
+  - spend: each hop goes through `RunAsync` -> `BudgetService.EvaluateSpend` (line ~624) before the call; chain total bounds MaxEur, unknown-spend hops count their estimate;
+  - fallback audited as `executor.fallback` with correlation/run/executor ids and a reason code only, no prompt or answer text;
+  - budget/policy denial is final (`budget_denied`, `policy_denied` return the refusal, no next hop); owner approval handlers untouched;
+  - quality/cost: `executor_stats` (ExecutionStore.Chain.cs) updated from verified results, shown on the panel.
+- Tests already on main: ExecutorFallbackTests, ExecutorChainReviewFixTests, ExecutorCachingAndBatchTests, ExecutionServiceTests, ExecutorsEndpointsTests.
+- Gate: `-Stage build` PASS 0 errors 0 warnings; `-Stage test -NoRestore` filtered to Executor/ExecutionService/ExecutionVerdict/TaskPackage: Passed 325, Failed 0, Skipped 1. Full `-Stage fast` and Slow classes not run: no code changed.
+- No red lines quoted: no new behaviour was needed, so no tests were written.
+- Reviews (revisore-sicurezza, revisore-codice): not run, the diff vs origin/main is only this report.
+- Gitleaks not installed in this container: regex grep of the report found nothing; the diff is this file only.
+- Open: docs/ROADMAP.json still lists EXEC2 as "todo" (stale; coordinator to mark it implemented). NEXT.md follow-up remains: a stop between claim and delivery of a deferred sub-task leaves it queued with the mission paused.

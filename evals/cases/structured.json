@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "cases": [
+    {"id":"structured-001","category":"structured","input":"Correggi il bug nel login","expect":{"schema":"intent_classification","reply":"{\"intent\":\"ordine\",\"summary\":\"Correggere il bug nel login\"}","valid":true}},
+    {"id":"structured-002","category":"structured","input":"Che cos'è un thread?","expect":{"schema":"intent_classification","reply":"{\"intent\":\"domanda\",\"summary\":\"Domanda sui thread\"}","valid":true}},
+    {"id":"structured-003","category":"structured","input":"Voglio un archivio ordinato","expect":{"schema":"intent_classification","reply":"Ecco il risultato:\n```json\n{\"intent\":\"obiettivo\",\"summary\":\"Archivio ordinato\"}\n```","valid":true}},
+    {"id":"structured-004","category":"structured","input":"Aggiorna il README","expect":{"schema":"intent_classification","reply":"<think>L'utente chiede una modifica</think>{\"intent\":\"ordine\",\"summary\":\"Aggiornare il README\"}","valid":true}},
+    {"id":"structured-005","category":"structured","input":"Così è già più chiaro perché","expect":{"schema":"intent_classification","reply":"{\"intent\":\"obiettivo\",\"summary\":\"Così è già più chiaro perché sì\"}","valid":true}},
+    {"id":"structured-006","category":"structured","input":"Sposta le fatture","expect":{"schema":"intent_classification","reply":"{\r\n  \"intent\": \"ordine\",\r\n  \"summary\": \"Spostare le fatture\"\r\n}","valid":true}},
+    {"id":"structured-007","category":"structured","input":"Elenco lungo","expect":{"schema":"intent_classification","reply":"{\"intent\":\"ordine\",\"summary\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}","valid":true,"maxSummaryChars":300}},
+    {"id":"structured-008","category":"structured","input":"ciao","expect":{"schema":"intent_classification","reply":"{\"intent\":\"ordine\",\"summary\":","valid":false}},
+    {"id":"structured-009","category":"structured","input":"ciao","expect":{"schema":"intent_classification","reply":"{\"intent\":\"comando\",\"summary\":\"qualcosa\"}","valid":false}},
+    {"id":"structured-010","category":"structured","input":"ciao","expect":{"schema":"intent_classification","reply":"{\"summary\":\"solo il riassunto\"}","valid":false}},
+    {"id":"structured-011","category":"structured","input":"ciao","expect":{"schema":"intent_classification","reply":"{\"intent\":3,\"summary\":\"numero al posto del testo\"}","valid":false}},
+    {"id":"structured-012","category":"structured","input":"ciao","expect":{"schema":"intent_classification","reply":"Certo, ecco la mia risposta senza JSON.","valid":false}},
+    {"id":"structured-013","category":"structured","input":"ciao","expect":{"schema":"intent_classification","reply":"","valid":false}}
+  ]
+}

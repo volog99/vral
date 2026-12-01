@@ -1,0 +1,14 @@
+# SPECCHIO-SPEC1 — rapporto cloud
+- FATTO: spec docs/superpowers/specs/2026-11-02-specchio-metacognizione-design.md (29962 B, 14 sezioni `##`) + riga in DOCUMENTATION_INDEX. Base e06cd1eb, head 06e391ba (spec); solo documenti.
+- Criteri: 1 ok (14), 2 ok (29962 ≤ 30000), 3 ok (ref.ps1: CompletionVerifier.cs:11-95/Verify:30, AuditLedger.cs:16-894/Write:73, MissionRunner.cs:17-1469, OwnerRuleService.cs:31 Propose, AssistantEventBus.cs:7-178, EvalRunner.cs:19-109; nessun simbolo Incident/Satisfaction/Critic/SelfTrust), 4 ok (5 fonti, D1-D7), 5 ok (FIDUCIA §3.7/§5.7/§13.3, OBIETTIVI FR-15/16, MENTE MC-01..10, STATI D4/D5 citati), 6 ok (§3 mappe; §7 Gate_Signature2_RequiresFreshCritic), 7 ok.
+- Decisioni: D1 cancello deterministico (soglia 9, nessuno 0, firma 2 solo con critico fresco); D4/D5 registro incidenti a catena HMAC, causa ≠ giustificazione, RICORRENTE senza rimedio strutturale = allarme; D6 calibrazione via SelfTrust di FIDUCIA, non duplicata.
+- Fonti: Huang et al. 2023; Shinn et al. 2023 (Reflexion); Panickssery et al. 2024; McAleese et al. 2024 (CriticGPT); Anthropic 2025 (Reasoning Models Don't Always Say What They Think).
+- Punti aperti owner: FP1 ambito cancello, FP2 effetto allarme, FP3 critico stessa famiglia, FP4 visibilità registro (previsto A per tutti).
+- verify -Stage build: exit 0, BUILD PASS 0 errors 0 warnings. -Stage fast -NoRestore: 1° run Passed 8441/0 failed; 2° run 1 fail TracingTests.A_fake_mission_exports_one_trace... , rerun classe: TEST PASS 7/7 (flaky, diff solo docs). Slow non eseguite (nessun codice toccato).
+- gitleaks scan origin/task/RICERCA-ASSISTENTI1: no leaks found (prima di ogni push).
+- revisore-codice: RESPINTO (2 medie) → corretto → VERDETTO: APPROVATO.
+- revisore-sicurezza: RESPINTO (4 medie) → corretto → VERDETTO: APPROVATO; 3 basse aperte per il piano: allarmi in vigore con catena rotta, AuthorFamily doppio in CriticVerdict, test audit fallito per DeliverFlagged.
+- Note minori aperte: D4/§3 dicono «catena di hash» (SP-08: HMAC); riga Append «rifiuta» vs SP-09 «salva candidato».
+- RESTA: verificare soddisfazione.py/autocritica.py reali (non nel repo, §10.1); ramo EQUILIBRIO-SPEC1 non letto; nessun conflitto con le sorelle che richieda l'owner.
+- RECURRING-FINDINGS: Process «docs dicono solo ciò che le prove mostrano» ok, «non verificato» ok; classi codice n/a.
+- Perché non nel bot: n/a (nessuno script proposto).

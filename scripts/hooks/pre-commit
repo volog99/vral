@@ -1,0 +1,44 @@
+#!/bin/sh
+# Secret scan on staged changes with gitleaks (installed via winget: Gitleaks.Gitleaks).
+# Findings are redacted. Blocks the commit on any leak. Install with scripts/install-hooks.ps1.
+# After a clean scan, staged .cs files must pass `dotnet format whitespace` (fail closed when dotnet is missing).
+# Limitation: dotnet format reads the working-tree copy of each staged file, not the staged blob (partial `git add -p`).
+GITLEAKS="$(command -v gitleaks 2>/dev/null)"
+if [ -z "$GITLEAKS" ] && [ -n "$LOCALAPPDATA" ]; then
+  GITLEAKS="$(cygpath -u "$LOCALAPPDATA" 2>/dev/null)/Microsoft/WinGet/Links/gitleaks.exe"
+fi
+if [ -z "$GITLEAKS" ] || [ ! -x "$GITLEAKS" ]; then
+  echo "pre-commit: gitleaks not found; refusing commit (winget install --id Gitleaks.Gitleaks --exact)." >&2
+  exit 1
+fi
+"$GITLEAKS" git --pre-commit --staged --redact --no-banner --log-level warn || exit 1
+
+# Staged .cs files (added, copied, modified, renamed), one per line, unquoted UTF-8 names.
+# Names git still has to quote (newline, tab, quote, backslash, control chars) are refused rather than guessed.
+ROOT="$(git rev-parse --show-toplevel)" || exit 1
+FILES="$(git -c core.quotepath=false diff --cached --name-only --diff-filter=ACMR -- '*.cs')" || exit 1
+[ -z "$FILES" ] && exit 0
+set -f
+OLDIFS="$IFS"
+IFS='
+'
+set --
+for f in $FILES; do
+  case "$f" in
+    \"*) printf 'pre-commit: unsupported staged file name: %s\n' "$f" >&2; exit 1 ;;
+  esac
+  # Every name goes as ./name: dotnet reads a leading '-' as an option and a leading '@' as a response file,
+  # and Git for Windows sh (MSYS) rewrites an argument shaped like x=/y before dotnet.exe starts.
+  set -- "$@" "./$f"
+done
+IFS="$OLDIFS"
+[ "$#" -eq 0 ] && exit 0
+if ! command -v dotnet >/dev/null 2>&1; then
+  echo "pre-commit: dotnet not found; refusing commit with staged .cs files (install the .NET SDK)." >&2
+  exit 1
+fi
+if ! DOTNET_CLI_TELEMETRY_OPTOUT=1 DOTNET_NOLOGO=1 dotnet format whitespace "$ROOT" --folder --verify-no-changes --include "$@"; then
+  echo "pre-commit: format check failed; run: dotnet format whitespace --folder --include $*" >&2
+  exit 1
+fi
+exit 0

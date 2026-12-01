@@ -1,0 +1,13 @@
+# PANEL-P3aFIX1 report
+- Base origin/task/PANEL-P3a 48fdf59; code head 56879f2 (this report commit on top). Files: DecisionQueue.cs (49 lines changed), DecisionItem.cs (DTO + expired_skipped, unparsable_skipped, additive), DecisionQueueTests.cs, DecisionsEndpointsTests.cs: 4 files, 141+/12-.
+- verify -Stage build: exit 0, `BUILD PASS: 0 errors, 0 warnings`. -Stage fast -NoRestore: exit 0, `Passed! Failed: 0, Passed: 7489, Skipped: 34`. -Stage test -Filter DecisionQueue|DecisionsEndpoints (Slow host class ran on Linux): `Passed! Failed: 0, Passed: 24`.
+- C1 Expired_approvals_do_not_crowd_out_live_items (host): red `Assert.False() Failure Expected: False Actual: True`.
+- C2 Corrupt_approvals_are_left_out_and_counted_as_unparsable (unit) red `Collections differ Expected ["approval:ok"]`; Unparsable_approval_is_counted_and_never_a_500 (host) red `Assert.Single() Failure: The collection contained 2 items`.
+- C3 Expiry_equal_to_now_is_expired (FixedClock at expiry) red `Expected ["approval:after"]`.
+- C4 ordering tests unchanged and green; Expired_approvals_never_count_toward_the_cap red `Expected (200, False, 201) Actual (200, True, 0)`.
+- C5 mutation `<=` -> `<`: `Expiry_equal_to_now_is_expired ... Actual ["approval:at-now", "approval:after"]`; reverted.
+- DEVIATION: existing test Unparsable_expiry_surfaces_first_... contradicted C2 (it asserted the unparsable item is listed first); renamed to Unparsable_expiry_is_left_out_... asserting absence + count, fallback assertion kept. Both reviewers judged it a justified supersession; owner please confirm.
+- Design: Read() uses injected TimeProvider (DI already registers TimeProvider.System; AssistantApiHost unchanged). Public 2-arg Build stays clockless (judges no expiry, still drops unparsable) only so existing tests remain textually unchanged; no src caller.
+- revisore-codice: VERDICT: APPROVE (LOW: clockless public Build overload could be misused later).
+- revisore-sicurezza: VERDICT: APPROVE (LOW: read-only test does not seed expired/unparsable rows; notes: non-strict ApproveAsync accepts unparsable expires_at, ApprovalStore Enum.Parse on corrupt kind/state gives 503 - both pre-existing, out of scope).
+- Open: the LOWs above; Windows gate of record not run (Linux only). gitleaks: no leaks.

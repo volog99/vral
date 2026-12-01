@@ -1,0 +1,11 @@
+# CLOUDGUARD1FIX2 - DONE (finishes CLOUDGUARD1FIX1; supersedes the BLOCKED state in CLOUDGUARD1FIX1.md)
+- Base origin/task/CLOUDGUARD1FIX1 b96cc89; code head f390ba5 (this report is the next commit). Files: scripts/tests/cloud2-selftest.ps1 (+4/-2); scripts/cloud-launch.ps1 unchanged (no FIX1 defect found).
+- Crit. 1, before: `pwsh -NoProfile -File scripts/tests/cloud2-selftest.ps1` exit 1, `FAILED: 2`: `FAIL G batch launch proceeds past an unrecorded earlier launch and lists it`, `FAIL G dry-run launch still exits 0 after the url is recorded`. After (+`-AllowRerun` on those two T2 invocations only, Checks unchanged): exit 0, `ALL PASS`.
+- New case `CGR T2 dry-run without -AllowRerun after its real launch refuses` (exit 1, `REFUSED: ...T2...-AllowRerun`, no payload, no RERUN line).
+- Crit. 2, mutation `if ($false -and -not $AllowRerun)` in cloud-launch.ps1: `FAIL CGR T2 dry-run without -AllowRerun after its real launch refuses` (+11 other CGR reds, `FAILED: 12`), reverted, ALL PASS again.
+- Crit. 3, reviewed range `git diff origin/task/CLOUDGUARD1...HEAD` (FIX1+FIX2, head f390ba5): revisore-codice `VERDICT: APPROVE`; revisore-sicurezza `VERDICT: APPROVE` (selftest re-run by it: ALL PASS). No HIGH/MEDIUM.
+- Open LOW (not fixed, out of the 40-line scope): status filter (:272) has no test with a multi-line/array status; top-level null/[]/5 ledger reads as empty (fail open, pre-existing :78-83, contradicts header :15-16); cloud-cost-report.ps1 rewrites cloud-runs.json without the lock; refusal text "pass -AllowRerun" should say owner-approved only; culture-dependent case-insensitive lookup on 5.1 (Turkish I); runbook/scripts README do not mention -AllowRerun.
+- New finding classes proposed for RECURRING-FINDINGS: lock taken by only one writer of a shared file; JSON top-level type not checked (non-object reads as empty).
+- RECURRING: [x] real defaults (real launch in the G fixture) [x] failure path tested (refusal, no side effect) [x] odd keys covered by FIX1 CGR cases [x] red lines quoted per criterion.
+- Gitleaks scan vs origin/task/CLOUDGUARD1FIX1: no leaks found.
+- Non verificato: Windows PowerShell 5.1 run (Linux pwsh only); scripts/verify.ps1 NOT run (no src/, tests/, android/ or C# change); Slow classes n/a.

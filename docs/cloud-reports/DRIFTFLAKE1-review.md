@@ -1,0 +1,20 @@
+# Review DRIFTFLAKE1 (revisore-sicurezza)
+
+Verdict: APPROVE
+Head: 10105a78a039f2eba5218b85e863abbd7f352d2b
+
+Scope: git diff task/BATCH1128D...task/DRIFTFLAKE1 -- tests (3 files, +5/-10), plus read of SqliteConnectionFactory.cs, SpanStore.cs (ListDriftSamplesSince, Open), DriftSentinel.cs:39.
+
+## Checks
+1. Cause supported by the evidence: ok. Log /tmp/ryzhuk-verify-20261128-045905.log:4-8 and the .trx show Pooled_helper... FAIL with "8 errors; first: ObjectDisposedException ... 'SQLitePCL.sqlite3'" and Unpooled_helper... passed (trx line 8: Unpooled test, Passed 1/2). The repro source (scratchpad/DriftFlakeReproTemp.cs.txt, not committed) differs only in `pooled ? new SqliteConnection(cs) : ... Pooling=false`, with one concurrent ClearAllPools loop in both arms: a controlled A/B. Limits: it is an amplified stress (16 workers on one DB), and the stack of the original single flake is not in the evidence; the mechanism (global ClearAllPools disposing pooled sqlite3 handles while a helper rents them) is the only pooled path in these classes, so the inference is sound, not proven on the original trace. Non-blocking.
+2. No assertion, retry or sleep changed: ok. Diff lines touched are only `new SqliteConnection(...)+Open()` -> `SqliteConnectionFactory.Open(...)` (DriftSentinelTests.cs:203,226,360; DriftSentinelCostTests.cs:51; ActionCardSourceTests.cs:477). `using Ryzhuk.Assistant.Core.Storage` already present in all three.
+3. Factory pragmas do not change what the helpers write: ok. WAL is a persistent file mode already set by SpanStore's own factory open; busy_timeout only waits instead of SQLITE_BUSY; foreign_keys=ON: trace_spans has no REFERENCES/TRIGGER (SpanStore.cs schema, git grep empty), so INSERT OR REPLACE and DROP TABLE trace_spans (ActionCardSourceTests.cs:477-481) behave the same. recursive_triggers stays off.
+4. Production reader: conclusion holds. SpanStore.cs:194 `using var connection = Open();` -> :297 SqliteConnectionFactory.Open -> Pooling=false forced (factory line 24), so it owns its handle and ClearAllPools cannot touch it. The lazy iterator disposes reader/command/connection when enumeration ends or is disposed; DriftSentinel.cs:39 consumes it in a plain foreach, no shared connection.
+5. Anything else pooled in the three classes: none. `new SqliteConnection(` no longer appears in them; the remaining SqliteConnection use is `SqliteConnection.ClearAllPools()` in Dispose (DriftSentinelTests.cs:19, DriftSentinelCostTests.cs:21, ActionCardSourceTests.cs:484), which is harmless.
+
+## Findings
+No blocking findings.
+Optional (not blocking, out of scope per criterion 4): ~40 other test sites still open pooled connections via `new SqliteConnection(...)` without Pooling=false while 38 classes call ClearAllPools in Dispose, same flake class. Examples: Budget/ModelCapTests.cs:112, Budget/UsageGuardAlertAuditTests.cs:132, CodingTasks/CodingTaskStoreTests.cs:70/84/237/279, CodingTasks/CodingTaskLifecycleTestBase.cs:459/578, Decisions/DecisionsEndpointsTests.cs:176/186, EmergencyStopReviewFixTests.cs:177/269/298, Explain/ExplainEndpointsTests.cs:191, FailureMemory/FailureMemoryStoreTests.cs:357, Mcp/McpServerHardeningTests.cs:212, Memory/MemoryDeleteTriggerTests.cs:30, Memory/MemoryTemporalTests.cs:47/71, Opportunities/*, Orchestration/** (incl. "Data Source=" string forms), OwnerRequests/OwnerRequestServiceTests.cs:523, PolicyVersionTests.cs:398/430, Recovery/RecoveryHostedServiceTests.cs:38, Retention/RetentionEndpointTests.cs:428, SelfImprovement/ExperimentPromotionTests.cs:308, Summary/CardFeedbackStoreTests.cs:107/161. Suggest a follow-up task (and a test-support helper or analyzer) rather than more per-file fixes.
+Optional: docs/cloud-reports/DRIFTFLAKE1.md at this head is still the draft ("indagine in corso", error text "connessione al database gia' chiusa"); update with cause, A/B result and the list above before merge.
+
+New class of finding for RECURRING-FINDINGS: "test helper opens pooled SqliteConnection while other test classes call ClearAllPools (process-global) -> ObjectDisposedException flake; open test connections through SqliteConnectionFactory.Open / Pooling=false".

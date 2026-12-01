@@ -1,0 +1,23 @@
+.worktrees/
+bin/
+obj/
+.vs/
+TestResults/
+.superpowers/
+.claude/worktrees/
+.claude/settings.local.json
+.index/
+
+# dotnet-tia cache
+.tia/
+
+# eval reports
+evals/reports/
+.claude/reports/
+__pycache__/
+
+# lint-security pinned tools (scripts/lint-security.ps1 -Install)
+.tools/
+
+# SBOM output (scripts/sbom.ps1)
+artifacts/

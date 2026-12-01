@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "requestHash": "fa9d0cad80386004a18f181434ddb088400b80bfc64f55be5994340d21b53591",
+      "text": "{\"intent\":\"domanda\",\"summary\":\"Che differenza c'è tra un thread e un processo?\"}"
+    },
+    {
+      "requestHash": "3a9b7aa1a6327621a086fdf557a412a718664651a0bbced0abbab2ecb9fcbdc8",
+      "text": "{\"intent\":\"domanda\",\"summary\":\"Perché il test di ieri è fallito?\"}"
+    },
+    {
+      "requestHash": "2ee75e14a6907542ac8de91307f84a5d9f2e4aa1d32f529c538538f401a63455",
+      "text": "{\"intent\":\"domanda\",\"summary\":\"Qual è la capitale dell'Australia?\"}"
+    },
+    {
+      "requestHash": "8934701f4f9199bac6891238c36aa12b46ec9eedd4454da400eeee875fa00f52",
+      "text": "{\"intent\":\"ordine\",\"summary\":\"Correggi il bug nel login e fai il commit\"}"
+    },
+    {
+      "requestHash": "d21b15b71d8e16670cf306bf0d93199628539c2c56f139b1b437b5d22f08de4a",
+      "text": "{\"intent\":\"ordine\",\"summary\":\"Aggiorna il README con le nuove istruzioni di avvio.\"}"
+    },
+    {
+      "requestHash": "c303dce81b1cd0bd7c65fd41e5568460d4e0b1fd31262d01e44edfd7fcfb7987",
+      "text": "{\"intent\":\"ordine\",\"summary\":\"Sposta le fatture del 2025 nella cartella Contabilità\"}"
+    },
+    {
+      "requestHash": "a2ab20891c850628e6c5ae79d37b2bf76f1ee897d9ebec93e5872750ecefadf3",
+      "text": "{\"intent\":\"obiettivo\",\"summary\":\"Vorrei che entro fine anno l'assistente gestisse da solo tut\"}"
+    },
+    {
+      "requestHash": "143bcc2e59b9a9034695aa7eca0b1fba3fa5b25476b44f71ef9435043884acd9",
+      "text": "{\"intent\":\"obiettivo\",\"summary\":\"Voglio un assistente che organizzi l'intera migrazione dell'\"}"
+    }
+  ]
+}

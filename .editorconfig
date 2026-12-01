@@ -1,0 +1,58 @@
+# Consistent with .gitattributes (* text=auto eol=lf, *.cmd eol=crlf).
+# Formatting only: no analyzer severity rules (TreatWarningsAsErrors is on).
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 2
+
+[*.{cs,ps1}]
+indent_size = 4
+
+[*.{json,yml,yaml,mjs,js,csproj,props,xml}]
+indent_size = 2
+
+[*.md]
+indent_size = 2
+trim_trailing_whitespace = false
+
+[*.cmd]
+end_of_line = crlf
+
+# GATE2 baseline: AnalysisMode=Recommended rules that already fire on the tree. Each group is demoted to `suggestion`
+# so the build stays green; every rule NOT listed here (all Security-category rules included) still fails the build.
+# Remove an id from the list once its hits are fixed. Never add a Security-category rule (CA2100, CA23xx, CA3xxx, CA5xxx).
+[*.cs]
+# Design / naming (public surface shape; renaming is a source rewrite)
+dotnet_diagnostic.CA1000.severity = suggestion
+dotnet_diagnostic.CA1068.severity = suggestion
+dotnet_diagnostic.CA1711.severity = suggestion
+dotnet_diagnostic.CA1720.severity = suggestion
+dotnet_diagnostic.CA1716.severity = suggestion
+# Reliability / usage (lifetime and argument-name hygiene)
+dotnet_diagnostic.CA1001.severity = suggestion
+dotnet_diagnostic.CA2208.severity = suggestion
+dotnet_diagnostic.CA2020.severity = suggestion
+dotnet_diagnostic.CA2016.severity = suggestion
+# Performance / style (mechanical rewrites: static members, concrete types, logging delegates, span/array hints)
+dotnet_diagnostic.CA1822.severity = suggestion
+dotnet_diagnostic.CA1826.severity = suggestion
+dotnet_diagnostic.CA1838.severity = suggestion
+dotnet_diagnostic.CA1845.severity = suggestion
+dotnet_diagnostic.CA1848.severity = suggestion
+dotnet_diagnostic.CA1859.severity = suggestion
+dotnet_diagnostic.CA1861.severity = suggestion
+dotnet_diagnostic.CA1869.severity = suggestion
+dotnet_diagnostic.CA1870.severity = suggestion
+dotnet_diagnostic.CA1873.severity = suggestion
+dotnet_diagnostic.CA1829.severity = suggestion
+dotnet_diagnostic.CA1832.severity = suggestion
+dotnet_diagnostic.CA1875.severity = suggestion
+
+# Test method names use Method_Scenario_Result (xUnit convention in this repo); production code stays under CA1707.
+[tests/**/*.cs]
+dotnet_diagnostic.CA1707.severity = suggestion

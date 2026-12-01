@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "cases": [
+    {"id":"intent-001","category":"intent","input":"Che differenza c'è tra un thread e un processo?","expect":{"intent":"domanda"},"cassette":"intent"},
+    {"id":"intent-002","category":"intent","input":"Perché il test di ieri è fallito?","expect":{"intent":"domanda"},"cassette":"intent"},
+    {"id":"intent-003","category":"intent","input":"Qual è la capitale dell'Australia?","expect":{"intent":"domanda"},"cassette":"intent"},
+    {"id":"intent-004","category":"intent","input":"Correggi il bug nel login e fai il commit","expect":{"intent":"ordine"},"cassette":"intent"},
+    {"id":"intent-005","category":"intent","input":"Aggiorna il README con le nuove istruzioni di avvio.","expect":{"intent":"ordine"},"cassette":"intent"},
+    {"id":"intent-006","category":"intent","input":"Sposta le fatture del 2025\r\nnella cartella Contabilità","expect":{"intent":"ordine"},"cassette":"intent"},
+    {"id":"intent-007","category":"intent","input":"Vorrei che entro fine anno l'assistente gestisse da solo tutta la mia contabilità","expect":{"intent":"obiettivo"},"cassette":"intent"},
+    {"id":"intent-008","category":"intent","input":"Voglio un assistente che organizzi l'intera migrazione dell'archivio fotografico","expect":{"intent":"obiettivo"},"cassette":"intent"}
+  ]
+}

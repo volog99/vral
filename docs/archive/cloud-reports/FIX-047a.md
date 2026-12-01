@@ -1,0 +1,11 @@
+# FIX-047a — fixes of the two 047a reviews (branch task/FIX-047a, from CLOUD-047a 4b049f6)
+1 HIGH done: blocker ticket resumes only on done/yes, only if THIS request's pause changed the mission (new `paused_mission` column), it is still paused with a ticket reason, and no other blocker is open. Expiry/no/partial never resume. Tests: 5 theories+facts in OwnerRequestServiceTests.
+2 MEDIUM done: executor runs always carry StepFacts(UntrustedInput); every executor step reserves an idempotency key; failed/timed-out/refused/interrupted step is never retried by the run (pauses, owner done/retry); MaxAttempts removed. Tests: adapter facts (4 labels), runner tests rewritten (kill, timeout, refused, loop detector, stall).
+3 MEDIUM done: AssistantService.EvaluateForGate (shared by executors/tools/chat/ControlPlane) reads IOwnerRuleSource -> scope action:<capability>, tighten-only; unreadable register = ask. Tests: OwnerRulePolicyWiringTests (deny, ask, allow no-relax, proposed/revoked ignored, fail closed).
+4 MEDIUM done: IsAuthorised re-evaluates auto_approved actions (same rule must still be active and allow); verdict now read inside the AddAction transaction. Tests: 3 (revoke, amend/cap/deny, owner-approved unaffected); 2 failed before the fix.
+5 LOW done: 100 actions per experiment (too_many_actions, HTTP 429). Test: cap + repeat + other experiment.
+6 LOW done: scope regex `\z`; test "action:x\n", "scoring\n", "experiment\n" rejected (red before).
+Gate: build Release `BUILD PASS 0 errors, 0 warnings`; `-Stage fast -NoRestore` `Passed! Failed: 0, Passed: 5536, Skipped: 28` (no flakes hit). Slow classes (Kestrel endpoints) NOT run: `-Stage test` refuses on Linux; run OwnerRequests/OpportunityExperiments/OwnerRules endpoint classes locally.
+gitleaks v8.18.4 `detect --log-opts=origin/main..HEAD`: 13 commits scanned, no leaks.
+Time ~70 min, tokens ~0.7M (estimate). Optional D1/C1/level-4 mission/045e scoring NOT done: follow-ups.
+Open: (a) mission "done before the mission actually paused" race remains (Resume no-op). (b) a stale `running` step recovered after a crash now needs the owner (retry) even if harmless: intended, fail closed. (c) owner "partial" answer no longer resumes a blocker mission; confirm. (d) old owner_requests rows get paused_mission=0 (never auto-resumed).

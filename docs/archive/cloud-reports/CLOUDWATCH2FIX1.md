@@ -1,0 +1,11 @@
+# CLOUDWATCH2FIX1 report
+- Base: origin/task/CLOUDWATCH2 d0b851b; code head 9e80bfb (this report commit follows).
+- Red first: self-test before fix -> exit 1, "FAILED 3" (done_hint x2, doc_hint).
+- powershell -NoProfile -File scripts/tests/cloud-watch-selftest.ps1 -> exit 0, "ALL PASS".
+- bash scripts/cloud-gitleaks.sh scan origin/task/CLOUDWATCH2 -> exit 0, "no leaks found".
+- scripts/verify.ps1 NOT run: diff touches only scripts/ (no src/, tests/, android/); no Slow classes involved.
+- Files: scripts/cloud-watch.ps1 | 4 ++--, scripts/tests/cloud-watch-selftest.ps1 | 5 ++++- (2 files, +6/-3).
+- Change: DONE line ends " next: stato.py cloud-end <ID> --usd <USD>" (literal placeholder); header comment matches.
+- revisore-codice: VERDICT: APPROVE (no findings).
+- revisore-sicurezza: VERDICT: APPROVE (ID validated by anchored regex at cloud-watch.ps1:135; placeholder blocks blind paste).
+- Open findings: none.

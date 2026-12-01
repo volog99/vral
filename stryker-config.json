@@ -1,0 +1,18 @@
+{
+  "stryker-config": {
+    "project": "Ryzhuk.Assistant.Core.csproj",
+    "test-projects": [ "tests/Ryzhuk.Assistant.Tests/Ryzhuk.Assistant.Tests.csproj" ],
+    "solution": "Ryzhuk.Assistant.sln",
+    "configuration": "Release",
+    "mutate": [
+      "**/Policy/*.cs",
+      "**/Approvals/*.cs",
+      "**/Security/*.cs",
+      "**/Capabilities/*.cs"
+    ],
+    "reporters": [ "json", "html" ],
+    "thresholds": { "high": 90, "low": 70, "break": 0 },
+    "test-case-filter": "Category!=Slow",
+    "concurrency": 2
+  }
+}

@@ -1,0 +1,36 @@
+<Project>
+  <PropertyGroup>
+    <!--
+      TFM unico net10.0 (non net10.0-windows): le uniche API Windows-only
+      del servizio sono DPAPI (System.Security.Cryptography.ProtectedData),
+      che e' un pacchetto NuGet cross-target (compila ovunque, lancia
+      PlatformNotSupportedException fuori da Windows) e viene chiamato solo
+      dietro OperatingSystem.IsWindows() (vedi Core/Security/LocalSecretBox.cs).
+      L'analizzatore di piattaforma (CA1416) riconosce quel guard come
+      sufficiente, quindi non serve un TFM -windows: cosi' `dotnet test` gira
+      anche su Linux/CI senza perdere l'avviso in caso di API Windows non
+      protette altrove.
+    -->
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <AnalysisLevel>latest</AnalysisLevel>
+    <!-- GATE2: Recommended = the Microsoft "recommended" CA ruleset as build warnings (errors here). Rules that already fire on the tree are listed as a baseline in .editorconfig; new code is held to every other rule. -->
+    <AnalysisMode>Recommended</AnalysisMode>
+    <!-- GATE2: vulnerable packages (direct and transitive, any severity) fail the build: NU1901-NU1904 stay errors. Only NU1900 (vulnerability feed unreachable, offline build) is exempt. -->
+    <NuGetAudit>true</NuGetAudit>
+    <NuGetAuditMode>all</NuGetAuditMode>
+    <NuGetAuditLevel>low</NuGetAuditLevel>
+    <WarningsNotAsErrors>$(WarningsNotAsErrors);NU1900</WarningsNotAsErrors>
+    <!-- NUGETLOCK1: restore resolves exactly the committed packages.lock.json (NU1004 on drift); to update a package set RYZHUK_RESTORE_UNLOCKED=1 once and commit the lock files. -->
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+    <RestoreLockedMode Condition="'$(RYZHUK_RESTORE_UNLOCKED)' != '1'">true</RestoreLockedMode>
+    <!-- NUGETLOCK1: the release publish (scripts/package-velopack.ps1, -r win-x64) restores every project for win-x64; the lock files must record that runtime. -->
+    <RuntimeIdentifiers>win-x64</RuntimeIdentifiers>
+    <!-- OPS2c F4: every CA rule of the Security category (CA2100, CA2300-CA2362, CA3xxx, CA5xxx) is on; with TreatWarningsAsErrors a hit fails the build. -->
+    <AnalysisModeSecurity>All</AnalysisModeSecurity>
+    <Deterministic>true</Deterministic>
+    <InvariantGlobalization>true</InvariantGlobalization>
+  </PropertyGroup>
+</Project>

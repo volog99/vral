@@ -1,0 +1,11 @@
+# SEARX1FIX1 report
+- base origin/main 70e5497 + merge of origin/task/SEARX1 (clean, no conflict). Note: brief worktree /workspace/ryzhuk does not exist; worked in /home/user/RyzhukAssistant.
+- verify -Stage build: exit 0, "BUILD PASS: 0 errors, 0 warnings"; -Stage test (Searx+Runner classes): Passed 64/0 failed.
+- verify -Stage fast -NoRestore: "Passed! 6997, Failed 0" (one earlier run had 1 unrelated flaky failure, TrayControllerTimeoutTests.CallerCancellation_StillPropagates..., green on re-run; not in my diff).
+- Files (tests only, +42): SearxNgSearchProviderTests.cs, ResearchRunnerTests.cs. No production change: no bug found.
+- C1 ProductionHandlerChecksEveryConnectionWithAConnectCallback; C2 ProductionHandlerRefusesRefusedAddressesAtConnectTimeOffline (169.254.169.254, [fe80::1]); C4 AnyOtherProviderFailureIsAuditedAsSearchFailedWithoutTheQuestion.
+- C3 mutation red (build between): no ConnectCallback -> "Assert.Throws() Failure: No exception was thrown" (169.254.169.254) and "Assert.Contains() Failure: Sub-string not found" ([fe80::1]); IsNeverAllowedAddress check removed -> "Assert.Throws() Failure: No exception was thrown". Production restored (git status clean).
+- revisore-codice: APPROVE (no blocking). revisore-sicurezza: APPROVE (no blocking).
+- Open (low, not fixed): [fe80::1] case is vacuous on IPv6-less hosts (empty DNS result hits the Length==0 branch; proves the guard only on IPv6 hosts); no test of a successful connect through the production handler (Slow test with FakeWebServer suggested); DNS-rebinding "connect to checked address" untestable offline; cancelled-query audit untested (from SEARX1).
+- Secret scan: gitleaks binary missing; regex scan of git diff origin/main..HEAD only hit dummy test strings from SEARX1.
+- Slow classes touched: none.

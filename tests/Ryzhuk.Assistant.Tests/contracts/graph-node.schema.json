@@ -1,0 +1,166 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ryzhukai.net/schemas/rz.data.neural_core_node/1.0.json",
+  "title": "rz.data.neural_core_node 1.0 (D9, RFC-008)",
+  "description": "Nodo del grafo Ryzhuk Neural Core: unione dei tipi nodo delle fonti A e C (D9). Costruito solo da registri reali; i nodi di prova sono ammessi solo quando la sorgente e' offline e vanno marcati mock=true.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "type",
+    "label",
+    "owner",
+    "status",
+    "mock"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "type": {
+      "description": "Unione dei tipi nodo di fonte A e fonte C. Scelte di naming quando le due fonti avevano nomi diversi per lo stesso concetto: 'memory' (fonte A: memory_store), 'repo' (fonte C: file_repo).",
+      "enum": [
+        "assistant_core",
+        "governor",
+        "model",
+        "provider",
+        "tool",
+        "mcp_server",
+        "memory",
+        "agent",
+        "subagent",
+        "mission",
+        "task",
+        "workflow",
+        "permission",
+        "ryzhuk_os",
+        "ryzhuk_os_module",
+        "voice",
+        "repo",
+        "file_scope",
+        "event",
+        "memory_engine",
+        "memory_agent",
+        "context_builder",
+        "model_router",
+        "evaluation_center",
+        "observability",
+        "failure_memory",
+        "improvement_lab",
+        "skill_registry",
+        "simulation_engine",
+        "knowledge_graph",
+        "prompt_policy_registry",
+        "dataset_builder",
+        "cost_optimizer",
+        "privacy_center"
+      ]
+    },
+    "label": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "owner": {
+      "description": "Chi e' responsabile del nodo (fonte C, campo 'owner' dello schema minimo).",
+      "enum": [
+        "assistant",
+        "ryzhuk_os",
+        "shared"
+      ]
+    },
+    "status": {
+      "description": "Unione degli stati di fonte A (assistant: online/offline/starting) e fonte C (nodi runtime: idle/running/waiting_approval/blocked/error).",
+      "enum": [
+        "online",
+        "offline",
+        "starting",
+        "idle",
+        "running",
+        "waiting_approval",
+        "blocked",
+        "error"
+      ]
+    },
+    "risk_level": {
+      "enum": [
+        "low",
+        "medium",
+        "high",
+        "critical"
+      ]
+    },
+    "autonomy_mode": {
+      "description": "Solo dove ha senso (assistant_core, agent, subagent, mission, governor): D6, tabella corrispondenza G0-G4 nella RFC.",
+      "enum": [
+        "locked",
+        "manual",
+        "supervised",
+        "mission",
+        "sandbox",
+        "safe_mode",
+        "emergency_stop"
+      ]
+    },
+    "config_ref": {
+      "type": "string",
+      "pattern": "^config://",
+      "maxLength": 256
+    },
+    "permissions_ref": {
+      "type": "string",
+      "pattern": "^policy://",
+      "maxLength": 256
+    },
+    "runtime_ref": {
+      "type": "string",
+      "pattern": "^runtime://",
+      "maxLength": 256
+    },
+    "metrics": {
+      "description": "Unione delle metriche di fonte A (cpu, ram_mb, latency_ms, tasks_running, errors) e fonte C (latency_ms, tokens_in, tokens_out, error_count). Tutti i campi opzionali: un nodo mostra solo cio' che sa misurare.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "cpu": {
+          "type": "number",
+          "minimum": 0
+        },
+        "ram_mb": {
+          "type": "number",
+          "minimum": 0
+        },
+        "latency_ms": {
+          "type": "number",
+          "minimum": 0
+        },
+        "tasks_running": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "errors": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "error_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "tokens_in": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "tokens_out": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "mock": {
+      "description": "true solo quando la sorgente reale e' offline: mai mescolato a dati reali senza etichetta (D9).",
+      "type": "boolean"
+    }
+  }
+}

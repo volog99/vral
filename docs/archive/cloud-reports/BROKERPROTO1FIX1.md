@@ -1,0 +1,14 @@
+# BROKERPROTO1FIX1 cloud report
+ESITO: ✅ 4 criteri verdi, gate fast verde, due revisori approvano.
+SERVE DA TE: merge locale di task/BROKERPROTO1FIX1 (dopo task/BROKERPROTO1); test Windows da eseguire in locale.
+- Base task/BROKERPROTO1 119ac54e; head 3a9cfce3 (plus this report commit). Diff: 5 files, +307/-5 (Contracts/PrivilegedBroker.cs, Core BrokerRequestValidator.cs + new BrokerServerCheck.cs, 2 test files).
+- verify -Stage build: exit 0, "BUILD PASS: 0 errors, 0 warnings". -Stage test -Filter PrivilegedBroker: red first 24 failed/30 passed (stubs), then "Passed: 56, Failed: 0". -Stage fast -NoRestore: exit 0, "Passed: 7327, Skipped: 34, Failed: 0".
+- C1 unknown_operation after signature, before freshness/nonce; catalog copied (FrozenSet), empty default: UnknownOperation_..._WithoutBurningNonceOrLease (red: "Assert.False() Failure"), DefaultCatalog_IsEmpty, Catalog_IsCopiedAtConstruction, UnknownOperation_WithBadSignature_IsBadSignature. Mutation (check removed / moved before signature) -> red.
+- C2 old B1 tests green, only the helper passes the test catalog.
+- C3 IPipePeerIdentity + BrokerPeerCheck (Contracts), BrokerServerPolicy.Decide + BrokerServerGate.SendIfTrusted: BrokerServerCheckTests, one test per reject, sent==0 asserted (red: "Assert.False() Failure"); `..`, sibling prefix, folder itself, case, \\?\, UNC, stream, NUL, ~, exception/null -> fail closed.
+- C4 internal ctor maxTrackedNonces: NonceStoreAtCapacity_RefusesWhileFresh_EvictsAfterRetention (red: Expected "replay" Actual null). The evicted replay is refused as stale by the freshness check already.
+- Plan lines 57-65: Interfaces/rejects -> validator (unknown_operation added here); hostile pass, lease confusion, escalation -> B1 tests unchanged; "unknown = deny" -> C1; pipe contract + decision -> C3; pipe-server tests -> C3. RevokeAll on emergency stop -> B1 unchanged.
+- Reviews (repo agents were not registered in this session, so their definitions were run as general-purpose agents): revisore-codice VERDICT: approve (MEDIUM: test path in TEMP may contain ~ on Windows -> fixed with a fixed rooted path); revisore-sicurezza VERDICT: approve (3 low: 2 guard tests added, root install folder fails closed -> note for B2).
+- Open: no audit record on a pipe-server refusal and no reparse-point check of the real image path (B2); `~` refused anywhere in the path (fail closed). Slow classes not run here (none touched). Windows run: UNVERIFIED.
+- Checklist RECURRING-FINDINGS: fail closed + audit on deny ok (validator); nonce/lease not consumed on deny ok; no secrets in audit ok (AssertRejected); path containment device/UNC/stream/8.3 ok; tests falsifiable ok (mutations); production default ok (DefaultCatalog test).
+- Gitleaks scan origin/task/BROKERPROTO1: no leaks. No new script ("perché non nel bot": n/a).

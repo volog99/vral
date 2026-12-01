@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>Ryzhuk.Assistant.Tray</AssemblyName>
+    <RootNamespace>Ryzhuk.Assistant.Tray</RootNamespace>
+    <!-- Thin Windows shell (TASK-022b): NotifyIcon + ContextMenuStrip only, all logic lives in Ryzhuk.Assistant.Tray.Core. -->
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <OutputType>WinExe</OutputType>
+    <UseWindowsForms>true</UseWindowsForms>
+    <!-- Lets the solution build on Linux CI too (the project is only compiled there, never run). -->
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <ApplicationHighDpiMode>SystemAware</ApplicationHighDpiMode>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Ryzhuk.Assistant.Tray.Core\Ryzhuk.Assistant.Tray.Core.csproj" />
+  </ItemGroup>
+</Project>

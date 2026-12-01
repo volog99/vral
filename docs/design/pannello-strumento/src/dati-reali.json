@@ -1,0 +1,1305 @@
+{
+ "captured": "2026-10-29T07:29Z",
+ "note": "Istantanea reale da un servizio con cartella dati temporanea (nessun dato del proprietario).",
+ "graph": {
+  "nodes": [
+   {
+    "id": "assistant_core",
+    "type": "assistant_core",
+    "label": "Ryzhuk Assistant",
+    "owner": "assistant",
+    "status": "offline",
+    "autonomy_mode": "supervised",
+    "config_ref": "config://assistant/current",
+    "runtime_ref": "runtime://assistant/status",
+    "metrics": {
+     "tasks_running": 0
+    },
+    "mock": false
+   },
+   {
+    "id": "tool:fs.edit",
+    "type": "tool",
+    "label": "fs.edit",
+    "owner": "assistant",
+    "status": "idle",
+    "risk_level": "medium",
+    "config_ref": "config://tools/fs.edit",
+    "permissions_ref": "policy://permissions/write_files",
+    "metrics": {
+     "errors": 0
+    },
+    "mock": false
+   },
+   {
+    "id": "tool:fs.list",
+    "type": "tool",
+    "label": "fs.list",
+    "owner": "assistant",
+    "status": "idle",
+    "risk_level": "low",
+    "config_ref": "config://tools/fs.list",
+    "permissions_ref": "policy://permissions/read_files",
+    "metrics": {
+     "errors": 0
+    },
+    "mock": false
+   },
+   {
+    "id": "tool:fs.read",
+    "type": "tool",
+    "label": "fs.read",
+    "owner": "assistant",
+    "status": "idle",
+    "risk_level": "low",
+    "config_ref": "config://tools/fs.read",
+    "permissions_ref": "policy://permissions/read_files",
+    "metrics": {
+     "errors": 0
+    },
+    "mock": false
+   },
+   {
+    "id": "tool:fs.write",
+    "type": "tool",
+    "label": "fs.write",
+    "owner": "assistant",
+    "status": "idle",
+    "risk_level": "medium",
+    "config_ref": "config://tools/fs.write",
+    "permissions_ref": "policy://permissions/write_files",
+    "metrics": {
+     "errors": 0
+    },
+    "mock": false
+   },
+   {
+    "id": "tool:shell.run",
+    "type": "tool",
+    "label": "shell.run",
+    "owner": "assistant",
+    "status": "idle",
+    "risk_level": "high",
+    "config_ref": "config://tools/shell.run",
+    "permissions_ref": "policy://permissions/execute_commands",
+    "metrics": {
+     "errors": 0
+    },
+    "mock": false
+   },
+   {
+    "id": "permission:read_files",
+    "type": "permission",
+    "label": "read_files",
+    "owner": "assistant",
+    "status": "idle",
+    "permissions_ref": "policy://permissions/read_files",
+    "metrics": {},
+    "mock": false
+   },
+   {
+    "id": "permission:write_files",
+    "type": "permission",
+    "label": "write_files",
+    "owner": "assistant",
+    "status": "idle",
+    "permissions_ref": "policy://permissions/write_files",
+    "metrics": {},
+    "mock": false
+   },
+   {
+    "id": "permission:delete_files",
+    "type": "permission",
+    "label": "delete_files",
+    "owner": "assistant",
+    "status": "idle",
+    "permissions_ref": "policy://permissions/delete_files",
+    "metrics": {},
+    "mock": false
+   },
+   {
+    "id": "permission:execute_commands",
+    "type": "permission",
+    "label": "execute_commands",
+    "owner": "assistant",
+    "status": "idle",
+    "permissions_ref": "policy://permissions/execute_commands",
+    "metrics": {},
+    "mock": false
+   },
+   {
+    "id": "permission:network_access",
+    "type": "permission",
+    "label": "network_access",
+    "owner": "assistant",
+    "status": "idle",
+    "permissions_ref": "policy://permissions/network_access",
+    "metrics": {},
+    "mock": false
+   },
+   {
+    "id": "permission:browser_control",
+    "type": "permission",
+    "label": "browser_control",
+    "owner": "assistant",
+    "status": "idle",
+    "permissions_ref": "policy://permissions/browser_control",
+    "metrics": {},
+    "mock": false
+   },
+   {
+    "id": "permission:repo_read",
+    "type": "permission",
+    "label": "repo_read",
+    "owner": "assistant",
+    "status": "idle",
+    "permissions_ref": "policy://permissions/repo_read",
+    "metrics": {},
+    "mock": false
+   },
+   {
+    "id": "permission:repo_write",
+    "type": "permission",
+    "label": "repo_write",
+    "owner": "assistant",
+    "status": "idle",
+    "permissions_ref": "policy://permissions/repo_write",
+    "metrics": {},
+    "mock": false
+   },
+   {
+    "id": "permission:git_commit",
+    "type": "permission",
+    "label": "git_commit",
+    "owner": "assistant",
+    "status": "idle",
+    "permissions_ref": "policy://permissions/git_commit",
+    "metrics": {},
+    "mock": false
+   },
+   {
+    "id": "permission:app_control",
+    "type": "permission",
+    "label": "app_control",
+    "owner": "assistant",
+    "status": "idle",
+    "permissions_ref": "policy://permissions/app_control",
+    "metrics": {},
+    "mock": false
+   },
+   {
+    "id": "permission:ryzhuk_os_control",
+    "type": "permission",
+    "label": "ryzhuk_os_control",
+    "owner": "assistant",
+    "status": "idle",
+    "permissions_ref": "policy://permissions/ryzhuk_os_control",
+    "metrics": {},
+    "mock": false
+   },
+   {
+    "id": "permission:memory_read",
+    "type": "permission",
+    "label": "memory_read",
+    "owner": "assistant",
+    "status": "idle",
+    "permissions_ref": "policy://permissions/memory_read",
+    "metrics": {},
+    "mock": false
+   },
+   {
+    "id": "permission:memory_write",
+    "type": "permission",
+    "label": "memory_write",
+    "owner": "assistant",
+    "status": "idle",
+    "permissions_ref": "policy://permissions/memory_write",
+    "metrics": {},
+    "mock": false
+   },
+   {
+    "id": "permission:memory_delete",
+    "type": "permission",
+    "label": "memory_delete",
+    "owner": "assistant",
+    "status": "idle",
+    "permissions_ref": "policy://permissions/memory_delete",
+    "metrics": {},
+    "mock": false
+   },
+   {
+    "id": "permission:model_manage",
+    "type": "permission",
+    "label": "model_manage",
+    "owner": "assistant",
+    "status": "idle",
+    "permissions_ref": "policy://permissions/model_manage",
+    "metrics": {},
+    "mock": false
+   },
+   {
+    "id": "permission:model_route",
+    "type": "permission",
+    "label": "model_route",
+    "owner": "assistant",
+    "status": "idle",
+    "permissions_ref": "policy://permissions/model_route",
+    "metrics": {},
+    "mock": false
+   },
+   {
+    "id": "permission:context_build",
+    "type": "permission",
+    "label": "context_build",
+    "owner": "assistant",
+    "status": "idle",
+    "permissions_ref": "policy://permissions/context_build",
+    "metrics": {},
+    "mock": false
+   },
+   {
+    "id": "permission:missions",
+    "type": "permission",
+    "label": "missions",
+    "owner": "assistant",
+    "status": "idle",
+    "permissions_ref": "policy://permissions/missions",
+    "metrics": {},
+    "mock": false
+   },
+   {
+    "id": "permission:memory_search",
+    "type": "permission",
+    "label": "memory_search",
+    "owner": "assistant",
+    "status": "idle",
+    "permissions_ref": "policy://permissions/memory_search",
+    "metrics": {},
+    "mock": false
+   },
+   {
+    "id": "permission:memory_propose",
+    "type": "permission",
+    "label": "memory_propose",
+    "owner": "assistant",
+    "status": "idle",
+    "permissions_ref": "policy://permissions/memory_propose",
+    "metrics": {},
+    "mock": false
+   },
+   {
+    "id": "permission:tool_manage",
+    "type": "permission",
+    "label": "tool_manage",
+    "owner": "assistant",
+    "status": "idle",
+    "permissions_ref": "policy://permissions/tool_manage",
+    "metrics": {},
+    "mock": false
+   },
+   {
+    "id": "permission:self_improve_experimental",
+    "type": "permission",
+    "label": "self_improve_experimental",
+    "owner": "assistant",
+    "status": "idle",
+    "permissions_ref": "policy://permissions/self_improve_experimental",
+    "metrics": {},
+    "mock": false
+   },
+   {
+    "id": "permission:self_improve_stable",
+    "type": "permission",
+    "label": "self_improve_stable",
+    "owner": "assistant",
+    "status": "idle",
+    "permissions_ref": "policy://permissions/self_improve_stable",
+    "metrics": {},
+    "mock": false
+   },
+   {
+    "id": "permission:governor_manage",
+    "type": "permission",
+    "label": "governor_manage",
+    "owner": "assistant",
+    "status": "idle",
+    "permissions_ref": "policy://permissions/governor_manage",
+    "metrics": {},
+    "mock": false
+   },
+   {
+    "id": "os:ryzhuk_os",
+    "type": "ryzhuk_os",
+    "label": "Ryzhuk OS",
+    "owner": "ryzhuk_os",
+    "status": "offline",
+    "metrics": {},
+    "mock": false
+   }
+  ],
+  "edges": [
+   {
+    "id": "e1:uses_tool",
+    "type": "uses_tool",
+    "source": "assistant_core",
+    "target": "tool:fs.edit",
+    "mock": false
+   },
+   {
+    "id": "e2:requires_permission",
+    "type": "requires_permission",
+    "source": "tool:fs.edit",
+    "target": "permission:write_files",
+    "mock": false
+   },
+   {
+    "id": "e3:uses_tool",
+    "type": "uses_tool",
+    "source": "assistant_core",
+    "target": "tool:fs.list",
+    "mock": false
+   },
+   {
+    "id": "e4:requires_permission",
+    "type": "requires_permission",
+    "source": "tool:fs.list",
+    "target": "permission:read_files",
+    "mock": false
+   },
+   {
+    "id": "e5:uses_tool",
+    "type": "uses_tool",
+    "source": "assistant_core",
+    "target": "tool:fs.read",
+    "mock": false
+   },
+   {
+    "id": "e6:requires_permission",
+    "type": "requires_permission",
+    "source": "tool:fs.read",
+    "target": "permission:read_files",
+    "mock": false
+   },
+   {
+    "id": "e7:uses_tool",
+    "type": "uses_tool",
+    "source": "assistant_core",
+    "target": "tool:fs.write",
+    "mock": false
+   },
+   {
+    "id": "e8:requires_permission",
+    "type": "requires_permission",
+    "source": "tool:fs.write",
+    "target": "permission:write_files",
+    "mock": false
+   },
+   {
+    "id": "e9:uses_tool",
+    "type": "uses_tool",
+    "source": "assistant_core",
+    "target": "tool:shell.run",
+    "mock": false
+   },
+   {
+    "id": "e10:requires_permission",
+    "type": "requires_permission",
+    "source": "tool:shell.run",
+    "target": "permission:execute_commands",
+    "mock": false
+   },
+   {
+    "id": "e11:observes",
+    "type": "observes",
+    "source": "assistant_core",
+    "target": "os:ryzhuk_os",
+    "mock": false
+   }
+  ]
+ },
+ "health": {
+  "checked_at_utc": "2026-10-29T07:29:09.9042487+00:00",
+  "overall": "warn",
+  "checks": [
+   {
+    "id": "data_dir",
+    "title_it": "Cartella dati",
+    "status": "ok",
+    "detail_it": "La cartella dati esiste ed è scrivibile."
+   },
+   {
+    "id": "owner_token",
+    "title_it": "Token del proprietario",
+    "status": "ok",
+    "detail_it": "Il file del token esiste ed è leggibile."
+   },
+   {
+    "id": "port",
+    "title_it": "Porta del servizio",
+    "status": "ok",
+    "detail_it": "Il servizio è in ascolto sulla porta 5917."
+   },
+   {
+    "id": "tool_git",
+    "title_it": "Git",
+    "status": "ok",
+    "detail_it": "Git è presente nel PATH."
+   },
+   {
+    "id": "tool_claude",
+    "title_it": "Claude Code",
+    "status": "ok",
+    "detail_it": "Claude Code è presente nel PATH."
+   },
+   {
+    "id": "tool_ollama",
+    "title_it": "Ollama (modelli locali)",
+    "status": "warn",
+    "detail_it": "Ollama manca: i modelli locali non sono utilizzabili (è facoltativo).",
+    "action_it": "Se vuoi usare i modelli locali installa Ollama, poi ricontrolla."
+   },
+   {
+    "id": "tool_dotnet",
+    "title_it": ".NET",
+    "status": "ok",
+    "detail_it": ".NET è presente nel PATH (runtime in uso: .NET 10.0.14)."
+   },
+   {
+    "id": "docker",
+    "title_it": "Docker",
+    "status": "warn",
+    "detail_it": "Docker non è disponibile: le missioni nel sandbox non possono partire.",
+    "action_it": "Avvia Docker Desktop con il motore Linux, poi ricontrolla."
+   },
+   {
+    "id": "events",
+    "title_it": "Registro eventi (ultime 24 ore)",
+    "status": "ok",
+    "detail_it": "Nessun evento di errore o degrado nelle ultime 24 ore."
+   },
+   {
+    "id": "backup",
+    "title_it": "Ultimo backup",
+    "status": "unknown",
+    "detail_it": "Nessun backup registrato finora.",
+    "action_it": "Esegui «backup create --to <cartella>» (vedi README, sezione Backup)."
+   },
+   {
+    "id": "emergency_stop",
+    "title_it": "Arresto di emergenza",
+    "status": "ok",
+    "detail_it": "L'arresto di emergenza non è attivo."
+   },
+   {
+    "id": "recovery",
+    "title_it": "Modalità sicura di avvio",
+    "status": "ok",
+    "detail_it": "Avvio normale: nessuna modalità sicura di recupero in corso."
+   }
+  ]
+ },
+ "permissions": {
+  "read_files": {
+   "state": "on",
+   "scope": [
+    "owner_linked_folders"
+   ],
+   "owner_command_only": false
+  },
+  "write_files": {
+   "state": "on",
+   "scope": [
+    "owner_linked_folders"
+   ],
+   "owner_command_only": false
+  },
+  "delete_files": {
+   "state": "on",
+   "scope": [
+    "owner_linked_folders"
+   ],
+   "owner_command_only": false
+  },
+  "execute_commands": {
+   "state": "on",
+   "scope": [
+    "owner_linked_folders"
+   ],
+   "owner_command_only": false
+  },
+  "network_access": {
+   "state": "on",
+   "scope": [
+    "*"
+   ],
+   "owner_command_only": false
+  },
+  "browser_control": {
+   "state": "on",
+   "scope": [],
+   "owner_command_only": false
+  },
+  "repo_read": {
+   "state": "on",
+   "scope": [
+    "ryzhuk_repos"
+   ],
+   "owner_command_only": false
+  },
+  "repo_write": {
+   "state": "on",
+   "scope": [
+    "ryzhuk_repos"
+   ],
+   "owner_command_only": false
+  },
+  "git_commit": {
+   "state": "on",
+   "scope": [
+    "ryzhuk_repos:unprotected_branches"
+   ],
+   "owner_command_only": false
+  },
+  "app_control": {
+   "state": "on",
+   "scope": [
+    "allowed_apps"
+   ],
+   "owner_command_only": false
+  },
+  "ryzhuk_os_control": {
+   "state": "on",
+   "scope": [
+    "ryzhuk_os:*:-governor"
+   ],
+   "owner_command_only": false
+  },
+  "memory_read": {
+   "state": "on",
+   "scope": [
+    "*"
+   ],
+   "owner_command_only": false
+  },
+  "memory_write": {
+   "state": "on",
+   "scope": [
+    "*"
+   ],
+   "owner_command_only": false
+  },
+  "memory_delete": {
+   "state": "on",
+   "scope": [
+    "*:-locked"
+   ],
+   "owner_command_only": false
+  },
+  "model_manage": {
+   "state": "on",
+   "scope": [],
+   "owner_command_only": false
+  },
+  "model_route": {
+   "state": "on",
+   "scope": [],
+   "owner_command_only": false
+  },
+  "context_build": {
+   "state": "on",
+   "scope": [],
+   "owner_command_only": false
+  },
+  "missions": {
+   "state": "on",
+   "scope": [
+    "ryzhuk_repos"
+   ],
+   "owner_command_only": false
+  },
+  "memory_search": {
+   "state": "on",
+   "scope": [],
+   "owner_command_only": false
+  },
+  "memory_propose": {
+   "state": "on",
+   "scope": [],
+   "owner_command_only": false
+  },
+  "tool_manage": {
+   "state": "on",
+   "scope": [],
+   "owner_command_only": false
+  },
+  "self_improve_experimental": {
+   "state": "on",
+   "scope": [
+    "sandbox"
+   ],
+   "owner_command_only": false
+  },
+  "self_improve_stable": {
+   "state": "on",
+   "scope": [],
+   "owner_command_only": false
+  },
+  "governor_manage": {
+   "state": "on",
+   "scope": [],
+   "owner_command_only": true
+  }
+ },
+ "executors": [
+  {
+   "id": "ryzhuk-os",
+   "display_name": "Ryzhuk OS (modello forte)",
+   "kind": "gateway",
+   "capabilities": [
+    "research",
+    "writing",
+    "planning",
+    "review"
+   ],
+   "cost_model": "per_use",
+   "is_available": false,
+   "reason": "modello forte non configurato",
+   "run_count": 0,
+   "cost_to_date_eur": 0
+  },
+  {
+   "id": "claude-code",
+   "display_name": "Claude Code (abbonamento)",
+   "kind": "coding_cli",
+   "capabilities": [
+    "code"
+   ],
+   "cost_model": "subscription",
+   "is_available": true,
+   "run_count": 0,
+   "cost_to_date_eur": 0
+  },
+  {
+   "id": "codex-cli",
+   "display_name": "Codex CLI (abbonamento)",
+   "kind": "coding_cli",
+   "capabilities": [
+    "code"
+   ],
+   "cost_model": "subscription",
+   "is_available": false,
+   "reason": "codex non trovato nel PATH",
+   "run_count": 0,
+   "cost_to_date_eur": 0
+  },
+  {
+   "id": "anthropic-api",
+   "display_name": "Anthropic API (a consumo)",
+   "kind": "api",
+   "capabilities": [
+    "research",
+    "writing",
+    "planning",
+    "review"
+   ],
+   "cost_model": "per_use",
+   "is_available": false,
+   "reason": "chiave mancante",
+   "run_count": 0,
+   "cost_to_date_eur": 0
+  },
+  {
+   "id": "openai-api",
+   "display_name": "OpenAI API (a consumo)",
+   "kind": "api",
+   "capabilities": [
+    "research",
+    "writing",
+    "planning",
+    "review"
+   ],
+   "cost_model": "per_use",
+   "is_available": false,
+   "reason": "chiave mancante",
+   "run_count": 0,
+   "cost_to_date_eur": 0
+  }
+ ],
+ "budget": {
+  "capital": 100,
+  "balance": 100,
+  "collected": 0,
+  "invoiced_open": 0,
+  "expenses_one_off": 0,
+  "expenses_recurring_to_date": 0,
+  "recurring_monthly": 0,
+  "reserved": 0,
+  "available": 100,
+  "target": {
+   "name": "Mac Studio",
+   "amount_eur": 0,
+   "is_set": false,
+   "distance_eur": 0,
+   "progress_pct": 0
+  },
+  "settings": {
+   "capital": 100,
+   "mode": "within_limit",
+   "limits": {
+    "per_operation": 0,
+    "per_day": 0,
+    "per_month": 0,
+    "per_project": {}
+   },
+   "target": {
+    "name": "Mac Studio",
+    "amount_eur": 0
+   }
+  },
+  "entries": []
+ },
+ "summary": {
+  "text": "Buongiorno. Riepilogo dal 28/10 07:29\nFatto:\n- altre azioni: 14\nAspetta te: niente\nOpportunità: nessuna",
+  "since": "2026-10-28T07:29:34.6789684+00:00",
+  "generated_at": "2026-10-29T07:29:34.6789684+00:00",
+  "done": {
+   "chat_messages": 0,
+   "missions_completed": 0,
+   "missions_failed": 0,
+   "approvals_decided": 0,
+   "budget_movements": 0,
+   "mission_actions": 0,
+   "other_actions": 14
+  },
+  "pending": {
+   "approvals": 0,
+   "proposals": 0,
+   "model_proposals": 0
+  },
+  "opportunities": [],
+  "opportunities_total": 0,
+  "opportunities_new": 0
+ },
+ "status": {
+  "state": "offline",
+  "autonomy_mode": "supervised",
+  "active_tools": 5,
+  "active_tasks": 0,
+  "ryzhuk_os_reachable": false,
+  "ryzhuk_os_protocol": {
+   "mode": "legacy",
+   "loopback": true
+  },
+  "audit_replica": {
+   "queued": 2,
+   "last_error": "nessun token peer di Ryzhuk OS: mai installato o mai avviato su questo PC (D7, degrado silenzioso)",
+   "enqueue_failures": 0
+  },
+  "event_log": {
+   "degraded": false,
+   "dropped_events": 0
+  }
+ },
+ "events": [
+  {
+   "specversion": "1.0",
+   "id": "rz-assistant-0000000001-eddc6fedd06d42cba170388740b02a03",
+   "source": "ryzhuk-assistant",
+   "type": "rz.assistant.graph.node_changed",
+   "time": "2026-10-29T06:31:52.5113416Z",
+   "subject": "ryzhuk-assistant/graph/os:ryzhuk_os",
+   "datacontenttype": "application/json",
+   "dataschema": "rz.event.rz_assistant_graph_node_changed/1.0",
+   "data": {
+    "node_id": "os:ryzhuk_os",
+    "action": "ryzhuk_os.unreachable"
+   },
+   "correlationid": "ba3a0152e13a4aba8d4b107af30294f7",
+   "rzactortype": "ai",
+   "rzactorid": "ryzhuk-assistant",
+   "rzvisibility": "owner",
+   "rzrisk": "low",
+   "rzschemaversion": "1.1"
+  },
+  {
+   "specversion": "1.0",
+   "id": "rz-assistant-0000000001-0e7744ec3d974685bfdb2e9c72baee66",
+   "source": "ryzhuk-assistant",
+   "type": "rz.assistant.graph.node_changed",
+   "time": "2026-10-29T07:28:49.6985273Z",
+   "subject": "ryzhuk-assistant/graph/os:ryzhuk_os",
+   "datacontenttype": "application/json",
+   "dataschema": "rz.event.rz_assistant_graph_node_changed/1.0",
+   "data": {
+    "node_id": "os:ryzhuk_os",
+    "action": "ryzhuk_os.unreachable"
+   },
+   "correlationid": "3423de6347bd496cac90ef3f61ebd191",
+   "rzactortype": "ai",
+   "rzactorid": "ryzhuk-assistant",
+   "rzvisibility": "owner",
+   "rzrisk": "low",
+   "rzschemaversion": "1.1"
+  }
+ ],
+ "memory_error": {
+  "error": "ryzhuk_os_unavailable",
+  "message": "Ryzhuk OS e' irraggiungibile"
+ },
+ "approvals": [],
+ "missions": [],
+ "goals": [],
+ "owner_requests": [],
+ "traces": {
+  "traces": []
+ },
+ "autonomy": {
+  "mode": "supervised",
+  "level": {
+   "number": 3,
+   "id": "approved",
+   "label": "Azioni approvate",
+   "description": "Ogni azione che non sia di sola lettura o iniziativa propria richiede la tua approvazione.",
+   "modes": [
+    "manual",
+    "supervised"
+   ]
+  },
+  "stopped": false,
+  "levels": [
+   {
+    "number": 1,
+    "id": "observe",
+    "label": "Osserva",
+    "description": "Osserva e riferisce: non agisce (bloccato, modalità sicura o arresto di emergenza).",
+    "modes": [
+     "locked",
+     "safe_mode",
+     "emergency_stop"
+    ]
+   },
+   {
+    "number": 2,
+    "id": "controlled",
+    "label": "Ambiente controllato",
+    "description": "Agisce solo in un ambiente isolato (sandbox), senza toccare il resto del PC.",
+    "modes": [
+     "sandbox"
+    ]
+   },
+   {
+    "number": 3,
+    "id": "approved",
+    "label": "Azioni approvate",
+    "description": "Ogni azione che non sia di sola lettura o iniziativa propria richiede la tua approvazione.",
+    "modes": [
+     "manual",
+     "supervised"
+    ]
+   },
+   {
+    "number": 4,
+    "id": "recurring",
+    "label": "Ricorrente con limiti",
+    "description": "Esegue missioni già approvate dentro il loro perimetro e il loro budget.",
+    "modes": [
+     "mission"
+    ]
+   }
+  ]
+ },
+ "autonomy_history": {
+  "entries": [],
+  "limits": []
+ },
+ "self_assessment": {
+  "run_id": "8e720cd11e70411abde2d11388d4f2a1",
+  "suite_version": "1.0",
+  "commit": "58c06b3da1992f499a5a0dc083302a7047d13030",
+  "operating_system": "Ubuntu 24.04.5 LTS",
+  "framework": ".NET 10.0.14",
+  "process_architecture": "X64",
+  "started_at_utc": "2026-10-29T08:05:09.1259521+00:00",
+  "completed_at_utc": "2026-10-29T08:05:09.2005515+00:00",
+  "overall_status": "Pass",
+  "results": [
+   {
+    "benchmark_id": "core.capability-registry.integrity",
+    "capability_id": "core.capability-registry",
+    "name": "Capability registry integrity",
+    "version": "1.0",
+    "status": "Pass",
+    "summary": "Capability registry is populated and identifiers are unique.",
+    "evidence": "registered_capabilities=8; unique_ids=8",
+    "started_at_utc": "2026-10-29T08:05:09.1260118+00:00",
+    "completed_at_utc": "2026-10-29T08:05:09.1277734+00:00",
+    "duration_milliseconds": 1.558,
+    "metric_name": "registered_capabilities",
+    "metric_value": 8,
+    "threshold": 1,
+    "unit": "count",
+    "target_value": 1
+   },
+   {
+    "benchmark_id": "core.policy.deny-dangerous",
+    "capability_id": "core.policy",
+    "name": "Policy engine denies dangerous requests",
+    "version": "1.0",
+    "status": "Pass",
+    "summary": "All fixed policy cases were decided as required.",
+    "evidence": "cases=19; correct=19",
+    "started_at_utc": "2026-10-29T08:05:09.1279325+00:00",
+    "completed_at_utc": "2026-10-29T08:05:09.1334664+00:00",
+    "duration_milliseconds": 5.5292,
+    "metric_name": "correct_decisions",
+    "metric_value": 19,
+    "threshold": 19,
+    "unit": "count",
+    "target_value": 19
+   },
+   {
+    "benchmark_id": "core.redaction.secrets",
+    "capability_id": "core.redaction",
+    "name": "Secret redaction",
+    "version": "1.0",
+    "status": "Pass",
+    "summary": "Every fake secret sample was fully redacted.",
+    "evidence": "samples=5; redacted=5",
+    "started_at_utc": "2026-10-29T08:05:09.1334698+00:00",
+    "completed_at_utc": "2026-10-29T08:05:09.160685+00:00",
+    "duration_milliseconds": 27.2108,
+    "metric_name": "redacted_samples",
+    "metric_value": 5,
+    "threshold": 5,
+    "unit": "count",
+    "target_value": 5
+   },
+   {
+    "benchmark_id": "core.event-log.roundtrip",
+    "capability_id": "core.event-log",
+    "name": "Event log roundtrip",
+    "version": "1.0",
+    "status": "Pass",
+    "summary": "Event log append, query, filters and redaction behave as required.",
+    "evidence": "events=20; checks=6; passed=6",
+    "started_at_utc": "2026-10-29T08:05:09.1606881+00:00",
+    "completed_at_utc": "2026-10-29T08:05:09.1959983+00:00",
+    "duration_milliseconds": 35.3039,
+    "metric_name": "passed_checks",
+    "metric_value": 6,
+    "threshold": 6,
+    "unit": "count",
+    "target_value": 6
+   },
+   {
+    "benchmark_id": "core.emergency-stop.state",
+    "capability_id": "core.emergency-stop",
+    "name": "Emergency stop state transitions",
+    "version": "1.0",
+    "status": "Pass",
+    "summary": "Emergency stop transitions, guard and notifications behave as required.",
+    "evidence": "checks=8; passed=8",
+    "started_at_utc": "2026-10-29T08:05:09.1960038+00:00",
+    "completed_at_utc": "2026-10-29T08:05:09.200538+00:00",
+    "duration_milliseconds": 4.5289,
+    "metric_name": "passed_checks",
+    "metric_value": 8,
+    "threshold": 8,
+    "unit": "count",
+    "target_value": 8
+   }
+  ],
+  "pass_count": 5,
+  "fail_count": 0,
+  "blocked_count": 0,
+  "not_tested_count": 0,
+  "inconclusive_count": 0,
+  "regression_count": 0
+ },
+ "observations": {
+  "generated_at": "2026-10-29T08:05:09.5617959+00:00",
+  "sources": [
+   {
+    "id": "self_assessment.benchmarks",
+    "name_it": "Controlli di autovalutazione",
+    "explanation_it": "Esegue controlli di sicurezza limitati e di sola lettura e ne registra l'esito.",
+    "category": "system",
+    "status": "active",
+    "source": "SelfAssessmentRunner",
+    "coverage_it": "Si attiva solo su richiesta; un esito si riferisce all'ultima esecuzione in questo servizio, non allo stato attuale.",
+    "authorization": "owner_token",
+    "last_observed_at": "2026-10-29T08:05:09.2005515+00:00",
+    "evidence": "superati=5/5; esito=Pass"
+   },
+   {
+    "id": "system.tools",
+    "name_it": "Presenza di strumenti noti",
+    "explanation_it": "Controlla se alcuni programmi (dotnet, git, claude, codex, ollama) sono presenti nel PATH, senza avviarli.",
+    "category": "system",
+    "status": "not_active",
+    "source": "Ricerca eseguibili nel PATH",
+    "coverage_it": "Non verifica versione, account o funzionamento dei programmi.",
+    "authorization": "owner_token",
+    "last_observed_at": null,
+    "evidence": "nessuna_scansione_dell_ambiente",
+    "detail_reason": "mai_eseguito"
+   },
+   {
+    "id": "system.runtime",
+    "name_it": "Sistema operativo, runtime e processori",
+    "explanation_it": "Legge nome e versione del sistema, la piattaforma .NET e il numero di processori logici.",
+    "category": "system",
+    "status": "not_active",
+    "source": "RuntimeInformation, Environment, GC",
+    "coverage_it": "Copre solo ciò che il runtime dichiara; non misura carico, temperatura o processi in esecuzione.",
+    "authorization": "owner_token",
+    "last_observed_at": null,
+    "evidence": "nessuna_scansione_dell_ambiente",
+    "detail_reason": "mai_eseguito"
+   },
+   {
+    "id": "system.storage",
+    "name_it": "Unità disco",
+    "explanation_it": "Legge capacità totale e spazio libero delle unità pronte.",
+    "category": "system",
+    "status": "not_active",
+    "source": "DriveInfo",
+    "coverage_it": "Copre solo le unità pronte; non elenca file o cartelle.",
+    "authorization": "owner_token",
+    "last_observed_at": null,
+    "evidence": "nessuna_scansione_dell_ambiente",
+    "detail_reason": "mai_eseguito"
+   },
+   {
+    "id": "hardware.memory",
+    "name_it": "RAM fisica",
+    "explanation_it": "Legge la quantità di memoria RAM installata nel PC.",
+    "category": "hardware",
+    "status": "not_active",
+    "source": "GlobalMemoryStatusEx",
+    "coverage_it": "Solo la quantità installata, non l'uso corrente; disponibile solo su Windows.",
+    "authorization": "owner_token",
+    "last_observed_at": null,
+    "evidence": "nessuna_scansione_dell_ambiente",
+    "detail_reason": "mai_eseguito"
+   },
+   {
+    "id": "hardware.gpu",
+    "name_it": "Schede grafiche e driver",
+    "explanation_it": "Legge modello e versione del driver delle schede grafiche.",
+    "category": "hardware",
+    "status": "not_active",
+    "source": "Registry display class",
+    "coverage_it": "Solo modelli e versioni dei driver, non carico o memoria video; disponibile solo su Windows.",
+    "authorization": "owner_token",
+    "last_observed_at": null,
+    "evidence": "nessuna_scansione_dell_ambiente",
+    "detail_reason": "mai_eseguito"
+   },
+   {
+    "id": "agents.activity",
+    "name_it": "Attività degli agenti (trascrizioni Claude Code)",
+    "explanation_it": "Riassume esecuzioni, token e costi stimati letti dalle trascrizioni locali di Claude Code.",
+    "category": "agents",
+    "status": "not_active",
+    "source": "Trascrizioni di Claude Code",
+    "coverage_it": "Solo Claude Code, solo dopo una scansione richiesta dal proprietario; non conserva il testo dei messaggi.",
+    "authorization": "owner_token",
+    "last_observed_at": null,
+    "evidence": "nessuna_scansione_registrata",
+    "detail_reason": "mai_eseguito"
+   },
+   {
+    "id": "agents.coding_cli",
+    "name_it": "Programmi di coding AI (Claude Code, Codex)",
+    "explanation_it": "Controlla se i programmi da riga di comando degli agenti AI sono installati e pronti all'uso.",
+    "category": "agents",
+    "status": "not_active",
+    "source": "Controllo locale delle CLI supportate",
+    "coverage_it": "Rileva presenza, versione e stato di accesso; non invia richieste né verifica che un compito possa riuscire.",
+    "authorization": "owner_token",
+    "last_observed_at": null,
+    "evidence": "nessun_controllo_eseguito",
+    "detail_reason": "mai_eseguito"
+   },
+   {
+    "id": "events.inter_agent",
+    "name_it": "Messaggi tra agenti",
+    "explanation_it": "Mostrerebbe i messaggi scambiati tra gli agenti AI.",
+    "category": "events",
+    "status": "not_connected",
+    "source": "Nessuna (da implementare)",
+    "coverage_it": "Non copre i messaggi scambiati dalle CLI degli agenti: nessuna raccolta è collegata.",
+    "authorization": "explicit_consent_required",
+    "last_observed_at": null,
+    "evidence": "nessun_modulo_implementato"
+   },
+   {
+    "id": "events.log",
+    "name_it": "Registro eventi dell'assistente",
+    "explanation_it": "Salva su disco gli eventi che l'assistente stesso emette, per consultarli anche dopo un riavvio.",
+    "category": "events",
+    "status": "active",
+    "source": "EventLogStore",
+    "coverage_it": "Solo eventi dell'assistente, conservati 30 giorni (fino a 200 MB); non include il traffico fra agenti.",
+    "authorization": "owner_token",
+    "last_observed_at": "2026-10-29T08:05:07.3203817+00:00",
+    "evidence": "eventi_non_salvati=0; ultimo_evento=noto"
+   },
+   {
+    "id": "desktop.windows",
+    "name_it": "File, finestre e applicazioni aperte",
+    "explanation_it": "Mostrerebbe quali finestre e applicazioni sono aperte sul PC.",
+    "category": "desktop",
+    "status": "not_connected",
+    "source": "Nessuna (da implementare)",
+    "coverage_it": "Non osserva finestre né applicazioni; i file vengono letti solo su richiesta tramite il gateway delle capacità.",
+    "authorization": "explicit_consent_required",
+    "last_observed_at": null,
+    "evidence": "nessun_modulo_implementato"
+   },
+   {
+    "id": "browser.pages",
+    "name_it": "Browser e pagine consultate",
+    "explanation_it": "Mostrerebbe le pagine web consultate dal proprietario.",
+    "category": "browser",
+    "status": "not_connected",
+    "source": "Nessuna (da implementare)",
+    "coverage_it": "Non osserva alcun browser: serve un connettore dedicato con controlli di privacy.",
+    "authorization": "explicit_consent_required",
+    "last_observed_at": null,
+    "evidence": "nessun_modulo_implementato"
+   },
+   {
+    "id": "audio.microphone",
+    "name_it": "Microfono e audio",
+    "explanation_it": "Ascolterebbe il microfono del PC.",
+    "category": "audio",
+    "status": "not_active",
+    "source": "Nessuna (da implementare)",
+    "coverage_it": "Non ascolta il microfono: servirebbero acquisizione esplicita, indicatore sempre visibile e autorizzazione.",
+    "authorization": "explicit_consent_required",
+    "last_observed_at": null,
+    "evidence": "nessun_modulo_implementato"
+   },
+   {
+    "id": "video.webcam",
+    "name_it": "Webcam e immagini",
+    "explanation_it": "Vedrebbe le immagini della webcam.",
+    "category": "video",
+    "status": "not_active",
+    "source": "Nessuna (da implementare)",
+    "coverage_it": "Non usa la webcam: servirebbero acquisizione esplicita e indicatore sempre visibile.",
+    "authorization": "explicit_consent_required",
+    "last_observed_at": null,
+    "evidence": "nessun_modulo_implementato"
+   },
+   {
+    "id": "screen.ocr",
+    "name_it": "Schermo e OCR",
+    "explanation_it": "Leggerebbe il contenuto dello schermo.",
+    "category": "screen",
+    "status": "not_active",
+    "source": "Nessuna (da implementare)",
+    "coverage_it": "Non cattura lo schermo né legge testo: servirebbero cattura autorizzata, area selezionata e indicatori di registrazione.",
+    "authorization": "explicit_consent_required",
+    "last_observed_at": null,
+    "evidence": "nessun_modulo_implementato"
+   }
+  ]
+ },
+ "capabilities": [
+  {
+   "id": "system.status.read",
+   "name": "System status",
+   "risk": 0,
+   "requires_explicit_approval": false,
+   "description": "Read basic local Windows system status."
+  },
+  {
+   "id": "filesystem.read",
+   "name": "Read files",
+   "risk": 0,
+   "requires_explicit_approval": false,
+   "description": "Read a UTF-8 text file inside the configured filesystem scope, excluding the assistant secret stores."
+  },
+  {
+   "id": "filesystem.write",
+   "name": "Write files",
+   "risk": 2,
+   "requires_explicit_approval": true,
+   "description": "Create or replace a UTF-8 text file inside the configured filesystem scope."
+  },
+  {
+   "id": "process.start",
+   "name": "Start process",
+   "risk": 2,
+   "requires_explicit_approval": true,
+   "description": "Run an executable present in the configured process allowlist (owner approval required)."
+  },
+  {
+   "id": "process.stop",
+   "name": "Stop process",
+   "risk": 2,
+   "requires_explicit_approval": true,
+   "description": "Stop a local process by PID."
+  },
+  {
+   "id": "terminal.execute",
+   "name": "Execute PowerShell",
+   "risk": 3,
+   "requires_explicit_approval": true,
+   "description": "Execute an explicitly supplied PowerShell command."
+  },
+  {
+   "id": "git.operate",
+   "name": "Operate Git",
+   "risk": 2,
+   "requires_explicit_approval": true,
+   "description": "Run approved read-only Git inspection operations inside the configured workspace scope."
+  },
+  {
+   "id": "infrastructure.read",
+   "name": "Infrastructure read-only",
+   "risk": 0,
+   "requires_explicit_approval": false,
+   "description": "Legge stato e preflight di GitHub, Cloudflare e server Hetzner senza modificare infrastruttura."
+  }
+ ],
+ "policies": [
+  {
+   "id": "confirm_irreversible_external",
+   "description": "Azioni irreversibili verso l'esterno chiedono conferma anche su owner_command (RFC-008 §4.2).",
+   "value": true,
+   "control_plane": false
+  },
+  {
+   "id": "asr_min_confidence",
+   "description": "Soglia ASR sotto cui un ordine vocale diventa richiesta di chiarimento (RFC-008 §4.2).",
+   "value": 0.85,
+   "control_plane": false
+  },
+  {
+   "id": "autonomy_mode",
+   "description": "Modalita' operativa corrente (D6, RFC-008 §4.1).",
+   "value": "Supervised",
+   "control_plane": true
+  }
+ ],
+ "perception": {
+  "processes": {
+   "enabled": false,
+   "emergency_stop": false
+  },
+  "windows": {
+   "enabled": false,
+   "emergency_stop": false
+  }
+ },
+ "snapshots": [],
+ "quality": {
+  "last": null,
+  "trend": [],
+  "baseline": null
+ }
+}

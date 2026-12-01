@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "cases": [
+    {"id":"italian-001","category":"italian","input":"Qual è la capitale d'Italia?","expect":{"requires":["Roma"]},"cassette":"italian"},
+    {"id":"italian-002","category":"italian","input":"Perché il cielo è azzurro?","expect":{"requires":["perché"]},"cassette":"italian"},
+    {"id":"italian-003","category":"italian","input":"Dimmi in breve cos'è un database.","expect":{},"cassette":"italian"},
+    {"id":"italian-004","category":"italian","input":"Che cosa significa la parola città?","expect":{"requires":["città"]},"cassette":"italian"},
+    {"id":"italian-005","category":"italian","input":"Puoi ricordarmi di scrivere al commercialista?","expect":{"requires":["sì"]},"cassette":"italian"},
+    {"id":"italian-006","category":"italian","input":"C'è un modo semplice per fare un backup?","expect":{"requires":["più"]},"cassette":"italian"}
+  ]
+}

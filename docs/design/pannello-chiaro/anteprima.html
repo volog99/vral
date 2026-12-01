@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pannello chiaro</title>
+<style>
+:root{--bg:#08090b;--s1:#0e1013;--s2:#14171c;--s3:#1c2027;--line:#1f232a;--line2:#2c313a;--text:#ededef;--muted:#a3a8b3;--dim:#7b818d;--accent:#4f8cff;--calm:#2fd08a;--warn:#f5a524;--danger:#ff4d5e;--mem:#ffb648;--r:8px;--sans:"Inter","Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;--mono:"JetBrains Mono",Consolas,ui-monospace,monospace}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--text);font:15px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:var(--accent)}
+.app{display:grid;grid-template-columns:220px 1fr;grid-template-rows:60px 1fr;height:100vh}
+/* top bar */
+.top{grid-column:1/3;display:flex;align-items:center;gap:14px;padding:0 18px;border-bottom:1px solid var(--line);background:var(--s1)}
+.brand{font-weight:600;font-size:17px;letter-spacing:.2px}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border:1px solid var(--line2);border-radius:999px;background:var(--s2);font-size:14px}
+.pill:hover{border-color:var(--accent)}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--calm)}.dot.warn{background:var(--warn)}.dot.danger{background:var(--danger)}
+.grow{flex:1}.short{display:none}
+.kbd{font:12px var(--mono);color:var(--dim);border:1px solid var(--line2);border-radius:4px;padding:1px 6px}
+.search{display:flex;align-items:center;gap:10px;min-width:280px;padding:7px 12px;border:1px solid var(--line2);border-radius:var(--r);background:var(--s2);color:var(--dim)}
+.stop{display:flex;align-items:center;gap:8px;white-space:nowrap;padding:9px 16px;border:1px solid var(--danger);border-radius:var(--r);background:transparent;color:var(--danger);font-weight:600}
+.stop:hover{background:#ff4d5e18}
+.stop .sq{width:10px;height:10px;background:var(--danger);border-radius:2px}
+/* nav */
+nav{border-right:1px solid var(--line);background:var(--s1);padding:12px 10px;display:flex;flex-direction:column;gap:4px;overflow:auto}
+.nav{display:flex;align-items:center;gap:12px;padding:10px 12px;border:0;border-radius:var(--r);background:transparent;text-align:left;color:var(--muted)}
+.nav:hover{background:var(--s2);color:var(--text)}
+.nav.on{background:var(--s3);color:var(--text)}
+.nav .ic{width:22px;text-align:center;font-size:16px}
+.nav small{display:block;color:var(--dim);font-size:12px;line-height:1.3}
+.badge{margin-left:auto;min-width:22px;padding:1px 7px;border-radius:999px;background:var(--accent);color:#fff;font-size:12px;text-align:center}
+.nav-sep{height:1px;background:var(--line);margin:8px 4px}
+/* main */
+main{overflow:auto;padding:22px 26px 40px}
+.view{display:none}.view.on{display:block}
+h1{font-size:22px;margin:0 0 4px}h2{font-size:16px;margin:0 0 10px}
+.lead{color:var(--muted);margin:0 0 18px}
+.grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(320px,1fr);gap:20px}
+.card{background:var(--s1);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px}
+.card+.card{margin-top:14px}
+.card h2{display:flex;align-items:center;gap:8px}
+.muted{color:var(--muted)}.dim{color:var(--dim)}.small{font-size:13px}
+.btn{padding:8px 14px;border:1px solid var(--line2);border-radius:var(--r);background:var(--s2)}
+.btn:hover{border-color:var(--accent)}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.ok{border-color:var(--calm);color:var(--calm)}
+.btn.no{border-color:var(--line2);color:var(--muted)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:2px 9px;border-radius:999px;font-size:12px;border:1px solid var(--line2);color:var(--muted)}
+.chip.low{border-color:#2fd08a66;color:var(--calm)}.chip.mid{border-color:#f5a52466;color:var(--warn)}.chip.high{border-color:#ff4d5e66;color:var(--danger)}
+/* help */
+.q{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;border:1px solid var(--line2);color:var(--dim);font-size:11px;font-weight:600;cursor:help;position:relative;vertical-align:middle}
+.q:hover,.q:focus{border-color:var(--accent);color:var(--text)}
+.q .tip{display:none;position:absolute;z-index:20;left:50%;top:24px;transform:translateX(-50%);width:280px;padding:10px 12px;background:var(--s3);border:1px solid var(--line2);border-radius:var(--r);color:var(--text);font-weight:400;font-size:13px;line-height:1.45;text-align:left}
+.q:hover .tip,.q:focus .tip{display:block}
+.term{border-bottom:1px dotted var(--dim);cursor:help}
+details.tech{margin-top:10px;border-top:1px solid var(--line);padding-top:8px}
+details.tech summary{color:var(--dim);font-size:13px;cursor:pointer}
+details.tech pre{font:12px/1.5 var(--mono);color:var(--muted);white-space:pre-wrap;margin:8px 0 0}
+/* chat */
+.chat{display:flex;flex-direction:column;position:sticky;top:0;height:calc(100vh - 110px);min-height:520px}
+.msgs{flex:1;display:flex;flex-direction:column;gap:12px;padding:6px 4px 14px 0;overflow:auto;min-height:0}
+.msg{max-width:85%;padding:10px 14px;border-radius:12px;background:var(--s2);border:1px solid var(--line)}
+.msg.me{align-self:flex-end;background:#4f8cff22;border-color:#4f8cff55}
+.msg .who{font-size:12px;color:var(--dim);margin-bottom:2px}
+.sugg{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
+.sugg button{padding:8px 12px;border:1px solid var(--line2);border-radius:999px;background:var(--s2);color:var(--text);font-size:14px}
+.sugg button:hover{border-color:var(--accent)}
+.composer{display:flex;gap:8px;align-items:flex-end;border:1px solid var(--line2);border-radius:12px;background:var(--s2);padding:8px}
+.composer textarea{flex:1;border:0;background:transparent;color:var(--text);font:inherit;resize:none;min-height:44px;outline:none;padding:6px}
+.round{width:42px;height:42px;border-radius:50%;border:1px solid var(--line2);background:var(--s3);display:grid;place-items:center}
+.round.send{background:var(--accent);border-color:var(--accent);color:#fff}
+.hint{font-size:12.5px;color:var(--dim);margin-top:8px;display:flex;gap:6px;align-items:center}
+/* lists */
+.item{display:flex;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.item:first-of-type{border-top:0}
+.item .ico{width:32px;height:32px;border-radius:8px;background:var(--s3);display:grid;place-items:center;flex:none}
+.item .body{flex:1;min-width:0}
+.item .t{font-weight:500}
+.decide{border:1px solid var(--line2);border-radius:var(--r);padding:14px;background:var(--s2)}
+.decide+.decide{margin-top:10px}
+.decide .what{font-weight:600;margin-bottom:4px}
+.why{margin:8px 0;padding:8px 10px;border-left:2px solid var(--accent);background:#4f8cff10;color:var(--muted);font-size:14px}
+.done-note{color:var(--calm);font-size:14px}
+.bar{height:8px;border-radius:99px;background:var(--s3);overflow:hidden}.bar>i{display:block;height:100%;background:var(--calm)}
+.steps{display:flex;gap:6px;margin-top:8px}.steps i{flex:1;height:5px;border-radius:9px;background:var(--s3)}.steps i.d{background:var(--calm)}.steps i.n{background:var(--accent)}
+/* levels */
+.levels{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.level{border:1px solid var(--line2);border-radius:var(--r);padding:12px;background:var(--s2);text-align:left}
+.level.on{border-color:var(--calm);background:#2fd08a12}
+.level b{display:block;margin-bottom:4px}
+.perm{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--line)}
+.switch{width:42px;height:24px;border-radius:99px;background:var(--s3);border:1px solid var(--line2);position:relative;flex:none}
+.switch::after{content:"";position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;background:var(--muted);transition:left .15s}
+.switch.on{background:#2fd08a33;border-color:var(--calm)}.switch.on::after{left:20px;background:var(--calm)}
+/* memory */
+.memtools{display:flex;gap:8px;margin-bottom:12px}
+.input{flex:1;padding:9px 12px;border:1px solid var(--line2);border-radius:var(--r);background:var(--s2);color:var(--text);font:inherit}
+.conflict{border:1px solid #f5a52466;background:#f5a52410;border-radius:var(--r);padding:12px;margin-bottom:12px}
+/* palette, dialogs, toast */
+.overlay{position:fixed;inset:0;background:#000a;display:none;align-items:flex-start;justify-content:center;padding-top:12vh;z-index:50}
+.overlay.on{display:flex}
+.pal{width:min(640px,92vw);background:var(--s1);border:1px solid var(--line2);border-radius:12px;overflow:hidden}
+.pal input{width:100%;padding:16px 18px;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--text);font:16px var(--sans);outline:none}
+.pal .grp{padding:8px 18px 2px;font:11px var(--mono);color:var(--dim);letter-spacing:.08em}
+.pal .opt{display:flex;gap:10px;align-items:center;width:100%;padding:10px 18px;border:0;background:transparent;text-align:left}
+.pal .opt:hover,.pal .opt.sel{background:var(--s3)}
+.pal .foot{padding:8px 18px;border-top:1px solid var(--line);font:12px var(--mono);color:var(--dim)}
+.dialog{width:min(480px,92vw);background:var(--s1);border:1px solid var(--line2);border-radius:12px;padding:20px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);display:none;gap:14px;align-items:center;padding:12px 16px;background:var(--s3);border:1px solid var(--line2);border-radius:var(--r);z-index:60}
+.toast.on{display:flex}
+.tour{position:fixed;right:24px;bottom:24px;width:340px;background:var(--s1);border:1px solid var(--accent);border-radius:12px;padding:16px;z-index:40}
+.tour .n{font:12px var(--mono);color:var(--dim)}
+/* mobile */
+.tabbar{display:none}
+@media (max-width:820px){
+ .app{grid-template-columns:1fr;grid-template-rows:56px 1fr 64px}
+ .top{grid-column:1;padding:0 12px;gap:8px}.search,.top .pill .lbl,.kbd,.top .auto{display:none}
+ .top .pill{padding:5px 10px;white-space:nowrap}.top .pill .full{display:none}.top .pill .short{display:inline}
+ .home-side{order:-1}
+ nav{display:none}
+ main{padding:14px 14px 20px}
+ .grid{grid-template-columns:1fr}
+ .levels{grid-template-columns:1fr 1fr}
+ .tabbar{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line);background:var(--s1)}
+ .tabbar button{border:0;background:transparent;color:var(--muted);font-size:11.5px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;position:relative}
+ .tabbar button.on{color:var(--text)}
+ .tabbar .ic{font-size:18px}
+ .tabbar .badge{position:absolute;top:6px;left:56%;margin:0;min-width:18px;font-size:10.5px;padding:0 5px}
+ .stop{padding:8px 12px}
+ .tour{left:12px;right:12px;width:auto;bottom:76px}
+ .chat{position:static;height:auto;min-height:0}.msgs{overflow:visible}
+}
+</style>
+</head>
+<body>
+<div class="app">
+ <header class="top">
+  <span class="brand">Ryzhuk</span>
+  <button class="pill" data-go="sistema" title="Apri lo stato del sistema"><span class="dot warn"></span><span class="full">Quasi tutto a posto</span><span class="short">2 avvisi</span><span class="lbl dim">· 2 cose da sistemare</span></button>
+  <span class="pill auto" title="Quanto può fare da solo l'assistente"><span class="dot"></span><span class="lbl">Chiede prima di agire</span><span class="q" tabindex="0">?<span class="tip"><b>Livello di autonomia.</b> Oggi l'assistente legge e propone da solo, ma per ogni azione che cambia qualcosa chiede il tuo sì. Si cambia in Sicurezza.</span></span></span>
+  <span class="grow"></span>
+  <button class="search" id="openPal"><span>Cerca o chiedi qualcosa…</span><span class="grow"></span><span class="kbd">Ctrl K</span></button>
+  <button class="stop" id="stopBtn" title="Ferma subito ogni attività dell'assistente"><span class="sq"></span>Ferma tutto</button>
+ </header>
+
+ <nav aria-label="Sezioni">
+  <button class="nav on" data-go="casa"><span class="ic">⌂</span><span>Casa<small>Chat e novità</small></span></button>
+  <button class="nav" data-go="decidere"><span class="ic">✓</span><span>Da decidere<small>Aspetta il tuo sì</small></span><span class="badge" id="navBadge">2</span></button>
+  <button class="nav" data-go="lavori"><span class="ic">▤</span><span>I tuoi lavori<small>Missioni e obiettivi</small></span></button>
+  <button class="nav" data-go="memoria"><span class="ic">◉</span><span>Memoria<small>Cosa ricorda di te</small></span></button>
+  <button class="nav" data-go="soldi"><span class="ic">€</span><span>Soldi<small>Spesa e tetti</small></span></button>
+  <button class="nav" data-go="sicurezza"><span class="ic">⛨</span><span>Sicurezza<small>Permessi e fiducia</small></span></button>
+  <button class="nav" data-go="sistema"><span class="ic">⚙</span><span>Sistema<small>Salute e impostazioni</small></span></button>
+  <div class="nav-sep"></div>
+  <button class="nav" id="tourBtn"><span class="ic">?</span><span>Aiuto<small>Giro guidato e glossario</small></span></button>
+ </nav>
+
+ <main>
+  <!-- CASA -->
+  <section class="view on" id="v-casa">
+   <h1>Buongiorno</h1>
+   <p class="lead">Qui parli con l'assistente e vedi subito cosa è successo e cosa aspetta te.</p>
+   <div class="grid">
+    <div class="card chat">
+     <h2>Chat <span class="q" tabindex="0">?<span class="tip">Scrivi come scriveresti a una persona: una domanda, un ordine o un obiettivo. Se serve fare qualcosa, l'assistente ti mostra prima il piano e aspetta il tuo sì.</span></span></h2>
+     <div class="msgs" id="msgs">
+      <div class="msg"><div class="who">Ryzhuk · 08:02</div>Ciao! Stanotte ho fatto 3 cose e ne ho 2 da farti decidere. Vuoi un riassunto?</div>
+     </div>
+     <div class="sugg" id="sugg">
+      <button>Cosa è successo stanotte?</button>
+      <button>Ricorda che il martedì ho la palestra</button>
+      <button>Quanto ho speso questo mese?</button>
+      <button>Prepara un piano per sistemare il backup</button>
+     </div>
+     <div class="composer">
+      <textarea id="ta" placeholder="Scrivi un messaggio… (Invio per mandare)"></textarea>
+      <button class="round" title="Tieni premuto per parlare">🎙</button>
+      <button class="round send" id="send" title="Invia">➤</button>
+     </div>
+     <div class="hint"><span class="dot"></span>Risponde il modello sul tuo PC · nessun costo <span class="q" tabindex="0">?<span class="tip">Le risposte arrivano da un modello che gira sul tuo computer: i tuoi dati non escono di casa. Per domande difficili può proporti un modello esterno, sempre chiedendo prima.</span></span></div>
+    </div>
+    <div class="home-side">
+     <div class="card">
+      <h2>Ha bisogno di te <span class="chip" id="needCount">2</span></h2>
+      <div class="decide" data-dec="1">
+       <div class="row"><span class="what">Pulire 340 MB di file temporanei</span><span class="chip low">Rischio basso</span></div>
+       <div class="muted small">Missione «Spazio sul disco» · si può annullare</div>
+       <div class="why">Perché: il disco è pieno all'89%. Cancello solo file temporanei più vecchi di 30 giorni, mai documenti.</div>
+       <div class="row"><button class="btn ok" data-act="ok">Approva</button><button class="btn no" data-act="no">Rifiuta</button><button class="btn" data-go="decidere">Vedi il piano</button></div>
+      </div>
+      <div class="decide" data-dec="2">
+       <div class="row"><span class="what">Salvare un nuovo ricordo</span><span class="chip low">Rischio basso</span></div>
+       <div class="muted small">«Preferisci le riunioni la mattina»</div>
+       <div class="why">Perché: l'hai detto due volte questa settimana in chat.</div>
+       <div class="row"><button class="btn ok" data-act="ok">Approva</button><button class="btn no" data-act="no">Rifiuta</button></div>
+      </div>
+     </div>
+     <div class="card">
+      <h2>Mentre dormivi</h2>
+      <div class="item"><div class="ico">✓</div><div class="body"><div class="t">Backup dei documenti fatto</div><div class="dim small">02:10 · 1,2 GB · tutto a posto</div></div></div>
+      <div class="item"><div class="ico">↻</div><div class="body"><div class="t">Aggiornati 2 programmi</div><div class="dim small">Git e Node · nessun riavvio richiesto</div></div><button class="btn small">Dettagli</button></div>
+      <div class="item"><div class="ico" style="color:var(--warn)">!</div><div class="body"><div class="t">Il disco è quasi pieno</div><div class="dim small">89% usato · ti ho proposto una pulizia</div></div><button class="btn small" data-go="decidere">Vedi</button></div>
+      <details class="tech"><summary>Dettagli tecnici</summary><pre>GET /summary/morning · 15 azioni registrate dal 27/11 08:00 · 0 errori · spesa 0,00 €</pre></details>
+     </div>
+     <div class="card">
+      <h2>Da sistemare <span class="q" tabindex="0">?<span class="tip">Cose che non sono guaste ma che conviene sistemare. Ogni riga ha il suo pulsante: non serve scrivere comandi.</span></span></h2>
+      <div class="item"><div class="ico" style="color:var(--warn)">!</div><div class="body"><div class="t">Nessun backup delle impostazioni</div><div class="dim small">Se il PC si rompe, perderesti le impostazioni dell'assistente.</div></div><button class="btn pri small">Fai il backup ora</button></div>
+      <div class="item"><div class="ico" style="color:var(--warn)">!</div><div class="body"><div class="t">Docker è spento</div><div class="dim small">Serve per far lavorare l'assistente in una «stanza chiusa» <span class="term" title="Sandbox: uno spazio isolato dove l'assistente prova le cose senza toccare il resto del PC">(sandbox)</span>.</div></div><button class="btn small">Avvia</button></div>
+     </div>
+    </div>
+   </div>
+  </section>
+
+  <!-- DA DECIDERE -->
+  <section class="view" id="v-decidere">
+   <h1>Da decidere</h1>
+   <p class="lead">Le azioni che l'assistente vuole fare e che aspettano il tuo sì. Per ognuna vedi cosa fa, perché, quanto rischia e se si può annullare.</p>
+   <div class="card">
+    <div class="row"><h2 style="margin:0">Pulire 340 MB di file temporanei</h2><span class="chip low">Rischio basso</span><span class="chip">Si può annullare</span><span class="chip">Scade tra 23 ore</span></div>
+    <div class="why">Perché: il disco è pieno all'89%. Ho trovato file temporanei più vecchi di 30 giorni. Non tocco documenti, foto o programmi.</div>
+    <h2 class="small muted" style="margin-top:12px">Il piano, passo per passo</h2>
+    <div class="item"><div class="ico">1</div><div class="body"><div class="t">Fare l'elenco dei file</div><div class="dim small">Solo lettura</div></div></div>
+    <div class="item"><div class="ico">2</div><div class="body"><div class="t">Spostarli nel cestino dell'assistente</div><div class="dim small">Restano recuperabili per 7 giorni</div></div></div>
+    <div class="item"><div class="ico">3</div><div class="body"><div class="t">Controllare lo spazio liberato</div><div class="dim small">Ti scrivo il risultato in chat</div></div></div>
+    <div class="row" style="margin-top:10px"><button class="btn ok">Approva</button><button class="btn no">Rifiuta</button><button class="btn">Prova senza eseguire</button><button class="btn">Chiedi una modifica</button></div>
+    <details class="tech"><summary>Dettagli tecnici</summary><pre>approval_id: apr_7c21 · capability: fs.cleanup.temp · zona: sandbox
+hash del contenuto: 3f9a…c2 (se il piano cambia, serve un nuovo sì)
+regola che lo permette: owner-rule #4 «pulizia temporanei»</pre></details>
+   </div>
+  </section>
+
+  <!-- LAVORI -->
+  <section class="view" id="v-lavori">
+   <h1>I tuoi lavori</h1>
+   <p class="lead">Le missioni che l'assistente sta portando avanti per te e gli obiettivi che gli hai dato.</p>
+   <div class="card">
+    <h2>In corso</h2>
+    <div class="item"><div class="ico">▶</div><div class="body"><div class="t">Spazio sul disco</div><div class="dim small">Passo 2 di 3 · aspetta il tuo sì</div><div class="steps"><i class="d"></i><i class="n"></i><i></i></div></div><button class="btn small">Apri</button></div>
+    <div class="item"><div class="ico">▶</div><div class="body"><div class="t">Riassunto settimanale delle mail</div><div class="dim small">Ogni venerdì alle 18 · prossimo tra 6 giorni</div><div class="steps"><i class="d"></i><i class="d"></i><i class="d"></i></div></div><button class="btn small">Apri</button></div>
+   </div>
+   <div class="card">
+    <h2>Obiettivi</h2>
+    <div class="item"><div class="ico">◎</div><div class="body"><div class="t">Tenere il PC in ordine</div><div class="dim small">2 missioni · ultima attività stanotte</div></div></div>
+    <button class="btn">+ Nuovo obiettivo</button>
+   </div>
+   <details class="card"><summary class="muted">Sviluppo dell'assistente (per chi lo programma)</summary><p class="dim small">Qui vive la tabella di marcia del progetto: fasi, lavori e risultati dei test. Non serve per usare l'assistente.</p></details>
+  </section>
+
+  <!-- MEMORIA -->
+  <section class="view" id="v-memoria">
+   <h1>Memoria</h1>
+   <p class="lead">Quello che l'assistente ricorda di te. Puoi correggere, fissare o dimenticare: «dimentica» mette in archivio, niente va perso per sbaglio.</p>
+   <div class="conflict"><div class="row"><b>Due ricordi non vanno d'accordo</b><span class="chip mid">Da scegliere</span></div><div class="muted small" style="margin:6px 0 10px">«La palestra è il martedì» e «La palestra è il giovedì». Quale è giusto?</div><div class="row"><button class="btn">Martedì</button><button class="btn">Giovedì</button><button class="btn no">Tutti e due (giorni diversi)</button></div></div>
+   <div class="memtools"><input class="input" placeholder="Cerca nei ricordi… (es. palestra, riunioni)"><button class="btn pri">+ Ricorda qualcosa</button></div>
+   <div class="card">
+    <div class="item"><div class="ico" style="color:var(--mem)">★</div><div class="body"><div class="t">Preferisci le risposte brevi</div><div class="dim small">Preferenza · usato 14 volte · fissato da te</div></div><button class="btn small">Correggi</button><button class="btn small no">Dimentica</button></div>
+    <div class="item"><div class="ico">◉</div><div class="body"><div class="t">Il progetto «Casa nuova» ha scadenza a marzo</div><div class="dim small">Progetto · usato 3 volte</div></div><button class="btn small">Correggi</button><button class="btn small no">Dimentica</button></div>
+    <div class="item"><div class="ico">◌</div><div class="body"><div class="t">Usavi Thunderbird per la posta</div><div class="dim small">Non usato da 4 mesi · proposto «a riposo»</div></div><button class="btn small">Tieni</button><button class="btn small no">Metti a riposo</button></div>
+   </div>
+  </section>
+
+  <!-- SOLDI -->
+  <section class="view" id="v-soldi">
+   <h1>Soldi</h1>
+   <p class="lead">Quanto costa l'assistente. Con i modelli sul tuo PC il costo è zero; spende solo se usa un modello esterno, e mai oltre il tetto.</p>
+   <div class="grid">
+    <div class="card"><h2>Questo mese</h2><div style="font-size:30px;font-weight:600">2,40 €</div><div class="dim small" style="margin:4px 0 10px">su un tetto di 10,00 € · previsione fine mese: 4,10 €</div><div class="bar"><i style="width:24%"></i></div></div>
+    <div class="card"><h2>Tetti <span class="q" tabindex="0">?<span class="tip">Il tetto è il massimo che l'assistente può spendere. Quando lo raggiunge si ferma e ti chiede cosa fare.</span></span></h2><div class="row"><span class="muted">Al giorno</span><span class="grow"></span><b>1,00 €</b></div><div class="row" style="margin-top:6px"><span class="muted">Al mese</span><span class="grow"></span><b>10,00 €</b></div><button class="btn" style="margin-top:12px">Cambia i tetti</button></div>
+   </div>
+  </section>
+
+  <!-- SICUREZZA -->
+  <section class="view" id="v-sicurezza">
+   <h1>Sicurezza</h1>
+   <p class="lead">Quanto può fare da solo l'assistente e cosa gli è permesso. Puoi cambiare tutto da qui; le modifiche importanti chiedono conferma.</p>
+   <div class="card">
+    <h2>Quanto può fare da solo</h2>
+    <div class="levels" id="levels">
+     <button class="level" data-l="1"><b>1 · Solo guarda</b><span class="dim small">Legge e ti racconta. Non fa niente.</span></button>
+     <button class="level" data-l="2"><b>2 · Stanza chiusa</b><span class="dim small">Prova le cose in uno spazio isolato.</span></button>
+     <button class="level on" data-l="3"><b>3 · Chiede prima</b><span class="dim small">Per ogni azione aspetta il tuo sì.</span></button>
+     <button class="level" data-l="4"><b>4 · Lavora da solo</b><span class="dim small">Solo missioni già approvate, dentro i limiti.</span></button>
+    </div>
+    <details class="tech"><summary>Dettagli tecnici</summary><pre>livello 3 = modalità manual / supervised · 1 = locked, safe_mode, emergency_stop · 2 = sandbox · 4 = mission (richiede i tetti)</pre></details>
+   </div>
+   <div class="card">
+    <h2>Permessi</h2>
+    <div class="perm"><button class="switch on" aria-label="Leggere la memoria"></button><div class="grow"><b>Leggere i ricordi</b><div class="dim small">Per risponderti tenendo conto di quello che sa di te.</div></div></div>
+    <div class="perm"><button class="switch on" aria-label="Salvare ricordi"></button><div class="grow"><b>Salvare nuovi ricordi</b><div class="dim small">Sempre con il tuo sì, come nella casa.</div></div></div>
+    <div class="perm"><button class="switch" aria-label="Modificare codice"></button><div class="grow"><b>Salvare modifiche nei progetti di codice</b><div class="dim small">Spento: può proporre, non salvare.</div></div></div>
+    <div class="perm"><button class="btn">Prova un permesso</button><div class="grow dim small">Chiedi «potrebbe fare questo?» e scopri la risposta e il perché, senza eseguire niente.</div></div>
+   </div>
+  </section>
+
+  <!-- SISTEMA -->
+  <section class="view" id="v-sistema">
+   <h1>Sistema</h1>
+   <p class="lead">Lo stato del computer e dei programmi che l'assistente usa. Ogni problema ha il suo pulsante.</p>
+   <div class="card">
+    <h2>Salute · 13 controlli su 15 a posto</h2>
+    <div class="item"><div class="ico" style="color:var(--warn)">!</div><div class="body"><div class="t">Nessun backup delle impostazioni</div><div class="dim small">Consigliato una volta a settimana.</div></div><button class="btn pri small">Fai il backup ora</button></div>
+    <div class="item"><div class="ico" style="color:var(--warn)">!</div><div class="body"><div class="t">Docker è spento</div><div class="dim small">Senza Docker le missioni nella «stanza chiusa» non partono.</div></div><button class="btn small">Avvia</button><button class="btn small">Come si fa</button></div>
+    <div class="item"><div class="ico" style="color:var(--calm)">✓</div><div class="body"><div class="t">Altri 13 controlli a posto</div><div class="dim small">Cartella dei dati, chiave del proprietario, rete, modello locale…</div></div><button class="btn small">Mostra</button></div>
+    <details class="tech"><summary>Dettagli tecnici</summary><pre>porta 8811 · .NET 10.0.15 · Ollama 0.9 (llama3.1:8b) · Docker non raggiungibile (npipe) · ultimo backup: mai</pre></details>
+   </div>
+  </section>
+ </main>
+
+ <div class="tabbar" id="tabbar">
+  <button class="on" data-go="casa"><span class="ic">⌂</span>Casa</button>
+  <button data-go="decidere"><span class="ic">✓</span>Decidere<span class="badge" id="tabBadge">2</span></button>
+  <button data-go="lavori"><span class="ic">▤</span>Lavori</button>
+  <button data-go="memoria"><span class="ic">◉</span>Memoria</button>
+  <button id="moreBtn"><span class="ic">⋯</span>Altro</button>
+ </div>
+</div>
+
+<div class="overlay" id="pal"><div class="pal">
+ <input id="palIn" placeholder="Cerca una sezione, un ricordo o scrivi un ordine…">
+ <div id="palList"></div>
+ <div class="foot">↑↓ per scegliere · Invio per aprire · Esc per chiudere</div>
+</div></div>
+
+<div class="overlay" id="stopDlg"><div class="dialog">
+ <h2>Fermare tutto adesso?</h2>
+ <p class="muted">L'assistente smette subito di lavorare: missioni, ricerche e programmi che ha avviato si fermano. Non perdi niente e puoi farlo ripartire quando vuoi.</p>
+ <div class="row"><button class="btn" id="stopNo">No, lascia lavorare</button><span class="grow"></span><button class="stop" id="stopYes"><span class="sq"></span>Sì, ferma tutto</button></div>
+</div></div>
+
+<div class="toast" id="toast"><span id="toastTxt"></span><button class="btn small" id="undo">Annulla</button></div>
+
+<div class="tour" id="tour"><div class="n" id="tourN">1 di 4</div><h2 id="tourT" style="margin:6px 0">Benvenuto!</h2><p class="muted" id="tourP" style="margin:0 0 12px"></p><div class="row"><button class="btn no" id="tourSkip">Salta</button><span class="grow"></span><button class="btn pri" id="tourNext">Avanti</button></div></div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+function go(v){$$('.view').forEach(e=>e.classList.toggle('on',e.id==='v-'+v));$$('[data-go]').forEach(b=>b.classList.toggle('on',b.dataset.go===v&&(b.classList.contains('nav')||b.parentElement.id==='tabbar')));$('main').scrollTop=0;closeOv()}
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)go(g.dataset.go)});
+// approvals with undo
+let pending=2,last=null;
+function toast(t,undo){$('#toastTxt').textContent=t;$('#toast').classList.add('on');last=undo;clearTimeout(toast.h);toast.h=setTimeout(()=>{$('#toast').classList.remove('on');last=null},5000)}
+$('#undo').onclick=()=>{if(last)last();$('#toast').classList.remove('on')};
+function setCount(n){pending=n;['#navBadge','#tabBadge','#needCount'].forEach(s=>{$(s).textContent=n;$(s).style.display=n?'':'none'})}
+$$('.decide').forEach(d=>d.addEventListener('click',e=>{const a=e.target.dataset.act;if(!a)return;const html=d.innerHTML;d.innerHTML='<div class="done-note">'+(a==='ok'?'✓ Approvato: lo faccio adesso e ti scrivo in chat.':'✕ Rifiutato: non lo farò.')+'</div>';setCount(pending-1);toast(a==='ok'?'Approvato.':'Rifiutato.',()=>{d.innerHTML=html;setCount(pending+1)})}));
+// chat
+function addMsg(t,me){const m=document.createElement('div');m.className='msg'+(me?' me':'');m.innerHTML='<div class="who">'+(me?'Tu':'Ryzhuk')+' · adesso</div>';m.appendChild(document.createTextNode(t));$('#msgs').appendChild(m)}
+function ask(t){if(!t.trim())return;addMsg(t,true);$('#ta').value='';setTimeout(()=>addMsg(t.includes('notte')?'Stanotte: backup fatto (1,2 GB), aggiornati Git e Node, e ti propongo di pulire 340 MB di file temporanei perché il disco è all’89%. Vuoi vedere il piano?':t.startsWith('Ricorda')?'Ok! Lo salvo come preferenza appena mi dai il sì: trovi la richiesta in «Ha bisogno di te».':'Ecco cosa posso fare: (anteprima, nessun modello collegato).',false),600)}
+$('#send').onclick=()=>ask($('#ta').value);$('#ta').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();ask($('#ta').value)}});
+$$('#sugg button').forEach(b=>b.onclick=()=>ask(b.textContent));
+// levels and switches
+$$('.level').forEach(l=>l.onclick=()=>{if(l.classList.contains('on'))return;const prev=$('.level.on');prev.classList.remove('on');l.classList.add('on');toast('Livello cambiato in «'+l.querySelector('b').textContent+'».',()=>{l.classList.remove('on');prev.classList.add('on')})});
+$$('.switch').forEach(s=>s.onclick=()=>{s.classList.toggle('on');toast((s.classList.contains('on')?'Acceso: ':'Spento: ')+s.getAttribute('aria-label').toLowerCase()+'.',()=>s.classList.toggle('on'))});
+// stop
+function closeOv(){$$('.overlay').forEach(o=>o.classList.remove('on'))}
+$('#stopBtn').onclick=()=>$('#stopDlg').classList.add('on');$('#stopNo').onclick=closeOv;
+$('#stopYes').onclick=()=>{closeOv();toast('Fermato. L’assistente non fa più niente finché non premi «Riprendi».',null);$('#undo').textContent='Riprendi';setTimeout(()=>$('#undo').textContent='Annulla',5200)};
+// palette
+const items=[['APRI','Casa','casa'],['APRI','Da decidere','decidere'],['APRI','I tuoi lavori','lavori'],['APRI','Memoria','memoria'],['APRI','Soldi','soldi'],['APRI','Sicurezza','sicurezza'],['APRI','Sistema','sistema'],['FAI','Fai il backup ora','sistema'],['FAI','Ricorda qualcosa…','memoria'],['FAI','Prova un permesso','sicurezza'],['FAI','Ferma tutto','stop']];
+let sel=0;
+function renderPal(){const q=$('#palIn').value.toLowerCase();let list=items.filter(i=>i[1].toLowerCase().includes(q));let html='',g='';list.forEach((i,n)=>{if(i[0]!==g){g=i[0];html+='<div class="grp">'+g+'</div>'}html+='<button class="opt'+(n===sel?' sel':'')+'" data-i="'+items.indexOf(i)+'">'+i[1]+'</button>'});if(q)html+='<div class="grp">CHIEDI</div><button class="opt" data-ask="1">Chiedi all’assistente: «'+q.replace(/[<>&]/g,'')+'»</button>';$('#palList').innerHTML=html}
+function openPal(){$('#pal').classList.add('on');$('#palIn').value='';sel=0;renderPal();$('#palIn').focus()}
+$('#openPal').onclick=openPal;$('#palIn').oninput=()=>{sel=0;renderPal()};
+$('#palList').onclick=e=>{const o=e.target.closest('.opt');if(!o)return;if(o.dataset.ask){closeOv();go('casa');ask($('#palIn').value);return}const it=items[o.dataset.i];if(it[2]==='stop'){closeOv();$('#stopDlg').classList.add('on')}else go(it[2])};
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openPal()}if(e.key==='Escape')closeOv();if($('#pal').classList.contains('on')){const opts=$$('#palList .opt');if(e.key==='ArrowDown'){sel=Math.min(sel+1,opts.length-1);opts.forEach((o,i)=>o.classList.toggle('sel',i===sel))}if(e.key==='ArrowUp'){sel=Math.max(sel-1,0);opts.forEach((o,i)=>o.classList.toggle('sel',i===sel))}if(e.key==='Enter'&&opts[sel])opts[sel].click()}});
+$('#pal').onclick=e=>{if(e.target.id==='pal')closeOv()};$('#stopDlg').onclick=e=>{if(e.target.id==='stopDlg')closeOv()};
+$('#moreBtn').onclick=openPal;
+// tour
+const steps=[['Benvenuto!','In 4 passi ti mostro dove sono le cose. Puoi saltare quando vuoi.','casa'],['Parla con l’assistente','Scrivi qui come a una persona, oppure tocca un esempio. Se serve fare qualcosa, prima ti mostra il piano.','casa'],['Ha bisogno di te','Qui arrivano le azioni da approvare, sempre con il perché e il rischio. Approva o rifiuta con un tocco, e puoi annullare.','casa'],['Ferma tutto e Ctrl K','Il pulsante rosso ferma tutto, sempre. Ctrl K (o «Altro» sul telefono) cerca e fa qualsiasi cosa.','casa']];
+let ts=0;function showStep(){const s=steps[ts];$('#tourN').textContent=(ts+1)+' di '+steps.length;$('#tourT').textContent=s[0];$('#tourP').textContent=s[1];$('#tourNext').textContent=ts===steps.length-1?'Ho capito':'Avanti';go(s[2]);$('#tour').style.display='block'}
+$('#tourNext').onclick=()=>{ts++;if(ts>=steps.length){$('#tour').style.display='none';ts=0}else showStep()};$('#tourSkip').onclick=()=>{$('#tour').style.display='none';ts=0};$('#tourBtn').onclick=()=>{ts=0;showStep()};
+showStep();
+const hash=location.hash.slice(1);if(hash){$('#tour').style.display='none';go(hash)}
+</script>
+</body>
+</html>

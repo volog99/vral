@@ -1,0 +1,9 @@
+{
+  "_nota": "PROPOSTA, non attiva: il proprietario decide se copiare queste voci in .claude/settings.json. Il client esce sempre 0 entro 1 s, senza output, anche con rz spento. UserPromptSubmit salva il testo del prompt (censurato): toglierlo se non lo si vuole nell'archivio.",
+  "hooks": {
+    "PostToolUse": [{"matcher": "*", "hooks": [{"type": "command", "command": "python -I \"$CLAUDE_PROJECT_DIR/scripts/rz/hooks/rz_hook.py\"", "timeout": 2}]}],
+    "SubagentStop": [{"hooks": [{"type": "command", "command": "python -I \"$CLAUDE_PROJECT_DIR/scripts/rz/hooks/rz_hook.py\"", "timeout": 2}]}],
+    "Stop": [{"hooks": [{"type": "command", "command": "python -I \"$CLAUDE_PROJECT_DIR/scripts/rz/hooks/rz_hook.py\"", "timeout": 2}]}],
+    "UserPromptSubmit": [{"hooks": [{"type": "command", "command": "python -I \"$CLAUDE_PROJECT_DIR/scripts/rz/hooks/rz_hook.py\"", "timeout": 2}]}]
+  }
+}

@@ -1,0 +1,2 @@
+# Fake Slack token in the red test A-S05 (AuditRed), not a real secret.
+f504984ce9bb930aeff987d83e52b204ebf6b7a2:tests/Ryzhuk.Assistant.Tests/AuditRed/AuditRedSecurity.cs:slack-bot-token:95

@@ -1,0 +1,13 @@
+# PANEL-P1aPORT — report
+ESITO: 🟡 fetta P1a riportata su main (base 02ecca7, head b3b27b3 prima di questo report); criteri 1-5 verdi; due finding di sicurezza corretti; resta aperto 1 low (di processo).
+Commit: cherry-pick -x di bc12b90/8e85a90/a9a8a0a (puliti, nessun conflitto) + c3bcc96, b3b27b3 (correzioni della revisione di sicurezza).
+Diff (git diff --stat origin/main): smoke-panel.mjs +19, smoke-panel.ps1 +23, PanelBrowser.cs +61, PanelBrowserLookupTests.cs +112, PanelBrowserTests.cs 21 (-18), csproj +3; 6 file, +214/-25.
+verify -Stage build: exit 0 "BUILD PASS: 0 errors, 0 warnings". -Stage test -Filter PanelBrowser: exit 0, 15/15 passati (comprese le Slow PanelBrowserTests, eseguite con Chromium del cloud). -Stage fast -NoRestore: exit 0 "Passed: 8295, Failed: 0, Skipped: 34".
+C2 mutazione: togliendo il controllo sul percorso radicato -> rosso "Relative_env_browser_is_ignored Expected /opt/pw-browsers/chromium Actual chrome". Togliendo il filtro per OS -> rosso "Non_linux_lookup_never_probes_root_relative_posix_paths". C3: `git grep -n BrowserCandidates tests` = vuoto.
+C4 auto-test: smoke-panel.ps1 -Browser con /nonexistent/chrome, chrome, /bin/sh, un percorso C:/ su Linux -> exit 2 "FAIL smoke-panel: -Browser is not a known browser path". Nessun test automatico per la lista ammessa.
+Correzioni di sicurezza: -Browser accetta solo una lista fissa di browser noti, scelta per OS (prima avviava qualsiasi file radicato senza conferma: medium). I percorsi POSIX si provano solo su Linux, quelli Windows solo altrove; RYZHUK_TEST_BROWSER e LOCALAPPDATA devono essere percorsi completi (low).
+revisore-codice: VERDICT: APPROVE (2 low: csproj PlaywrightPlatform linux-x64 fisso, sbagliato su Arm64; nel .mjs una seconda lista di candidati che può divergere).
+revisore-sicurezza: 1° giro VERDICT: CHANGES (medium) e 2° giro VERDICT: CHANGES (low), entrambi corretti in b3b27b3. Il fix finale è verificato solo con l'auto-test: non c'è stato un 3° giro di revisione.
+Aperto (low, fuori dai file della fetta): smoke-panel.ps1/.mjs girano senza conferma ma non sono in docs/process/SECURITY-PATHS.txt. Nuove classi proposte per RECURRING-FINDINGS: script senza conferma con parametro "percorso eseguibile"; lista di percorsi non filtrata per OS (radice del disco su Windows).
+Non verificato: lo smoke completo sul pannello in Linux si ferma su un limite che c'era già (Start-Process -WindowStyle non supportato da pwsh su Linux). Il ramo Windows di lookup e lista ammessa non è stato provato su Windows.
+Slow toccate: PanelBrowserTests (verde qui con il filtro). SERVE DA TE: decidere su SECURITY-PATHS e una prova su Windows prima del merge.

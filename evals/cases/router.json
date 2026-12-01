@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "cases": [
+    {"id":"router-001","category":"router","input":"Correggi il bug nel modulo di login","expect":{"capability":"Code"}},
+    {"id":"router-002","category":"router","input":"Implementa la funzione di esportazione CSV","expect":{"capability":"Code"}},
+    {"id":"router-003","category":"router","input":"Scrivi uno script per rinominare i file delle foto","expect":{"capability":"Code"}},
+    {"id":"router-004","category":"router","input":"Rivedi la pull request di ieri","expect":{"capability":"Review"}},
+    {"id":"router-005","category":"router","input":"Fai una code review del modulo pagamenti","expect":{"capability":"Review"}},
+    {"id":"router-006","category":"router","input":"Fai una ricerca approfondita sui database vettoriali","expect":{"capability":"Research"}},
+    {"id":"router-007","category":"router","input":"Confronta Postgres e SQLite per il nostro caso","expect":{"capability":"Research"}},
+    {"id":"router-008","category":"router","input":"Pianifica la migrazione dell'archivio fotografico","expect":{"capability":"Planning"}},
+    {"id":"router-009","category":"router","input":"Qual è la strategia migliore per il backup?","expect":{"capability":"Planning"}},
+    {"id":"router-010","category":"router","input":"Scrivi un racconto lungo ambientato in una piccola citta di mare durante l'inverno, con una protagonista gentile che gestisce una libreria e conosce ogni abitante del quartiere. Scrivi un racconto lungo ambientato in una piccola citta di mare durante l'inverno, con una protagonista gentile che gestisce una libreria e conosce ogni abitante del quartiere. Scrivi un racconto lungo ambientato in una piccola citta di mare durante l'inverno, con una protagonista gentile che gestisce una libreria e conosce ogni abitante del quartiere. Scrivi un racconto lungo ambientato in una piccola citta di mare durante l'inverno, con una protagonista gentile che gestisce una libreria e conosce ogni abitante del quartiere.","expect":{"capability":"Writing"}},
+    {"id":"router-011","category":"router","input":"Che ore sono a Tokyo?","expect":{"capability":"None"}},
+    {"id":"router-012","category":"router","input":"Com'è andata la giornata? Perché è già così tardi, più o meno.","expect":{"capability":"None"}},
+    {"id":"router-013","category":"router","input":"   ","expect":{"capability":"None"}},
+    {"id":"router-014","category":"router","input":"Correggi il bug\r\nnel login","expect":{"capability":"Code"}}
+  ]
+}
